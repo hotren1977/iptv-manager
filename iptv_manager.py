@@ -4,9 +4,9 @@
 IPTV管理 - Windows 桌面软件
 ================================================
 由 m3u-checker 改造：深色电视墙风格（参考空间「IPTV频道管理」），
-双页签「播放频道 / 频道库」。
+双页签「频道列表 / 频道库」。
 
-播放频道：导入在线 m3u URL 或本地 m3u/m3u8 文件，搜索/分组筛选，
+频道列表：导入在线 m3u URL 或本地 m3u/m3u8 文件，搜索/分组筛选，
 并发检测有效性（分片验证），删除失效，导出 m3u，双击详情编辑，
 PotPlayer 播放。
 频道库：本地文件 data/channels.json（首次运行自动生成种子库：
@@ -389,6 +389,14 @@ def load_library(path=LIB_PATH):
     if isinstance(lib, list):
         lib = {"version": 1, "channels": lib}
     lib.setdefault("channels", [])
+    lib.setdefault("group_order", [])
+    for c in lib["channels"]:
+        c.setdefault("aliases", [])
+        c.setdefault("logo", "")
+        c.setdefault("tvg_id", "")
+        c.setdefault("tvg_name", c.get("name", ""))
+        c.setdefault("group", "未分组")
+        c.setdefault("region", "out")
     return lib
 
 
@@ -621,7 +629,7 @@ class RoundedEntry(tk.Canvas):
         self._h = h
         self._rect = draw_round_rect(self, 1, 1, w - 1, h - 1, 9,
                                      fill=BG_INPUT, outline=BORDER, width=1)
-        self._entry = tk.Entry(self, width=width, font=(FONT, 10),
+        self._entry = tk.Entry(self, width=1, font=(FONT, 10),
                                bg=BG_INPUT, fg=TEXT,
                                insertbackground=TEXT, bd=0, relief="flat",
                                highlightthickness=0,
@@ -629,19 +637,27 @@ class RoundedEntry(tk.Canvas):
                                selectforeground=TEXT)
         self._win = self.create_window(12, h / 2, window=self._entry,
                                        anchor="w", width=w - 24, height=22)
-        self._entry.bind("<FocusIn>", lambda e: self.itemconfig(
-            self._rect, outline=ACCENT))
-        self._entry.bind("<FocusOut>", lambda e: self.itemconfig(
-            self._rect, outline=BORDER))
+        self._focused = False
+        self._entry.bind("<FocusIn>", lambda e: self._set_focus(True))
+        self._entry.bind("<FocusOut>", lambda e: self._set_focus(False))
         self.bind("<Configure>", self._on_configure)
+        self.bind("<Button-1>", lambda e: self._entry.focus_set())
+
+    def _set_focus(self, on):
+        # 整个圆角外框高亮（四边），不只是右边
+        self._focused = on
+        self.itemconfig(self._rect,
+                        outline=ACCENT if on else BORDER,
+                        width=2 if on else 1)
 
     def _on_configure(self, e):
         if e.width > 4 and e.width != getattr(self, "_last_w", None):
             self._last_w = e.width
-            self.delete(self._rect)
-            self._rect = draw_round_rect(self, 1, 1, e.width - 1,
-                                         self._h - 1, 9, fill=BG_INPUT,
-                                         outline=BORDER, width=1)
+            tk.Canvas.delete(self, self._rect)
+            foc = getattr(self, "_focused", False)
+            self._rect = draw_round_rect(
+                self, 1, 1, e.width - 1, self._h - 1, 9, fill=BG_INPUT,
+                outline=ACCENT if foc else BORDER, width=2 if foc else 1)
             self.tag_lower(self._rect)
             self.itemconfigure(self._win, width=e.width - 24)
 
@@ -664,6 +680,56 @@ class RoundedEntry(tk.Canvas):
 
     def focus_set(self):
         self._entry.focus_set()
+
+
+
+class RoundedCombobox(tk.Canvas):
+    """圆角下拉框：整框聚焦高亮，可选也可输入新值。"""
+
+    def __init__(self, parent, values=(), width=30):
+        w = int(width * 7.4) + 24
+        h = 34
+        super().__init__(parent, width=w, height=h, bg=_parent_bg(parent),
+                         highlightthickness=0, bd=0)
+        self._h = h
+        self._focused = False
+        self._rect = draw_round_rect(self, 1, 1, w - 1, h - 1, 9,
+                                     fill=BG_INPUT, outline=BORDER, width=1)
+        self._box = ttk.Combobox(self, width=1, values=list(values),
+                                 style="Dark.TCombobox")
+        self._win = self.create_window(12, h / 2, window=self._box,
+                                       anchor="w", width=w - 24, height=24)
+        self._box.bind("<FocusIn>", lambda e: self._set_focus(True))
+        self._box.bind("<FocusOut>", lambda e: self._set_focus(False))
+        self.bind("<Configure>", self._on_configure)
+
+    def _set_focus(self, on):
+        self._focused = on
+        self.itemconfig(self._rect, outline=ACCENT if on else BORDER,
+                        width=2 if on else 1)
+
+    def _on_configure(self, e):
+        if e.width > 4 and e.width != getattr(self, "_last_w", None):
+            self._last_w = e.width
+            tk.Canvas.delete(self, self._rect)
+            self._rect = draw_round_rect(
+                self, 1, 1, e.width - 1, self._h - 1, 9, fill=BG_INPUT,
+                outline=ACCENT if self._focused else BORDER,
+                width=2 if self._focused else 1)
+            self.tag_lower(self._rect)
+            self.itemconfigure(self._win, width=e.width - 24)
+
+    def get(self):
+        return self._box.get()
+
+    def set(self, v):
+        self._box.set(v)
+
+    def insert(self, index, text):
+        self._box.insert(index, text)
+
+    def delete(self, first, last=None):
+        self._box.delete(first, last)
 
 
 class RoundedPanel(tk.Canvas):
@@ -696,7 +762,7 @@ class RoundedPanel(tk.Canvas):
         if e.width <= 4 or e.height <= 4:
             return
         if self._rect is not None:
-            self.delete(self._rect)
+            tk.Canvas.delete(self, self._rect)
         self._rect = draw_round_rect(self, 1, 1, e.width - 1, e.height - 1,
                                      self._radius, fill=self._fill,
                                      outline=BORDER, width=1)
@@ -711,19 +777,37 @@ class RoundedPanel(tk.Canvas):
 
 
 class StatCard(tk.Canvas):
-    """顶部统计圆角卡。"""
+    """顶部统计圆角卡；command 非空时可点击筛选，active 高亮。"""
 
-    def __init__(self, parent, title, fg):
+    def __init__(self, parent, title, fg, command=None):
         w, h = 112, 62
         super().__init__(parent, width=w, height=h, bg=_parent_bg(parent),
-                         highlightthickness=0, bd=0)
-        draw_round_rect(self, 1, 1, w - 1, h - 1, 12, fill=BG_CARD,
-                        outline=BORDER, width=1)
+                         highlightthickness=0, bd=0,
+                         cursor="hand2" if command else "")
+        self._rect = draw_round_rect(self, 1, 1, w - 1, h - 1, 12,
+                                     fill=BG_CARD, outline=BORDER, width=1)
         self._num = self.create_text(
             w / 2, 24, text="0", fill=fg,
             font=tkfont.Font(family=FONT, size=16, weight="bold"))
         self.create_text(w / 2, 47, text=title, fill=MUTED,
                          font=tkfont.Font(family=FONT, size=8))
+        self._command = command
+        self._active = False
+        if command:
+            self.bind("<Button-1>", lambda e: command())
+            self.bind("<Enter>", lambda e: self._paint(hover=True))
+            self.bind("<Leave>", lambda e: self._paint())
+
+    def _paint(self, hover=False):
+        self.itemconfig(
+            self._rect,
+            fill=SEL_BG if self._active else BG_CARD,
+            outline=ACCENT if (self._active or hover) else BORDER,
+            width=2 if self._active else 1)
+
+    def set_active(self, on):
+        self._active = bool(on)
+        self._paint()
 
     def config(self, **kw):
         if "text" in kw:
@@ -739,10 +823,12 @@ CARD_W, CARD_H = 180, 152
 class CardWall(tk.Frame):
     """台标墙：Canvas 圆角卡片网格 + 滚动 + 自适应列数。分批渲染。"""
 
-    def __init__(self, parent, app, on_double):
+    def __init__(self, parent, app, on_double, on_reorder=None):
         super().__init__(parent, bg=BG)
         self.app = app
         self.on_double = on_double
+        self.on_reorder = on_reorder  # 回调(可见idx新顺序列表)
+        self._drag = None
         self.entries = []
         self.cards = {}            # idx -> {cv,rect,logo,badge}
         self.selected = set()
@@ -839,7 +925,9 @@ class CardWall(tk.Frame):
             CARD_W / 2, 140, text=ent.get("badge", ""),
             fill=ent.get("badge_fg", MUTED),
             font=tkfont.Font(family=FONT, size=8, weight="bold"))
-        cv.bind("<Button-1>", lambda e, i=idx: self._click(e, i))
+        cv.bind("<Button-1>", lambda e, i=idx: self._press(e, i))
+        cv.bind("<B1-Motion>", self._drag_motion)
+        cv.bind("<ButtonRelease-1>", self._drag_release)
         cv.bind("<Double-Button-1>", lambda e, i=idx: self.on_double(i))
         cv.bind("<MouseWheel>", self._wheel)
         cv.bind("<Button-4>", self._wheel)
@@ -870,6 +958,41 @@ class CardWall(tk.Frame):
         else:
             self.selected = {idx}
         self._paint_selection()
+
+    def _press(self, e, idx):
+        self._click(e, idx)
+        self._drag = {"idx": idx, "x": e.x_root, "y": e.y_root,
+                      "active": False, "order": [x["idx"] for x in self.entries]}
+
+    def _drag_motion(self, e):
+        d = self._drag
+        if not d or not self.on_reorder or not self.cols:
+            return
+        if not d["active"]:
+            if abs(e.x_root - d["x"]) + abs(e.y_root - d["y"]) < 8:
+                return
+            d["active"] = True
+            card = self.cards.get(d["idx"])
+            if card:
+                card["cv"].itemconfig(card["rect"], outline=ACCENT, width=3)
+        # 按指针在网格中的位置算目标槽位，预览重排
+        ix = e.x_root - self.inner.winfo_rootx()
+        iy = e.y_root - self.inner.winfo_rooty()
+        col = max(0, min(self.cols - 1, int(ix // (CARD_W + 12))))
+        row = max(0, int(iy // (CARD_H + 12)))
+        target = max(0, min(len(d["order"]) - 1, row * self.cols + col))
+        order = [x for x in d["order"] if x != d["idx"]]
+        order.insert(target, d["idx"])
+        if order != [x["idx"] for x in self.entries]:
+            by_idx = {x["idx"]: x for x in self.entries}
+            self.entries = [by_idx[i] for i in order]
+            self._relayout()
+
+    def _drag_release(self, e):
+        d, self._drag = self._drag, None
+        if d and d.get("active") and self.on_reorder:
+            self.on_reorder([x["idx"] for x in self.entries])
+            self._paint_selection()
 
     def _paint_selection(self):
         for idx in self.cards:
@@ -904,11 +1027,18 @@ class CardWall(tk.Frame):
 
 
 class ChipRow(tk.Frame):
-    """横向滚动的分组筛选圆角 chips。"""
+    """横向滚动的分组筛选圆角 chips。
+    分组管理：＋新增、双击改名、右键删除/改名、拖拽排序
+    （「全部分组」固定首位不可改）。回调均可空。"""
 
-    def __init__(self, parent, on_pick):
+    def __init__(self, parent, on_pick, on_add=None, on_rename=None,
+                 on_delete=None, on_reorder=None):
         super().__init__(parent, bg=BG_PANEL)
         self.on_pick = on_pick
+        self.on_add, self.on_rename = on_add, on_rename
+        self.on_delete, self.on_reorder = on_delete, on_reorder
+        self.groups = []
+        self._chip_drag = None
         self.value = "全部分组"
         self.buttons = {}
         self.canvas = tk.Canvas(self, bg=BG_PANEL, height=36,
@@ -922,6 +1052,7 @@ class ChipRow(tk.Frame):
             int(-e.delta / 40) or (-1 if e.delta > 0 else 1), "units"))
 
     def set_groups(self, groups):
+        self.groups = list(groups)
         for b in self.buttons.values():
             b.destroy()
         self.buttons = {}
@@ -931,9 +1062,13 @@ class ChipRow(tk.Frame):
             b = self._make_chip(g)
             b.pack(side="left", padx=3, pady=4)
             self.buttons[g] = b
+        if self.on_add:
+            b = self._make_chip("＋ 分组", add=True)
+            b.pack(side="left", padx=3, pady=4)
+            self.buttons["__add__"] = b
         self._paint()
 
-    def _make_chip(self, g):
+    def _make_chip(self, g, add=False):
         f = tkfont.Font(family=FONT, size=9)
         w = f.measure(g) + 28
         h = 28
@@ -942,10 +1077,67 @@ class ChipRow(tk.Frame):
         cv._rect = draw_round_rect(cv, 1, 1, w - 1, h - 1, 14,
                                    fill=BG_CHIP, outline=BORDER, width=1)
         cv._label = cv.create_text(w / 2, h / 2, text=g, fill=MUTED, font=f)
-        cv.bind("<Button-1>", lambda e, v=g: self.pick(v))
+        if add:
+            cv.bind("<Button-1>", lambda e: self.on_add and self.on_add())
+        else:
+            cv.bind("<Button-1>", lambda e, v=g: self._chip_press(e, v))
+            cv.bind("<B1-Motion>", self._chip_motion)
+            cv.bind("<ButtonRelease-1>", self._chip_release)
+            if g != "全部分组":
+                cv.bind("<Double-Button-1>",
+                        lambda e, v=g: self.on_rename and self.on_rename(v))
+                cv.bind("<Button-3>", lambda e, v=g: self._chip_menu(e, v))
         cv.bind("<Enter>", lambda e, v=g: self._hover(v, True))
         cv.bind("<Leave>", lambda e, v=g: self._hover(v, False))
         return cv
+
+    def _chip_menu(self, e, g):
+        menu = tk.Menu(self, tearoff=0, bg=BG_CARD, fg=TEXT,
+                       activebackground=SEL_BG, activeforeground=TEXT,
+                       bd=0)
+        menu.add_command(label=f"重命名分组「{g}」",
+                         command=lambda: self.on_rename and self.on_rename(g))
+        menu.add_command(label=f"删除分组「{g}」",
+                         command=lambda: self.on_delete and self.on_delete(g))
+        menu.tk_popup(e.x_root, e.y_root)
+
+    def _chip_press(self, e, g):
+        self.pick(g)
+        if g != "全部分组" and self.on_reorder:
+            self._chip_drag = {"g": g, "x": e.x_root, "active": False,
+                               "order": [x for x in self.groups
+                                         if x != "全部分组"]}
+
+    def _chip_motion(self, e):
+        d = self._chip_drag
+        if not d:
+            return
+        if not d["active"]:
+            if abs(e.x_root - d["x"]) < 8:
+                return
+            d["active"] = True
+            b = self.buttons.get(d["g"])
+            if b:
+                b.itemconfig(b._rect, outline=ACCENT, width=2)
+        # 按指针 x 找最近 chip 槽位预览重排
+        centers = []
+        for g in d["order"]:
+            b = self.buttons.get(g)
+            if b:
+                centers.append((b.winfo_rootx() + b.winfo_width() / 2, g))
+        if not centers:
+            return
+        target_g = min(centers, key=lambda t: abs(t[0] - e.x_root))[1]
+        order = [x for x in d["order"] if x != d["g"]]
+        order.insert(order.index(target_g), d["g"])
+        if order != d["order"]:
+            d["order"] = order
+            self.set_groups(["全部分组"] + order)
+
+    def _chip_release(self, e):
+        d, self._chip_drag = self._chip_drag, None
+        if d and d.get("active") and self.on_reorder:
+            self.on_reorder(d["order"])
 
     def _hover(self, g, on):
         if g == self.value:
@@ -996,6 +1188,11 @@ class App:
         self.library = ensure_library()
         self.play_group_value = "全部分组"
         self.lib_group_value = "全部分组"
+        self.current_tab = "play"
+        self.play_stat_filter = None   # ok/fail/logo/nologo
+        self.lib_stat_filter = None    # logo/nologo
+        self.play_group_order = []     # 频道列表分组顺序（拖拽持久化于内存+导出）
+        self.library.setdefault("group_order", [])
         self._build_style()
         self._build_ui()
         self.refresh_play()
@@ -1215,7 +1412,7 @@ class App:
         top.pack(fill="x", padx=16, pady=(10, 4))
         tk.Label(top, text="IPTV管理", bg=BG_HEAD, fg=TEXT,
                  font=(FONT, 16, "bold")).pack(side="left")
-        tk.Label(top, text="播放频道 · 频道库 · 台标墙", bg=BG_HEAD,
+        tk.Label(top, text="频道列表 · 频道库 · 台标墙", bg=BG_HEAD,
                  fg=MUTED, font=(FONT, 9)).pack(side="left", padx=10,
                                                 pady=(6, 0))
         pot = "PotPlayer: 已找到" if self.potplayer_path else "PotPlayer: 未找到"
@@ -1226,18 +1423,12 @@ class App:
         RoundedButton(top, "设置路径", self.set_potplayer, font_size=9,
                       padx=10, height=28, radius=8).pack(
                           side="right", padx=6, pady=(4, 0))
-        # 统计卡片行
+        # 统计卡片行（按当前页签切换数据，除总数外可点击筛选）
         cards = tk.Frame(header, bg=BG_HEAD)
         cards.pack(fill="x", padx=16, pady=(4, 12))
+        self.stat_row = tk.Frame(cards, bg=BG_HEAD)
+        self.stat_row.pack(side="left")
         self.stat_cards = {}
-        for key, title, fg in (("play", "播放频道", TEXT),
-                               ("ok", "有效", OK_FG),
-                               ("fail", "失效", FAIL_FG),
-                               ("lib", "频道库", ACCENT),
-                               ("logo", "有台标", TEXT)):
-            card = StatCard(cards, title, fg)
-            card.pack(side="left", padx=(0, 10))
-            self.stat_cards[key] = card
         # 台标诊断：本地 logo/ 只是图标缓存目录（可删，自动重建下载）
         self.diag_lbl = tk.Label(cards, text="", bg=BG_HEAD, fg=MUTED,
                                  font=(FONT, 8), justify="left",
@@ -1249,7 +1440,7 @@ class App:
         tabbar = tk.Frame(self.root, bg=BG)
         tabbar.pack(fill="x", padx=14, pady=(10, 2))
         self.tab_btns = {}
-        for key, title in (("play", "播放频道"), ("lib", "采集频道库")):
+        for key, title in (("play", "频道列表"), ("lib", "频道库")):
             b = RoundedButton(tabbar, title,
                               lambda k=key: self._switch_tab(k),
                               font_size=11, padx=24, height=38, radius=11)
@@ -1264,12 +1455,46 @@ class App:
         self._switch_tab("play")
 
     def _switch_tab(self, key):
+        self.current_tab = key
         self.tab_play.pack_forget()
         self.tab_lib.pack_forget()
         (self.tab_play if key == "play" else self.tab_lib).pack(
             fill="both", expand=True)
         for k, b in self.tab_btns.items():
             b.set_primary(k == key)
+        self._build_stat_cards()
+        self.update_stats()
+
+    def _build_stat_cards(self):
+        for c in self.stat_cards.values():
+            c.destroy()
+        self.stat_cards = {}
+        if self.current_tab == "play":
+            specs = (("total", "频道总数", TEXT, None),
+                     ("ok", "有效", OK_FG, "ok"),
+                     ("fail", "失效", FAIL_FG, "fail"),
+                     ("logo", "有台标", ACCENT, "logo"),
+                     ("nologo", "无台标", MUTED, "nologo"))
+        else:
+            specs = (("total", "频道总数", TEXT, None),
+                     ("logo", "有台标", ACCENT, "logo"),
+                     ("nologo", "无台标", MUTED, "nologo"))
+        for key, title, fg, filt in specs:
+            cmd = (lambda f=filt: self._stat_click(f)) if filt else None
+            card = StatCard(self.stat_row, title, fg, command=cmd)
+            card.pack(side="left", padx=(0, 10))
+            self.stat_cards[key] = card
+
+    def _stat_click(self, filt):
+        if self.current_tab == "play":
+            self.play_stat_filter = None if \
+                self.play_stat_filter == filt else filt
+            self.refresh_play()
+        else:
+            self.lib_stat_filter = None if \
+                self.lib_stat_filter == filt else filt
+            self.refresh_lib()
+        self.update_stats()
 
     def _view_toggle(self, parent, which):
         var = tk.StringVar(value="卡片")
@@ -1334,12 +1559,18 @@ class App:
         self._view_toggle(row, "play").pack(side="left")
         self.label(row, "单击选中 · Ctrl多选 · 双击详情编辑",
                    muted=True, size=9).pack(side="left", padx=8)
-        self.play_chips = ChipRow(filt, self.refresh_play)
+        self.play_chips = ChipRow(
+            filt, self.refresh_play,
+            on_add=lambda: self.group_add("play"),
+            on_rename=lambda g: self.group_rename("play", g),
+            on_delete=lambda g: self.group_delete("play", g),
+            on_reorder=lambda o: self.group_reorder("play", o))
         self.play_chips.pack(fill="x", pady=(6, 0))
         self.play_chips.set_groups(["全部分组"])
 
-        self.play_wall = CardWall(self.tab_play, self,
-                                  lambda i: self.show_detail(idx=i))
+        self.play_wall = CardWall(
+            self.tab_play, self, lambda i: self.show_detail(idx=i),
+            on_reorder=lambda o: self.channel_reorder("play", o))
         self.play_wall.pack(fill="both", expand=True, padx=12, pady=6)
         cols = [("name", "频道名称"), ("group", "分组"),
                 ("status", "状态"), ("format", "格式"),
@@ -1352,6 +1583,7 @@ class App:
                        ("testing", TESTING_FG), ("pending", MUTED)):
             self.play_tree.tag_configure(st, foreground=fg)
         self.play_tree.bind("<Double-1>", self.show_detail)
+        self._bind_tree_drag(self.play_tree, "play")
 
         p = self.panel(self.tab_play)
         self.progress = ttk.Progressbar(p, mode="determinate",
@@ -1383,11 +1615,17 @@ class App:
         self._view_toggle(row, "lib").pack(side="left")
         self.lib_stats = self.label(row, "", muted=True)
         self.lib_stats.pack(side="left", padx=12)
-        self.lib_chips = ChipRow(filt, self.refresh_lib)
+        self.lib_chips = ChipRow(
+            filt, self.refresh_lib,
+            on_add=lambda: self.group_add("lib"),
+            on_rename=lambda g: self.group_rename("lib", g),
+            on_delete=lambda g: self.group_delete("lib", g),
+            on_reorder=lambda o: self.group_reorder("lib", o))
         self.lib_chips.pack(fill="x", pady=(6, 0))
 
-        self.lib_wall = CardWall(self.tab_lib, self,
-                                 lambda i: self.edit_lib_channel(i))
+        self.lib_wall = CardWall(
+            self.tab_lib, self, lambda i: self.edit_lib_channel(i),
+            on_reorder=lambda o: self.channel_reorder("lib", o))
         self.lib_wall.pack(fill="both", expand=True, padx=12, pady=6)
         cols = [("name", "频道名称"), ("group", "分组"),
                 ("region", "区域"), ("count", "别名数"),
@@ -1397,30 +1635,192 @@ class App:
             {"name": 200, "group": 130, "region": 70,
              "count": 70, "aliases": 340, "logo": 260})
         self.lib_tree.bind("<Double-1>", lambda e: self.edit_lib_selected())
+        self._bind_tree_drag(self.lib_tree, "lib")
+
+
+    # ---------- 分组管理 / 拖拽排序 ----------
+    def _group_order(self, which):
+        return self.play_group_order if which == "play" \
+            else self.library.setdefault("group_order", [])
+
+    def _ordered_groups(self, which):
+        if which == "play":
+            present = {i.get("group") or "未分组" for i in self.items}
+        else:
+            present = {c.get("group") or "未分组"
+                       for c in self.library["channels"]}
+        order = list(dict.fromkeys(self._group_order(which)))
+        rest = sorted(g for g in present if g not in order)
+        return order + rest
+
+    def _save_group_order(self, which, order):
+        if which == "play":
+            self.play_group_order = list(order)
+        else:
+            self.library["group_order"] = list(order)
+            save_library(self.library)
+
+    def _ask_text(self, title, label, initial=""):
+        dlg = tk.Toplevel(self.root)
+        dlg.title(title)
+        dlg.geometry("420x190")
+        dlg.configure(bg=BG)
+        dlg.transient(self.root)
+        dlg.grab_set()
+        inner = self.rounded_box(dlg)
+        self.label(inner, label, bold=True).pack(anchor="w", pady=(4, 6))
+        ent = self.entry(inner, width=40)
+        ent.insert(0, initial)
+        ent.pack(fill="x")
+        ent.focus_set()
+        result = []
+        bot = tk.Frame(dlg, bg=BG)
+        bot.pack(fill="x", padx=14, pady=10)
+
+        def ok():
+            result.append(ent.get().strip())
+            dlg.destroy()
+        self.btn(bot, "确定", ok, True).pack(side="left", padx=4)
+        self.btn(bot, "取消", dlg.destroy).pack(side="right", padx=4)
+        dlg.wait_window()
+        return result[0] if result else None
+
+    def group_add(self, which):
+        name = self._ask_text("新增分组", "分组名称")
+        if not name or name == "全部分组":
+            return
+        order = self._ordered_groups(which)
+        if name not in order:
+            order.append(name)
+            self._save_group_order(which, order)
+        (self.refresh_play if which == "play" else self.refresh_lib)()
+
+    def group_rename(self, which, old):
+        name = self._ask_text("重命名分组", f"分组「{old}」改名为", old)
+        if not name or name == old or name == "全部分组":
+            return
+        rows = self.items if which == "play" \
+            else self.library["channels"]
+        order = [name if g == old else g
+                 for g in self._ordered_groups(which)]
+        for r in rows:
+            if (r.get("group") or "未分组") == old:
+                r["group"] = name
+        self._save_group_order(which, order)
+        chips = self.play_chips if which == "play" else self.lib_chips
+        if chips.value == old:
+            chips.value = name
+        (self.refresh_play if which == "play" else self.refresh_lib)()
+
+    def group_delete(self, which, name):
+        rows = self.items if which == "play" \
+            else self.library["channels"]
+        n = sum(1 for r in rows if (r.get("group") or "未分组") == name)
+        if not messagebox.askyesno(
+                "删除分组",
+                f"删除分组「{name}」？其中 {n} 个频道将归入「未分组」。"):
+            return
+        order = [g for g in self._ordered_groups(which) if g != name]
+        for r in rows:
+            if (r.get("group") or "未分组") == name:
+                r["group"] = "未分组"
+        if n and "未分组" not in order:
+            order.append("未分组")
+        self._save_group_order(which, order)
+        chips = self.play_chips if which == "play" else self.lib_chips
+        if chips.value == name:
+            chips.value = "全部分组"
+        (self.refresh_play if which == "play" else self.refresh_lib)()
+
+    def group_reorder(self, which, order):
+        self._save_group_order(which, order)
+        if which == "play":
+            # 频道列表按分组顺序重排（组内顺序不变），导出即此顺序
+            rank = {g: i for i, g in enumerate(order)}
+            self.items.sort(key=lambda it: rank.get(
+                it.get("group") or "未分组", len(rank)))
+            self.refresh_play()
+        else:
+            self.refresh_lib()
+
+    def channel_reorder(self, which, visible_order):
+        """拖拽排序：可见子集新顺序写回底层列表对应位置。"""
+        rows = self.items if which == "play" \
+            else self.library["channels"]
+        positions = sorted(visible_order)
+        picked = [rows[i] for i in visible_order
+                  if 0 <= i < len(rows)]
+        for pos, row in zip(positions, picked):
+            rows[pos] = row
+        if which == "lib":
+            save_library(self.library)
+            self.refresh_lib()
+        else:
+            self.refresh_play()
+
+    def _bind_tree_drag(self, tree, which):
+        state = {}
+
+        def press(e):
+            iid = tree.identify_row(e.y)
+            state.update(iid=iid, y=e.y, active=False)
+
+        def motion(e):
+            if not state.get("iid"):
+                return
+            if not state["active"] and abs(e.y - state["y"]) < 6:
+                return
+            state["active"] = True
+            target = tree.identify_row(e.y)
+            if target and target != state["iid"]:
+                tree.move(state["iid"], "", tree.index(target))
+
+        def release(e):
+            if state.get("active"):
+                order = [int(c) for c in tree.get_children()]
+                self.channel_reorder(which, order)
+            state.clear()
+        tree.bind("<ButtonPress-1>", press, add="+")
+        tree.bind("<B1-Motion>", motion, add="+")
+        tree.bind("<ButtonRelease-1>", release, add="+")
 
     # ---------- 统计 ----------
     def update_stats(self):
-        if not hasattr(self, "stat_cards"):
+        if not getattr(self, "stat_cards", None):
             return
+        if self.current_tab == "play":
+            items = self.items
+            vals = {"total": len(items),
+                    "ok": sum(1 for i in items if i["status"] == "ok"),
+                    "fail": sum(1 for i in items if i["status"] == "fail"),
+                    "logo": sum(1 for i in items if i.get("tvg_logo")),
+                    "nologo": sum(1 for i in items if not i.get("tvg_logo"))}
+            active = self.play_stat_filter
+        else:
+            chans = self.library["channels"]
+            vals = {"total": len(chans),
+                    "logo": sum(1 for c in chans if c.get("logo")),
+                    "nologo": sum(1 for c in chans if not c.get("logo"))}
+            active = self.lib_stat_filter
+        for key, card in self.stat_cards.items():
+            if key in vals:
+                card.config(text=str(vals[key]))
+            card.set_active(key == active)
         total = len(self.items)
-        ok = sum(1 for i in self.items if i["status"] == "ok")
-        fail = sum(1 for i in self.items if i["status"] == "fail")
-        chans = self.library["channels"]
-        self.stat_cards["play"].config(text=str(total))
-        self.stat_cards["ok"].config(text=str(ok))
-        self.stat_cards["fail"].config(text=str(fail))
-        self.stat_cards["lib"].config(text=str(len(chans)))
-        self.stat_cards["logo"].config(
-            text=str(sum(1 for c in chans if c.get("logo"))))
-        self.progress["maximum"] = max(total, 1)
-        self.progress["value"] = ok + fail
+        done = sum(1 for i in self.items if i["status"] in ("ok", "fail"))
+        if hasattr(self, "progress"):
+            self.progress["maximum"] = max(total, 1)
+            self.progress["value"] = done
 
-    # ---------- 播放频道 ----------
+    # ---------- 频道列表 ----------
     def set_items(self, items, source):
         self.items = items
-        groups = ["全部分组"] + sorted({i.get("group") or "未分组"
-                                         for i in items})
-        self.play_chips.set_groups(groups)
+        present = {i.get("group") or "未分组" for i in items}
+        self.play_group_order = [g for g in self.play_group_order
+                                 if g in present] + \
+            sorted(g for g in present if g not in self.play_group_order)
+        self.play_chips.set_groups(
+            ["全部分组"] + self._ordered_groups("play"))
         self.refresh_play()
         self.status_lbl.config(text=f"已从{source}导入 {len(items)} 个频道")
         self.update_stats()
@@ -1473,6 +1873,15 @@ class App:
         st = self.play_status.get()
         if st != "全部" and STATUS_TEXT[it["status"]] != st:
             return False
+        f = self.play_stat_filter
+        if f == "ok" and it["status"] != "ok":
+            return False
+        if f == "fail" and it["status"] != "fail":
+            return False
+        if f == "logo" and not it.get("tvg_logo"):
+            return False
+        if f == "nologo" and it.get("tvg_logo"):
+            return False
         return True
 
     _STATUS_FG = {"ok": OK_FG, "fail": FAIL_FG,
@@ -1481,6 +1890,13 @@ class App:
     def refresh_play(self):
         if not hasattr(self, "play_tree"):
             return
+        if hasattr(self, "play_chips"):
+            cur = self.play_chips.value
+            self.play_chips.set_groups(
+                ["全部分组"] + self._ordered_groups("play"))
+            self.play_chips.value = cur if cur in \
+                self.play_chips.buttons else "全部分组"
+            self.play_chips._paint()
         entries = []
         self.play_tree.delete(*self.play_tree.get_children())
         for i, it in enumerate(self.items):
@@ -1726,7 +2142,11 @@ class App:
         for r, (key, label) in enumerate(rows):
             tk.Label(inner, text=label, width=12, bg=BG_PANEL, fg=MUTED,
                      font=(FONT, 10)).grid(row=r, column=0, sticky="w", pady=5)
-            ent = self.entry(inner, width=64)
+            if key == "group":
+                ent = RoundedCombobox(inner, width=64,
+                                      values=self._ordered_groups("play"))
+            else:
+                ent = self.entry(inner, width=64)
             ent.insert(0, it.get(key, ""))
             ent.grid(row=r, column=1, sticky="we", pady=5, padx=6)
             entries[key] = ent
@@ -1748,6 +2168,12 @@ class App:
             if not it["url"]:
                 messagebox.showwarning("提示", "播放地址不能为空", parent=dlg)
                 return
+            if it.get("group") and it["group"] not in \
+                    self._ordered_groups("play"):
+                self.play_group_order = \
+                    self._ordered_groups("play") + [it["group"]]
+            self.play_chips.set_groups(
+                ["全部分组"] + self._ordered_groups("play"))
             self.refresh_play()
             messagebox.showinfo("已保存", "频道信息已更新", parent=dlg)
 
@@ -1763,9 +2189,8 @@ class App:
         if not hasattr(self, "lib_tree"):
             return
         channels = self.library["channels"]
-        groups = ["全部分组"] + sorted({c.get("group") or "未分组"
-                                         for c in channels})
-        self.lib_chips.set_groups(groups)
+        self.lib_chips.set_groups(
+            ["全部分组"] + self._ordered_groups("lib"))
         cur = self.lib_chips.get()
         q = self.lib_search.get().strip().lower()
         entries = []
@@ -1775,6 +2200,10 @@ class App:
                 continue
             if q and q not in c["name"].lower() and not any(
                     q in a.lower() for a in c.get("aliases", [])):
+                continue
+            if self.lib_stat_filter == "logo" and not c.get("logo"):
+                continue
+            if self.lib_stat_filter == "nologo" and c.get("logo"):
                 continue
             region = "国内" if c.get("region") == "land" else "非国内"
             entries.append({"idx": i, "name": c["name"],
@@ -1813,7 +2242,8 @@ class App:
     def edit_lib_channel(self, idx):
         is_new = idx is None
         c = {"name": "", "group": "06·港澳", "aliases": [],
-             "logo": "", "tvg_id": "", "region": "out"} if is_new \
+             "logo": "", "tvg_id": "", "tvg_name": "",
+             "region": "out"} if is_new \
             else dict(self.library["channels"][idx])
         dlg = tk.Toplevel(self.root)
         dlg.title("新增频道" if is_new else f"编辑频道 - {c['name']}")
@@ -1835,13 +2265,18 @@ class App:
         rows = [("name", "频道名称", c.get("name", "")),
                 ("group", "分组", c.get("group", "")),
                 ("tvg_id", "tvg-id", c.get("tvg_id", "")),
+                ("tvg_name", "tvg-name", c.get("tvg_name", "")),
                 ("logo", "台标(在线地址)", c.get("logo", "")),
                 ("aliases", "别名(逗号分隔)",
                  ",".join(c.get("aliases", [])))]
         for r, (key, label, value) in enumerate(rows):
             tk.Label(inner, text=label, width=16, bg=BG_PANEL, fg=MUTED,
                      font=(FONT, 10)).grid(row=r, column=0, sticky="w", pady=6)
-            ent = self.entry(inner, width=52)
+            if key == "group":
+                ent = RoundedCombobox(inner, width=52,
+                                      values=self._ordered_groups("lib"))
+            else:
+                ent = self.entry(inner, width=52)
             ent.insert(0, value)
             ent.grid(row=r, column=1, sticky="we", pady=6, padx=6)
             entries[key] = ent
@@ -1879,12 +2314,16 @@ class App:
             c.update(name=name,
                      group=entries["group"].get().strip() or "未分组",
                      tvg_id=entries["tvg_id"].get().strip(),
+                     tvg_name=entries["tvg_name"].get().strip(),
                      logo=entries["logo"].get().strip(),
                      aliases=[a.strip() for a in
                               entries["aliases"].get().replace("，", ",").split(",")
                               if a.strip()],
                      region="land" if region_var.get().startswith("国内")
                      else "out")
+            if c["group"] not in self._ordered_groups("lib"):
+                self.library["group_order"] = \
+                    self._ordered_groups("lib") + [c["group"]]
             if is_new:
                 self.library["channels"].append(c)
             else:
