@@ -1,0 +1,9336 @@
+{
+  "version": 1,
+  "description": "IPTV管理种子频道库：565非大陆（港澳台/亚太/国际）+129国内（01·央视~05·IPTV）",
+  "channels": [
+    {
+      "name": "翡翠台",
+      "group": "港澳台频道",
+      "aliases": [
+        "翡翠",
+        "翡翠臺",
+        "翡翠頻道",
+        "翡翠频道",
+        "翡翠台HD",
+        "翡翠臺HD",
+        "TVB Jade",
+        "翡翠台(澳洲时区)",
+        "翡翠台(澳洲時區)",
+        "翡翠台(英国时区)",
+        "翡翠台(英國時區)"
+      ],
+      "logo": "logo/out/翡翠台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "明珠台",
+      "group": "港澳台频道",
+      "aliases": [
+        "明珠",
+        "明珠臺",
+        "明珠頻道",
+        "明珠频道",
+        "明珠台HD",
+        "明珠臺HD",
+        "TVB Pearl"
+      ],
+      "logo": "logo/out/明珠台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ViuTV",
+      "group": "港澳台频道",
+      "aliases": [
+        "VIUTV",
+        "VIU TV",
+        "ViuTVHD"
+      ],
+      "logo": "logo/out/ViuTV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "RTHK 31",
+      "group": "港澳台频道",
+      "aliases": [
+        "RHK 31",
+        "RTHK31",
+        "港台电视31",
+        "RTHK_31",
+        "RTHK 31HD",
+        "RTHK 31“官方”",
+        "RTHK 31「官方」"
+      ],
+      "logo": "logo/out/RTHK 31.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "RTHK 32",
+      "group": "港澳台频道",
+      "aliases": [
+        "RHK 32",
+        "RTHK32",
+        "港台电视32",
+        "RTHK_32",
+        "RTHK 32HD",
+        "RTHK 32“官方”",
+        "RTHK 32「官方」"
+      ],
+      "logo": "logo/out/RTHK 32.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ViuTVsix",
+      "group": "港澳台频道",
+      "aliases": [
+        "VIUTVSIX",
+        "ViuTV six",
+        "ViuTVsixHD"
+      ],
+      "logo": "logo/out/ViuTVsix.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB Plus",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVBPlus",
+        "TVB PLUS",
+        "TVB_Plus",
+        "TVB PlusHD"
+      ],
+      "logo": "logo/out/TVB PLUS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HOY TV",
+      "group": "港澳台频道",
+      "aliases": [
+        "HOYTV",
+        "HOY_TV",
+        "HOY TV76",
+        "HOY TVHD",
+        "有线HOY TV",
+        "HOY TV“官方”",
+        "HOY TV「官方」"
+      ],
+      "logo": "logo/out/HOY TV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HOY资讯台",
+      "group": "港澳台频道",
+      "aliases": [
+        "HOY資訊",
+        "HOY资讯",
+        "HOY資訊臺",
+        "HOY資訊頻道",
+        "HOY资讯频道",
+        "HOY Info",
+        "HOY TV77",
+        "HOY資訊臺HD",
+        "HOY资讯台HD",
+        "HOY 資訊台「官方」",
+        "HOY 資訊臺「官方」",
+        "HOY 资讯台“官方”",
+        "HOY 资讯台「官方」"
+      ],
+      "logo": "logo/out/HOY资讯台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HOY国际财经台",
+      "group": "港澳台频道",
+      "aliases": [
+        "HOY国际财经",
+        "HOY國際財經",
+        "HOY TV78",
+        "HOY國際財經臺",
+        "HOY国际财经频道",
+        "HOY國際財經頻道",
+        "HOY国际财经台HD",
+        "HOY國際財經臺HD",
+        "HOY 国际财经台“官方”",
+        "HOY 国际财经台「官方」",
+        "HOY 國際財經台「官方」",
+        "HOY 國際財經臺「官方」"
+      ],
+      "logo": "logo/out/HOY国际财经台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳门莲花",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳門蓮花",
+        "澳門蓮花臺",
+        "澳门莲花台",
+        "澳門蓮花HD",
+        "澳門蓮花頻道",
+        "澳门莲花HD",
+        "澳门莲花频道",
+        "澳門蓮花「官方」",
+        "澳门莲花“官方”",
+        "澳门莲花「官方」"
+      ],
+      "logo": "logo/out/澳门莲花.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳视澳门",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳視澳門",
+        "澳視澳門臺",
+        "澳视澳门台",
+        "澳視澳門HD",
+        "澳視澳門頻道",
+        "澳视澳门HD",
+        "澳视澳门频道",
+        "澳視澳門「官方」",
+        "澳视澳门“官方”",
+        "澳视澳门「官方」"
+      ],
+      "logo": "logo/out/澳视澳门.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳视葡文",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳視葡文",
+        "澳視葡文臺",
+        "澳视葡文台",
+        "澳視葡文HD",
+        "澳視葡文頻道",
+        "澳视葡文HD",
+        "澳视葡文频道",
+        "澳視葡文「官方」",
+        "澳视葡文“官方”",
+        "澳视葡文「官方」"
+      ],
+      "logo": "logo/out/澳视葡文.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳门体育",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳門體育",
+        "澳門體育臺",
+        "澳门体育台",
+        "澳門體育HD",
+        "澳門體育頻道",
+        "澳门体育HD",
+        "澳门体育频道",
+        "澳門體育「官方」",
+        "澳门体育“官方”",
+        "澳门体育「官方」"
+      ],
+      "logo": "logo/out/澳门体育.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳门资讯",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳門資訊",
+        "澳門資訊臺",
+        "澳门资讯台",
+        "澳門資訊HD",
+        "澳門資訊頻道",
+        "澳门资讯HD",
+        "澳门资讯频道",
+        "澳門資訊「官方」",
+        "澳门资讯“官方”",
+        "澳门资讯「官方」"
+      ],
+      "logo": "logo/out/澳门资讯.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳门综艺",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳門綜藝",
+        "澳門綜藝臺",
+        "澳门综艺台",
+        "澳門綜藝HD",
+        "澳門綜藝頻道",
+        "澳门综艺HD",
+        "澳门综艺频道",
+        "澳門綜藝「官方」",
+        "澳门综艺“官方”",
+        "澳门综艺「官方」"
+      ],
+      "logo": "logo/out/澳门综艺.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳门Macau",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳門MACAU",
+        "澳門Macau",
+        "澳门MACAU",
+        "澳門-Macau",
+        "澳门-Macau",
+        "澳門MacauHD",
+        "澳门MacauHD",
+        "澳門Macau「官方」",
+        "澳门Macau“官方”",
+        "澳门Macau「官方」"
+      ],
+      "logo": "logo/out/澳门Macau.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 生活台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 生活",
+        "TVB生活台",
+        "TVB生活臺",
+        "TVB 生活臺",
+        "TVB_生活台",
+        "TVB_生活臺",
+        "TVB 生活頻道",
+        "TVB 生活频道",
+        "TVB 生活台HD",
+        "TVB 生活臺HD"
+      ],
+      "logo": "logo/out/TVB 生活台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 功夫台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 功夫",
+        "TVB功夫台",
+        "TVB功夫臺",
+        "TVB 功夫臺",
+        "TVB_功夫台",
+        "TVB_功夫臺",
+        "TVB 功夫頻道",
+        "TVB 功夫频道",
+        "TVB 功夫台HD",
+        "TVB 功夫臺HD"
+      ],
+      "logo": "logo/out/TVB 功夫台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB星河",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB星河台",
+        "TVB星河臺",
+        "TVB 星河台",
+        "TVB 星河臺",
+        "TVB星河HD",
+        "TVB星河頻道",
+        "TVB星河频道"
+      ],
+      "logo": "logo/out/TVB星河.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 18 台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB18台",
+        "TVB18臺",
+        "TVB 18",
+        "TVB 18 臺",
+        "TVB_18_台",
+        "TVB_18_臺",
+        "TVB 18 頻道",
+        "TVB 18 频道",
+        "TVB 18 台HD",
+        "TVB 18 臺HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "有线 18 台",
+      "group": "港澳台频道",
+      "aliases": [
+        "有線18臺",
+        "有线18台",
+        "有線 18",
+        "有线 18",
+        "有線 18 台",
+        "有線 18 臺",
+        "有線_18_臺",
+        "有线_18_台",
+        "有線 18 頻道",
+        "有线 18 频道",
+        "有線 18 臺HD",
+        "有线 18 台HD"
+      ],
+      "logo": "logo/out/有线 18 台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 88 台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB88台",
+        "TVB88臺",
+        "TVB 88",
+        "TVB 88 臺",
+        "TVB_88_台",
+        "TVB_88_臺",
+        "TVB 88 頻道",
+        "TVB 88 频道",
+        "TVB 88 台HD",
+        "TVB 88 臺HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Popc",
+      "group": "港澳台频道",
+      "aliases": [
+        "POPC",
+        "PopC",
+        "PopcHD"
+      ],
+      "logo": "logo/out/Popc.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "无线新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "无线新闻",
+        "無線新聞",
+        "無綫新聞台",
+        "無綫新聞臺",
+        "無線新聞台",
+        "無線新聞臺",
+        "无线新闻频道",
+        "無線新聞頻道",
+        "无线新闻台HD",
+        "無線新聞臺HD",
+        "TVB News"
+      ],
+      "logo": "logo/out/无线新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW 新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOW 新聞",
+        "NOW 新闻",
+        "NOW新聞臺",
+        "NOW新闻台",
+        "Now新聞台",
+        "Now新聞臺",
+        "Now新闻台",
+        "NOW 新聞台",
+        "NOW 新聞臺",
+        "NOW_新聞臺",
+        "NOW_新闻台",
+        "NOW 新聞頻道",
+        "NOW 新闻频道",
+        "NOW 新聞臺HD",
+        "NOW 新闻台HD"
+      ],
+      "logo": "logo/out/NOW 新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW 直播台",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOW 直播",
+        "NOW直播台",
+        "NOW直播臺",
+        "Now直播台",
+        "Now直播臺",
+        "NOW 直播臺",
+        "NOW_直播台",
+        "NOW_直播臺",
+        "NOW 直播頻道",
+        "NOW 直播频道",
+        "NOW 直播台HD",
+        "NOW 直播臺HD"
+      ],
+      "logo": "logo/out/NOW 直播台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW 财经台",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOW 財經",
+        "NOW 财经",
+        "NOW財經臺",
+        "NOW财经台",
+        "NOW 財經台",
+        "NOW 財經臺",
+        "NOW_財經臺",
+        "NOW_财经台",
+        "NOW 財經頻道",
+        "NOW 财经频道",
+        "NOW 財經臺HD",
+        "NOW 财经台HD"
+      ],
+      "logo": "logo/out/NOW 财经台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now 爆谷台",
+      "group": "港澳台频道",
+      "aliases": [
+        "Now 爆谷",
+        "Now爆谷台",
+        "Now爆谷臺",
+        "NOW 爆谷台",
+        "NOW 爆谷臺",
+        "Now 爆谷臺",
+        "Now_爆谷台",
+        "Now_爆谷臺",
+        "Now 爆谷頻道",
+        "Now 爆谷频道",
+        "Now 爆谷台HD",
+        "Now 爆谷臺HD"
+      ],
+      "logo": "logo/out/Now 爆谷台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now 星影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "Now 星影",
+        "Now星影台",
+        "Now星影臺",
+        "NOW 星影台",
+        "NOW 星影臺",
+        "Now 星影臺",
+        "Now_星影台",
+        "Now_星影臺",
+        "Now 星影頻道",
+        "Now 星影频道",
+        "Now 星影台HD",
+        "Now 星影臺HD"
+      ],
+      "logo": "logo/out/Now 星影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now 华剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "Now 华剧",
+        "Now 華劇",
+        "Now华剧台",
+        "Now華劇臺",
+        "NOW 华剧台",
+        "NOW 華劇臺",
+        "Now 華劇台",
+        "Now 華劇臺",
+        "Now_华剧台",
+        "Now_華劇臺",
+        "Now 华剧频道",
+        "Now 華劇頻道",
+        "Now 华剧台HD",
+        "Now 華劇臺HD"
+      ],
+      "logo": "logo/out/Now 华剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MOVIE MOVIE",
+      "group": "港澳台频道",
+      "aliases": [
+        "MOVIEMOVIE",
+        "MOVIE_MOVIE",
+        "MOVIE MOVIEHD"
+      ],
+      "logo": "logo/out/MOVIE MOVIE.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now Golf 2",
+      "group": "港澳台频道",
+      "aliases": [
+        "NowGolf2",
+        "NOW GOLF 2",
+        "Now_Golf_2",
+        "Now Golf 2HD"
+      ],
+      "logo": "logo/out/Now Golf 2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now Golf 3",
+      "group": "港澳台频道",
+      "aliases": [
+        "NowGolf3",
+        "NOW GOLF 3",
+        "Now_Golf_3",
+        "Now Golf 3HD"
+      ],
+      "logo": "logo/out/Now Golf 3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW  Prime",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWPrime",
+        "NOW  PRIME",
+        "NOW__Prime",
+        "NOW  PrimeHD",
+        "Now Prime"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW 英超 621",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOW英超621",
+        "NOW_英超_621",
+        "NOW 英超 621HD",
+        "Now Premier League"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW sports 1",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWsports1",
+        "NOW SPORTS 1",
+        "NOW_sports_1",
+        "NOW sports 1HD"
+      ],
+      "logo": "logo/out/NOW sports 1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW sports 2",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWsports2",
+        "NOW SPORTS 2",
+        "NOW_sports_2",
+        "NOW sports 2HD"
+      ],
+      "logo": "logo/out/NOW sports 2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW sports 3",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWsports3",
+        "NOW SPORTS 3",
+        "NOW_sports_3",
+        "NOW sports 3HD"
+      ],
+      "logo": "logo/out/NOW sports 3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW sports 4",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWsports4",
+        "NOW SPORTS 4",
+        "NOW_sports_4",
+        "NOW sports 4HD"
+      ],
+      "logo": "logo/out/NOW sports 4.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW sports 5",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWsports5",
+        "NOW SPORTS 5",
+        "NOW_sports_5",
+        "NOW sports 5HD"
+      ],
+      "logo": "logo/out/NOW sports 5.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW sports 6",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWsports6",
+        "NOW SPORTS 6",
+        "NOW_sports_6",
+        "NOW sports 6HD"
+      ],
+      "logo": "logo/out/NOW sports 6.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW sports 7",
+      "group": "港澳台频道",
+      "aliases": [
+        "NOWsports7",
+        "NOW SPORTS 7",
+        "NOW_sports_7",
+        "NOW sports 7HD"
+      ],
+      "logo": "logo/out/NOW sports 7.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now Sports Plus",
+      "group": "港澳台频道",
+      "aliases": [
+        "NowSportsPlus",
+        "NOW SPORTS PLUS",
+        "Now_Sports_Plus",
+        "Now Sports PlusHD"
+      ],
+      "logo": "logo/out/Now Sports Plus.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "千禧经典台",
+      "group": "港澳台频道",
+      "aliases": [
+        "千禧經典",
+        "千禧经典",
+        "千禧經典台",
+        "千禧經典臺",
+        "千禧經典頻道",
+        "千禧经典频道",
+        "千禧經典臺HD",
+        "千禧经典台HD"
+      ],
+      "logo": "logo/out/千禧经典台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 儿童台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 儿童",
+        "TVB 兒童",
+        "TVB儿童台",
+        "TVB兒童臺",
+        "TVB 兒童台",
+        "TVB 兒童臺",
+        "TVB_儿童台",
+        "TVB_兒童臺",
+        "TVB 儿童频道",
+        "TVB 兒童頻道",
+        "TVB 儿童台HD",
+        "TVB 兒童臺HD",
+        "TVB儿童"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "黄金华语剧",
+      "group": "港澳台频道",
+      "aliases": [
+        "黃金華語劇",
+        "黃金華語劇臺",
+        "黄金华语剧台",
+        "黃金華語劇HD",
+        "黃金華語劇頻道",
+        "黄金华语剧HD",
+        "黄金华语剧频道",
+        "黄金华剧"
+      ],
+      "logo": "logo/out/黄金华语剧.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 华语剧",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB华语剧",
+        "TVB華語劇",
+        "TVB 華語劇",
+        "TVB_华语剧",
+        "TVB_華語劇",
+        "TVB 华语剧台",
+        "TVB 華語劇臺",
+        "TVB 华语剧HD",
+        "TVB 华语剧频道",
+        "TVB 華語劇HD",
+        "TVB 華語劇頻道"
+      ],
+      "logo": "logo/out/TVB 华语剧.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 戏曲台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 戏曲",
+        "TVB 戲曲",
+        "TVB戏曲台",
+        "TVB戲曲臺",
+        "TVB 戲曲台",
+        "TVB 戲曲臺",
+        "TVB_戏曲台",
+        "TVB_戲曲臺",
+        "TVB 戏曲频道",
+        "TVB 戲曲頻道",
+        "TVB 戏曲台HD",
+        "TVB 戲曲臺HD"
+      ],
+      "logo": "logo/out/TVB 戏曲台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 亚洲剧",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB亚洲剧",
+        "TVB亞洲劇",
+        "TVB 亞洲劇",
+        "TVB_亚洲剧",
+        "TVB_亞洲劇",
+        "TVB 亚洲剧台",
+        "TVB 亞洲劇臺",
+        "TVB 亚洲剧HD",
+        "TVB 亚洲剧频道",
+        "TVB 亞洲劇HD",
+        "TVB 亞洲劇頻道"
+      ],
+      "logo": "logo/out/TVB 亚洲剧.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 粤语台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 粤语",
+        "TVB 粵語",
+        "TVB粤语台",
+        "TVB粵語臺",
+        "TVB 粵語台",
+        "TVB 粵語臺",
+        "TVB_粤语台",
+        "TVB_粵語臺",
+        "TVB 粤语频道",
+        "TVB 粵語頻道",
+        "TVB 粤语台HD",
+        "TVB 粵語臺HD",
+        "TVB粤语"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB    EYT",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVBEYT",
+        "TVB____EYT",
+        "TVB    EYTHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 奖门人",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB奖门人",
+        "TVB獎門人",
+        "TVB 獎門人",
+        "TVB_奖门人",
+        "TVB_獎門人",
+        "TVB 奖门人台",
+        "TVB 獎門人臺",
+        "TVB 奖门人HD",
+        "TVB 奖门人频道",
+        "TVB 獎門人HD",
+        "TVB 獎門人頻道",
+        "奖门人"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 识食台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 識食",
+        "TVB 识食",
+        "TVB識食臺",
+        "TVB识食台",
+        "TVB 識食台",
+        "TVB 識食臺",
+        "TVB_識食臺",
+        "TVB_识食台",
+        "TVB 識食頻道",
+        "TVB 识食频道",
+        "TVB 識食臺HD",
+        "TVB 识食台HD",
+        "识食台"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 识叹台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 識嘆",
+        "TVB 识叹",
+        "TVB識嘆臺",
+        "TVB识叹台",
+        "TVB 識嘆台",
+        "TVB 識嘆臺",
+        "TVB_識嘆臺",
+        "TVB_识叹台",
+        "TVB 識嘆頻道",
+        "TVB 识叹频道",
+        "TVB 識嘆臺HD",
+        "TVB 识叹台HD",
+        "识叹台"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 音乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 音乐",
+        "TVB 音樂",
+        "TVB音乐台",
+        "TVB音樂臺",
+        "TVB 音樂台",
+        "TVB 音樂臺",
+        "TVB_音乐台",
+        "TVB_音樂臺",
+        "TVB 音乐频道",
+        "TVB 音樂頻道",
+        "TVB 音乐台HD",
+        "TVB 音樂臺HD",
+        "TVB音乐"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 金曲台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 金曲",
+        "TVB金曲台",
+        "TVB金曲臺",
+        "TVB 金曲臺",
+        "TVB_金曲台",
+        "TVB_金曲臺",
+        "TVB 金曲頻道",
+        "TVB 金曲频道",
+        "TVB 金曲台HD",
+        "TVB 金曲臺HD",
+        "金曲台"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 煲剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 煲剧",
+        "TVB 煲劇",
+        "TVB煲剧台",
+        "TVB煲劇臺",
+        "TVB 煲劇台",
+        "TVB 煲劇臺",
+        "TVB_煲剧台",
+        "TVB_煲劇臺",
+        "TVB 煲剧频道",
+        "TVB 煲劇頻道",
+        "TVB 煲剧台HD",
+        "TVB 煲劇臺HD",
+        "煲剧台"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 剧场台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 剧场",
+        "TVB 劇場",
+        "TVB剧场台",
+        "TVB劇場臺",
+        "TVB 劇場台",
+        "TVB 劇場臺",
+        "TVB_剧场台",
+        "TVB_劇場臺",
+        "TVB 剧场频道",
+        "TVB 劇場頻道",
+        "TVB 剧场台HD",
+        "TVB 劇場臺HD",
+        "TVB剧场"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 话当年",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB話當年",
+        "TVB话当年",
+        "TVB 話當年",
+        "TVB_話當年",
+        "TVB_话当年",
+        "TVB 話當年臺",
+        "TVB 话当年台",
+        "TVB 話當年HD",
+        "TVB 話當年頻道",
+        "TVB 话当年HD",
+        "TVB 话当年频道",
+        "话当年"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB 体育台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB 体育",
+        "TVB 體育",
+        "TVB体育台",
+        "TVB體育臺",
+        "TVB 體育台",
+        "TVB 體育臺",
+        "TVB_体育台",
+        "TVB_體育臺",
+        "TVB 体育频道",
+        "TVB 體育頻道",
+        "TVB 体育台HD",
+        "TVB 體育臺HD",
+        "TVB体育"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "黄金翡翠台",
+      "group": "港澳台频道",
+      "aliases": [
+        "黃金翡翠",
+        "黄金翡翠",
+        "黃金翡翠台",
+        "黃金翡翠臺",
+        "黃金翡翠頻道",
+        "黄金翡翠频道",
+        "黃金翡翠臺HD",
+        "黄金翡翠台HD"
+      ],
+      "logo": "logo/out/黄金翡翠台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "凤凰中文",
+      "group": "港澳台频道",
+      "aliases": [
+        "鳳凰中文",
+        "凤凰中文台",
+        "鳳凰中文台",
+        "鳳凰中文臺",
+        "凤凰中文HD",
+        "凤凰中文频道",
+        "鳳凰中文HD",
+        "鳳凰中文頻道",
+        "凤凰卫视中文台",
+        "鳳凰衛視中文台",
+        "Phoenix Chinese",
+        "凤凰卫视·中文“72小时回看”",
+        "凤凰卫视·中文「72小时回看」",
+        "鳳凰衛視·中文「72小时回看」",
+        "鳳凰衛視·中文「72小時回看」"
+      ],
+      "logo": "logo/out/凤凰中文.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "凤凰香港",
+      "group": "港澳台频道",
+      "aliases": [
+        "鳳凰香港",
+        "凤凰香港台",
+        "鳳凰香港台",
+        "鳳凰香港臺",
+        "凤凰香港HD",
+        "凤凰香港频道",
+        "鳳凰香港HD",
+        "鳳凰香港頻道",
+        "凤凰卫视香港台",
+        "鳳凰衛視香港台",
+        "凤凰卫视·香港“72小时回看”",
+        "凤凰卫视·香港「72小时回看」",
+        "鳳凰衛視·香港「72小时回看」",
+        "鳳凰衛視·香港「72小時回看」",
+        "Phoenix Hong Kong"
+      ],
+      "logo": "logo/out/凤凰香港.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "凤凰资讯",
+      "group": "港澳台频道",
+      "aliases": [
+        "鳳凰資訊",
+        "凤凰资讯台",
+        "鳳凰資訊台",
+        "鳳凰資訊臺",
+        "凤凰资讯HD",
+        "凤凰资讯频道",
+        "鳳凰資訊HD",
+        "鳳凰資訊頻道",
+        "凤凰卫视资讯台",
+        "鳳凰衛視資訊台",
+        "凤凰卫视·资讯“72小时回看”",
+        "凤凰卫视·资讯「72小时回看」",
+        "鳳凰衛視·資訊「72小时回看」",
+        "鳳凰衛視·資訊「72小時回看」",
+        "Phoenix InfoNews"
+      ],
+      "logo": "logo/out/凤凰资讯.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVB娱乐新闻",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVB娛樂新聞",
+        "TVB娛樂新聞臺",
+        "TVB娱乐新闻台",
+        "TVB娛樂新聞HD",
+        "TVB娛樂新聞頻道",
+        "TVB娱乐新闻HD",
+        "TVB娱乐新闻频道"
+      ],
+      "logo": "logo/out/TVB娱乐新闻.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "美亚电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "美亚电影",
+        "美亞電影",
+        "美亞電影台",
+        "美亞電影臺",
+        "美亚电影频道",
+        "美亞電影頻道",
+        "美亚电影台HD",
+        "美亞電影臺HD"
+      ],
+      "logo": "logo/out/美亚电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "天映经典",
+      "group": "港澳台频道",
+      "aliases": [
+        "天映經典",
+        "天映經典臺",
+        "天映经典台",
+        "天映經典HD",
+        "天映經典頻道",
+        "天映经典HD",
+        "天映经典频道",
+        "Celestial Classic Movies"
+      ],
+      "logo": "logo/out/天映经典.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "台视",
+      "group": "港澳台频道",
+      "aliases": [
+        "台視",
+        "臺視",
+        "TTV",
+        "台视台",
+        "臺視臺",
+        "台视HD",
+        "台视频道",
+        "臺視HD",
+        "臺視頻道"
+      ],
+      "logo": "logo/out/台视.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中视",
+      "group": "港澳台频道",
+      "aliases": [
+        "中視",
+        "中視臺",
+        "中视台",
+        "中視HD",
+        "中視頻道",
+        "中视HD",
+        "中视频道"
+      ],
+      "logo": "logo/out/中视.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "民视",
+      "group": "港澳台频道",
+      "aliases": [
+        "民視",
+        "FTV",
+        "民視臺",
+        "民视台",
+        "民視HD",
+        "民視頻道",
+        "民视HD",
+        "民视频道"
+      ],
+      "logo": "logo/out/民视.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "华视",
+      "group": "港澳台频道",
+      "aliases": [
+        "華視",
+        "CTS",
+        "华视台",
+        "華視臺",
+        "华视HD",
+        "华视频道",
+        "華視HD",
+        "華視頻道"
+      ],
+      "logo": "logo/out/华视.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "公视",
+      "group": "港澳台频道",
+      "aliases": [
+        "公視",
+        "PTS",
+        "公視臺",
+        "公视台",
+        "公視HD",
+        "公視頻道",
+        "公视HD",
+        "公视频道"
+      ],
+      "logo": "logo/out/公视.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "公视2",
+      "group": "港澳台频道",
+      "aliases": [
+        "公視2",
+        "公視2HD",
+        "公视2HD"
+      ],
+      "logo": "logo/out/公视2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "公视戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "公視戲劇",
+        "公视戏剧",
+        "公視戲劇台",
+        "公視戲劇臺",
+        "公視戲劇頻道",
+        "公视戏剧频道",
+        "公視戲劇臺HD",
+        "公视戏剧台HD"
+      ],
+      "logo": "logo/out/公视戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "民视第壹台",
+      "group": "港澳台频道",
+      "aliases": [
+        "民視第壹",
+        "民视第壹",
+        "民視第壹台",
+        "民視第壹臺",
+        "民視第壹頻道",
+        "民视第壹频道",
+        "民視第壹臺HD",
+        "民视第壹台HD",
+        "民视第一台"
+      ],
+      "logo": "logo/out/民视第壹台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "民视台湾台",
+      "group": "港澳台频道",
+      "aliases": [
+        "民視臺灣",
+        "民视台湾",
+        "民視台灣台",
+        "民視臺灣台",
+        "民視臺灣臺",
+        "民視臺灣頻道",
+        "民视台湾频道",
+        "民視臺灣台HD",
+        "民视台湾台HD"
+      ],
+      "logo": "logo/out/民视台湾台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "民视影剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "民視影劇",
+        "民视影剧",
+        "民視影劇台",
+        "民視影劇臺",
+        "民視影劇頻道",
+        "民视影剧频道",
+        "民視影劇臺HD",
+        "民视影剧台HD"
+      ],
+      "logo": "logo/out/民视影剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "民视综艺台",
+      "group": "港澳台频道",
+      "aliases": [
+        "民視綜藝",
+        "民视综艺",
+        "民視綜藝台",
+        "民視綜藝臺",
+        "民視綜藝頻道",
+        "民视综艺频道",
+        "民視綜藝臺HD",
+        "民视综艺台HD"
+      ],
+      "logo": "logo/out/民视综艺台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華戲劇",
+        "龙华戏剧",
+        "龍華戲劇台",
+        "龍華戲劇臺",
+        "龍華戲劇頻道",
+        "龙华戏剧频道",
+        "龍華戲劇臺HD",
+        "龙华戏剧台HD"
+      ],
+      "logo": "logo/out/龙华戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华影剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華影劇",
+        "龙华影剧",
+        "龍華影劇台",
+        "龍華影劇臺",
+        "龍華影劇頻道",
+        "龙华影剧频道",
+        "龍華影劇臺HD",
+        "龙华影剧台HD"
+      ],
+      "logo": "logo/out/龙华影剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华偶像台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華偶像",
+        "龙华偶像",
+        "龍華偶像台",
+        "龍華偶像臺",
+        "龍華偶像頻道",
+        "龙华偶像频道",
+        "龍華偶像臺HD",
+        "龙华偶像台HD"
+      ],
+      "logo": "logo/out/龙华偶像台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华日韩台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華日韓",
+        "龙华日韩",
+        "龍華日韓台",
+        "龍華日韓臺",
+        "龍華日韓頻道",
+        "龙华日韩频道",
+        "龍華日韓臺HD",
+        "龙华日韩台HD"
+      ],
+      "logo": "logo/out/龙华日韩台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华经典台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華經典",
+        "龙华经典",
+        "龍華經典台",
+        "龍華經典臺",
+        "龍華經典頻道",
+        "龙华经典频道",
+        "龍華經典臺HD",
+        "龙华经典台HD"
+      ],
+      "logo": "logo/out/龙华经典台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华卡通台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華卡通",
+        "龙华卡通",
+        "龍華卡通台",
+        "龍華卡通臺",
+        "龍華卡通頻道",
+        "龙华卡通频道",
+        "龍華卡通臺HD",
+        "龙华卡通台HD"
+      ],
+      "logo": "logo/out/龙华卡通台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MOMO亲子台",
+      "group": "港澳台频道",
+      "aliases": [
+        "MOMO亲子",
+        "MOMO親子",
+        "MOMO親子台",
+        "MOMO親子臺",
+        "MOMO亲子频道",
+        "MOMO親子頻道",
+        "MOMO亲子台HD",
+        "MOMO親子臺HD"
+      ],
+      "logo": "logo/out/MOMO亲子台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MOMO综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "MOMO綜合",
+        "MOMO综合",
+        "MOMO綜合台",
+        "MOMO綜合臺",
+        "MOMO綜合頻道",
+        "MOMO综合频道",
+        "MOMO綜合臺HD",
+        "MOMO综合台HD"
+      ],
+      "logo": "logo/out/MOMO综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "纬来综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "緯來綜合",
+        "纬来综合",
+        "緯來綜合台",
+        "緯來綜合臺",
+        "緯來綜合頻道",
+        "纬来综合频道",
+        "緯來綜合臺HD",
+        "纬来综合台HD"
+      ],
+      "logo": "logo/out/纬来综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "纬来戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "緯來戲劇",
+        "纬来戏剧",
+        "緯來戲劇台",
+        "緯來戲劇臺",
+        "緯來戲劇頻道",
+        "纬来戏剧频道",
+        "緯來戲劇臺HD",
+        "纬来戏剧台HD"
+      ],
+      "logo": "logo/out/纬来戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "纬来育乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "緯來育樂",
+        "纬来育乐",
+        "緯來育樂台",
+        "緯來育樂臺",
+        "緯來育樂頻道",
+        "纬来育乐频道",
+        "緯來育樂臺HD",
+        "纬来育乐台HD"
+      ],
+      "logo": "logo/out/纬来育乐台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "纬来日本台",
+      "group": "港澳台频道",
+      "aliases": [
+        "緯來日本",
+        "纬来日本",
+        "緯來日本台",
+        "緯來日本臺",
+        "緯來日本頻道",
+        "纬来日本频道",
+        "緯來日本臺HD",
+        "纬来日本台HD"
+      ],
+      "logo": "logo/out/纬来日本台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "纬来体育台",
+      "group": "港澳台频道",
+      "aliases": [
+        "緯來體育",
+        "纬来体育",
+        "緯來體育台",
+        "緯來體育臺",
+        "緯來體育頻道",
+        "纬来体育频道",
+        "緯來體育臺HD",
+        "纬来体育台HD"
+      ],
+      "logo": "logo/out/纬来体育台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "纬来精采台",
+      "group": "港澳台频道",
+      "aliases": [
+        "緯來精采",
+        "纬来精采",
+        "緯來精采台",
+        "緯來精采臺",
+        "緯來精采頻道",
+        "纬来精采频道",
+        "緯來精采臺HD",
+        "纬来精采台HD"
+      ],
+      "logo": "logo/out/纬来精采台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "三立台湾台",
+      "group": "港澳台频道",
+      "aliases": [
+        "三立台湾",
+        "三立臺灣",
+        "三立台灣台",
+        "三立臺灣台",
+        "三立臺灣臺",
+        "三立台湾频道",
+        "三立臺灣頻道",
+        "三立台湾台HD",
+        "三立臺灣台HD"
+      ],
+      "logo": "logo/out/三立台湾台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "三立戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "三立戏剧",
+        "三立戲劇",
+        "三立戲劇台",
+        "三立戲劇臺",
+        "三立戏剧频道",
+        "三立戲劇頻道",
+        "三立戏剧台HD",
+        "三立戲劇臺HD"
+      ],
+      "logo": "logo/out/三立戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "三立综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "三立綜合",
+        "三立综合",
+        "三立綜合台",
+        "三立綜合臺",
+        "三立綜合頻道",
+        "三立综合频道",
+        "三立綜合臺HD",
+        "三立综合台HD"
+      ],
+      "logo": "logo/out/三立综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "三立都会台",
+      "group": "港澳台频道",
+      "aliases": [
+        "三立都会",
+        "三立都會",
+        "三立都會台",
+        "三立都會臺",
+        "三立都会频道",
+        "三立都會頻道",
+        "三立都会台HD",
+        "三立都會臺HD"
+      ],
+      "logo": "logo/out/三立都会台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVBS",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVBSHD"
+      ],
+      "logo": "logo/out/TVBS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVBS-N HD",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVBS-NHD",
+        "TVBS-N_HD",
+        "TVBS-N HDHD",
+        "TVBS News"
+      ],
+      "logo": "logo/out/TVBS-N HD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVBS asia",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVBSasia",
+        "TVBS ASIA",
+        "TVBS_asia",
+        "TVBS asiaHD"
+      ],
+      "logo": "logo/out/TVBS asia.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVBS精采台",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVBS精采",
+        "TVBS精采臺",
+        "TVBS精采頻道",
+        "TVBS精采频道",
+        "TVBS精采台HD",
+        "TVBS精采臺HD"
+      ],
+      "logo": "logo/out/TVBS精采台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVBS-G  HD",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVBS-GHD",
+        "TVBS-G__HD",
+        "TVBS-G  HDHD"
+      ],
+      "logo": "logo/out/TVBS-G  HD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA影剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA影剧",
+        "ELTA影劇",
+        "ELTA影劇臺",
+        "ELTA影居台",
+        "ELTA影居臺",
+        "ELTA影剧频道",
+        "ELTA影劇頻道",
+        "ELTA影剧台HD",
+        "ELTA影劇臺HD"
+      ],
+      "logo": "logo/out/ELTA影剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA綜合",
+        "ELTA综合",
+        "ELTA綜合台",
+        "ELTA綜合臺",
+        "ELTA綜合頻道",
+        "ELTA综合频道",
+        "ELTA綜合臺HD",
+        "ELTA综合台HD"
+      ],
+      "logo": "logo/out/ELTA综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA日韩台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA日韓",
+        "ELTA日韩",
+        "ELTA日韓台",
+        "ELTA日韓臺",
+        "ELTA日韓頻道",
+        "ELTA日韩频道",
+        "ELTA日韓臺HD",
+        "ELTA日韩台HD"
+      ],
+      "logo": "logo/out/ELTA日韩台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "EYE 旅游台",
+      "group": "港澳台频道",
+      "aliases": [
+        "EYE 旅游",
+        "EYE 旅遊",
+        "EYE旅游台",
+        "EYE旅遊臺",
+        "EYE 旅遊台",
+        "EYE 旅遊臺",
+        "EYE_旅游台",
+        "EYE_旅遊臺",
+        "EYE 旅游频道",
+        "EYE 旅遊頻道",
+        "EYE 旅游台HD",
+        "EYE 旅遊臺HD"
+      ],
+      "logo": "logo/out/EYE 旅游台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "EYE 戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "EYE 戏剧",
+        "EYE 戲劇",
+        "EYE戏剧台",
+        "EYE戲劇臺",
+        "EYE 戲劇台",
+        "EYE 戲劇臺",
+        "EYE_戏剧台",
+        "EYE_戲劇臺",
+        "EYE 戏剧频道",
+        "EYE 戲劇頻道",
+        "EYE 戏剧台HD",
+        "EYE 戲劇臺HD"
+      ],
+      "logo": "logo/out/EYE 戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "八大第壹台",
+      "group": "港澳台频道",
+      "aliases": [
+        "八大第壹",
+        "八大第壹臺",
+        "八大第壹頻道",
+        "八大第壹频道",
+        "八大第壹台HD",
+        "八大第壹臺HD",
+        "八大第一台"
+      ],
+      "logo": "logo/out/八大第壹台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "八大综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "八大綜合",
+        "八大综合",
+        "八大綜合台",
+        "八大綜合臺",
+        "八大綜合頻道",
+        "八大综合频道",
+        "八大綜合臺HD",
+        "八大综合台HD"
+      ],
+      "logo": "logo/out/八大综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "八大戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "八大戏剧",
+        "八大戲劇",
+        "八大戲劇台",
+        "八大戲劇臺",
+        "八大戏剧频道",
+        "八大戲劇頻道",
+        "八大戏剧台HD",
+        "八大戲劇臺HD"
+      ],
+      "logo": "logo/out/八大戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "八大娱乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "八大娛樂",
+        "八大娱乐",
+        "八大娛樂台",
+        "八大娛樂臺",
+        "八大娛樂頻道",
+        "八大娱乐频道",
+        "八大娛樂臺HD",
+        "八大娱乐台HD"
+      ],
+      "logo": "logo/out/八大娱乐台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "八大精彩台",
+      "group": "港澳台频道",
+      "aliases": [
+        "八大精彩",
+        "八大精彩臺",
+        "八大精彩頻道",
+        "八大精彩频道",
+        "八大精彩台HD",
+        "八大精彩臺HD"
+      ],
+      "logo": "logo/out/八大精彩台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "八大综艺台",
+      "group": "港澳台频道",
+      "aliases": [
+        "八大綜藝",
+        "八大综艺",
+        "八大綜藝台",
+        "八大綜藝臺",
+        "八大綜藝頻道",
+        "八大综艺频道",
+        "八大綜藝臺HD",
+        "八大综艺台HD"
+      ],
+      "logo": "logo/out/八大综艺台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "采昌影剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "採昌影劇",
+        "采昌影剧",
+        "採昌影劇臺",
+        "采昌影劇台",
+        "採昌影劇頻道",
+        "采昌影剧频道",
+        "採昌影劇臺HD",
+        "采昌影剧台HD"
+      ],
+      "logo": "logo/out/采昌影剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "华艺综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "华艺综合",
+        "華藝綜合",
+        "華藝綜合台",
+        "華藝綜合臺",
+        "华艺综合频道",
+        "華藝綜合頻道",
+        "华艺综合台HD",
+        "華藝綜合臺HD"
+      ],
+      "logo": "logo/out/华艺综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天日本台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天日本",
+        "靖天日本臺",
+        "靖天日本頻道",
+        "靖天日本频道",
+        "靖天日本台HD",
+        "靖天日本臺HD"
+      ],
+      "logo": "logo/out/靖天日本台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天戏剧",
+        "靖天戲劇",
+        "靖天戲劇台",
+        "靖天戲劇臺",
+        "靖天戏剧频道",
+        "靖天戲劇頻道",
+        "靖天戏剧台HD",
+        "靖天戲劇臺HD"
+      ],
+      "logo": "logo/out/靖天戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天国际台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天国际",
+        "靖天國際",
+        "靖天國際台",
+        "靖天國際臺",
+        "靖天国际频道",
+        "靖天國際頻道",
+        "靖天国际台HD",
+        "靖天國際臺HD"
+      ],
+      "logo": "logo/out/靖天国际台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天欢乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天欢乐",
+        "靖天歡樂",
+        "靖天歡樂台",
+        "靖天歡樂臺",
+        "靖天欢乐频道",
+        "靖天歡樂頻道",
+        "靖天欢乐台HD",
+        "靖天歡樂臺HD"
+      ],
+      "logo": "logo/out/靖天欢乐台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天綜合",
+        "靖天综合",
+        "靖天綜合台",
+        "靖天綜合臺",
+        "靖天綜合頻道",
+        "靖天综合频道",
+        "靖天綜合臺HD",
+        "靖天综合台HD"
+      ],
+      "logo": "logo/out/靖天综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天资讯台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天資訊",
+        "靖天资讯",
+        "靖天資訊台",
+        "靖天資訊臺",
+        "靖天資訊頻道",
+        "靖天资讯频道",
+        "靖天資訊臺HD",
+        "靖天资讯台HD"
+      ],
+      "logo": "logo/out/靖天资讯台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天育乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天育乐",
+        "靖天育樂",
+        "靖天育樂台",
+        "靖天育樂臺",
+        "靖天育乐频道",
+        "靖天育樂頻道",
+        "靖天育乐台HD",
+        "靖天育樂臺HD"
+      ],
+      "logo": "logo/out/靖天育乐台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天卡通台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天卡通",
+        "靖天卡通臺",
+        "靖天卡通頻道",
+        "靖天卡通频道",
+        "靖天卡通台HD",
+        "靖天卡通臺HD"
+      ],
+      "logo": "logo/out/靖天卡通台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖洋戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖洋戏剧",
+        "靖洋戲劇",
+        "靖洋戲劇台",
+        "靖洋戲劇臺",
+        "靖洋戏剧频道",
+        "靖洋戲劇頻道",
+        "靖洋戏剧台HD",
+        "靖洋戲劇臺HD"
+      ],
+      "logo": "logo/out/靖洋戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖洋卡通台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖洋卡通",
+        "靖洋卡通臺",
+        "靖洋卡通頻道",
+        "靖洋卡通频道",
+        "靖洋卡通台HD",
+        "靖洋卡通臺HD"
+      ],
+      "logo": "logo/out/靖洋卡通台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中视菁采台",
+      "group": "港澳台频道",
+      "aliases": [
+        "中視菁採",
+        "中视菁采",
+        "中視菁採臺",
+        "中視菁采台",
+        "中視菁採頻道",
+        "中视菁采频道",
+        "中視菁採臺HD",
+        "中视菁采台HD"
+      ],
+      "logo": "logo/out/中视菁采台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中视经典台",
+      "group": "港澳台频道",
+      "aliases": [
+        "中視經典",
+        "中视经典",
+        "中視經典台",
+        "中視經典臺",
+        "中視經典頻道",
+        "中视经典频道",
+        "中視經典臺HD",
+        "中视经典台HD"
+      ],
+      "logo": "logo/out/中视经典台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "台湾戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "台湾戏剧",
+        "臺灣戲劇",
+        "台灣戲劇台",
+        "臺灣戲劇臺",
+        "台湾戏剧频道",
+        "臺灣戲劇頻道",
+        "台湾戏剧台HD",
+        "臺灣戲劇臺HD"
+      ],
+      "logo": "logo/out/台湾戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中天综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "中天綜合",
+        "中天综合",
+        "中天綜合台",
+        "中天綜合臺",
+        "中天綜合頻道",
+        "中天综合频道",
+        "中天綜合臺HD",
+        "中天综合台HD"
+      ],
+      "logo": "logo/out/中天综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中天娱乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "中天娛樂",
+        "中天娱乐",
+        "中天娛樂台",
+        "中天娛樂臺",
+        "中天娛樂頻道",
+        "中天娱乐频道",
+        "中天娛樂臺HD",
+        "中天娱乐台HD"
+      ],
+      "logo": "logo/out/中天娱乐台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森戏剧台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森戏剧",
+        "東森戲劇",
+        "東森戲劇台",
+        "東森戲劇臺",
+        "东森戏剧频道",
+        "東森戲劇頻道",
+        "东森戏剧台HD",
+        "東森戲劇臺HD"
+      ],
+      "logo": "logo/out/东森戏剧台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森综合",
+        "東森綜合",
+        "東森綜合台",
+        "東森綜合臺",
+        "东森综合频道",
+        "東森綜合頻道",
+        "东森综合台HD",
+        "東森綜合臺HD"
+      ],
+      "logo": "logo/out/东森综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森超视台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森超视",
+        "東森超視",
+        "東森超視台",
+        "東森超視臺",
+        "东森超视频道",
+        "東森超視頻道",
+        "东森超视台HD",
+        "東森超視臺HD"
+      ],
+      "logo": "logo/out/东森超视台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森幼幼台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森幼幼",
+        "東森幼幼",
+        "東森幼幼台",
+        "東森幼幼臺",
+        "东森幼幼频道",
+        "東森幼幼頻道",
+        "东森幼幼台HD",
+        "東森幼幼臺HD"
+      ],
+      "logo": "logo/out/东森幼幼台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "美食星球台",
+      "group": "港澳台频道",
+      "aliases": [
+        "美食星球",
+        "美食星球檯",
+        "美食星球頻道",
+        "美食星球频道",
+        "美食星球台HD",
+        "美食星球檯HD"
+      ],
+      "logo": "logo/out/美食星球台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "亚洲旅游台",
+      "group": "港澳台频道",
+      "aliases": [
+        "亚洲旅游",
+        "亞洲旅遊",
+        "亞洲旅遊台",
+        "亞洲旅遊臺",
+        "亚洲旅游频道",
+        "亞洲旅遊頻道",
+        "亚洲旅游台HD",
+        "亞洲旅遊臺HD"
+      ],
+      "logo": "logo/out/亚洲旅游台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "亚洲美食台",
+      "group": "港澳台频道",
+      "aliases": [
+        "亚洲美食",
+        "亞洲美食",
+        "亞洲美食台",
+        "亞洲美食臺",
+        "亚洲美食频道",
+        "亞洲美食頻道",
+        "亚洲美食台HD",
+        "亞洲美食臺HD"
+      ],
+      "logo": "logo/out/亚洲美食台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "高点综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "高点综合",
+        "高點綜合",
+        "高點綜合台",
+        "高點綜合臺",
+        "高点综合频道",
+        "高點綜合頻道",
+        "高点综合台HD",
+        "高點綜合臺HD"
+      ],
+      "logo": "logo/out/高点综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "台视综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "台视综合",
+        "臺視綜合",
+        "台視綜合台",
+        "臺視綜合臺",
+        "台视综合频道",
+        "臺視綜合頻道",
+        "台视综合台HD",
+        "臺視綜合臺HD"
+      ],
+      "logo": "logo/out/台视综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "韩国娱乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "韓國娛樂",
+        "韩国娱乐",
+        "韓國娛樂台",
+        "韓國娛樂臺",
+        "韓國娛樂頻道",
+        "韩国娱乐频道",
+        "韓國娛樂臺HD",
+        "韩国娱乐台HD"
+      ],
+      "logo": "logo/out/韩国娱乐台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "JET 综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "JET 綜合",
+        "JET 综合",
+        "JET綜合臺",
+        "JET综合台",
+        "JET 綜合台",
+        "JET 綜合臺",
+        "JET_綜合臺",
+        "JET_综合台",
+        "JET 綜合頻道",
+        "JET 综合频道",
+        "JET 綜合臺HD",
+        "JET 综合台HD"
+      ],
+      "logo": "logo/out/JET 综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "国兴卫视台",
+      "group": "港澳台频道",
+      "aliases": [
+        "国兴卫视",
+        "國興衛視",
+        "國興衛視台",
+        "國興衛視臺",
+        "国兴卫视频道",
+        "國興衛視頻道",
+        "国兴卫视台HD",
+        "國興衛視臺HD"
+      ],
+      "logo": "logo/out/国兴卫视台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "非凡商业台",
+      "group": "港澳台频道",
+      "aliases": [
+        "非凡商业",
+        "非凡商業",
+        "非凡商業台",
+        "非凡商業臺",
+        "非凡商业频道",
+        "非凡商業頻道",
+        "非凡商业台HD",
+        "非凡商業臺HD"
+      ],
+      "logo": "logo/out/非凡商业台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "第一商业台",
+      "group": "港澳台频道",
+      "aliases": [
+        "第一商业",
+        "第一商業",
+        "第一商業台",
+        "第一商業臺",
+        "第一商业频道",
+        "第一商業頻道",
+        "第一商业台HD",
+        "第一商業臺HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "年代MUCH台",
+      "group": "港澳台频道",
+      "aliases": [
+        "年代MUCH",
+        "年代MUCH臺",
+        "年代MUCH頻道",
+        "年代MUCH频道",
+        "年代MUCH台HD",
+        "年代MUCH臺HD"
+      ],
+      "logo": "logo/out/年代MUCH台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东风卫视台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东风卫视",
+        "東風衛視",
+        "東風衛視台",
+        "東風衛視臺",
+        "东风卫视频道",
+        "東風衛視頻道",
+        "东风卫视台HD",
+        "東風衛視臺HD"
+      ],
+      "logo": "logo/out/东风卫视台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "霹雳台湾台",
+      "group": "港澳台频道",
+      "aliases": [
+        "霹雳台湾",
+        "霹靂臺灣",
+        "霹靂台灣台",
+        "霹靂臺灣台",
+        "霹靂臺灣臺",
+        "霹雳台湾频道",
+        "霹靂臺灣頻道",
+        "霹雳台湾台HD",
+        "霹靂臺灣台HD"
+      ],
+      "logo": "logo/out/霹雳台湾台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "客家电视台",
+      "group": "港澳台频道",
+      "aliases": [
+        "客家电视",
+        "客家電視",
+        "客家電視台",
+        "客家電視臺",
+        "客家电视频道",
+        "客家電視頻道",
+        "客家电视台HD",
+        "客家電視臺HD"
+      ],
+      "logo": "logo/out/客家电视台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "金光布袋戏",
+      "group": "港澳台频道",
+      "aliases": [
+        "金光布袋戲",
+        "金光布袋戏台",
+        "金光布袋戲臺",
+        "金光布袋戏HD",
+        "金光布袋戏频道",
+        "金光布袋戲HD",
+        "金光布袋戲頻道"
+      ],
+      "logo": "logo/out/金光布袋戏.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "国会频道1台",
+      "group": "港澳台频道",
+      "aliases": [
+        "国会频道1",
+        "國會頻道1",
+        "國會頻道1台",
+        "國會頻道1臺",
+        "国会频道1频道",
+        "國會頻道1頻道",
+        "国会频道1台HD",
+        "國會頻道1臺HD"
+      ],
+      "logo": "logo/out/国会频道1台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "国会频道2台",
+      "group": "港澳台频道",
+      "aliases": [
+        "国会频道2",
+        "國會頻道2",
+        "國會頻道2台",
+        "國會頻道2臺",
+        "国会频道2频道",
+        "國會頻道2頻道",
+        "国会频道2台HD",
+        "國會頻道2臺HD"
+      ],
+      "logo": "logo/out/国会频道2台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "原住民电视台",
+      "group": "港澳台频道",
+      "aliases": [
+        "原住民电视",
+        "原住民電視",
+        "原住民電視台",
+        "原住民電視臺",
+        "原住民电视频道",
+        "原住民電視頻道",
+        "原住民电视台HD",
+        "原住民電視臺HD"
+      ],
+      "logo": "logo/out/原住民电视台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "猪哥亮歌厅秀",
+      "group": "港澳台频道",
+      "aliases": [
+        "豬哥亮歌廳秀",
+        "猪哥亮歌厅秀台",
+        "豬哥亮歌廳秀臺",
+        "猪哥亮歌厅秀HD",
+        "猪哥亮歌厅秀频道",
+        "豬哥亮歌廳秀HD",
+        "豬哥亮歌廳秀頻道"
+      ],
+      "logo": "logo/out/猪哥亮歌厅秀.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "空中英语教室",
+      "group": "港澳台频道",
+      "aliases": [
+        "空中英語教室",
+        "空中英語教室臺",
+        "空中英语教室台",
+        "空中英語教室HD",
+        "空中英語教室頻道",
+        "空中英语教室HD",
+        "空中英语教室频道"
+      ],
+      "logo": "logo/out/空中英语教室.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "麦卡贝综艺台",
+      "group": "港澳台频道",
+      "aliases": [
+        "麥卡貝綜藝",
+        "麦卡贝综艺",
+        "麥卡貝綜藝台",
+        "麥卡貝綜藝臺",
+        "麥卡貝綜藝頻道",
+        "麦卡贝综艺频道",
+        "麥卡貝綜藝臺HD",
+        "麦卡贝综艺台HD",
+        "麦卡贝"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ETtoday综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ETtoday綜合",
+        "ETtoday综合",
+        "ETTODAY綜合臺",
+        "ETTODAY综合台",
+        "ETtoday綜合台",
+        "ETtoday綜合臺",
+        "ETtoday綜合頻道",
+        "ETtoday综合频道",
+        "ETtoday綜合臺HD",
+        "ETtoday综合台HD"
+      ],
+      "logo": "logo/out/ETtoday综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTV生活英语台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTV生活英語",
+        "ELTV生活英语",
+        "ELTV生活英語台",
+        "ELTV生活英語臺",
+        "ELTV生活英語頻道",
+        "ELTV生活英语频道",
+        "ELTV生活英語臺HD",
+        "ELTV生活英语台HD"
+      ],
+      "logo": "logo/out/ELTV生活英语台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "LiveABC互动英语频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "LiveABC互动英语",
+        "LiveABC互動英語",
+        "LiveABC互动英语台",
+        "LiveABC互動英語臺",
+        "LIVEABC互动英语频道",
+        "LIVEABC互動英語頻道",
+        "LiveABC互動英語頻道",
+        "LiveABC互动英语频道HD",
+        "LiveABC互動英語頻道HD"
+      ],
+      "logo": "logo/out/LiveABC互动英语频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CN卡通",
+      "group": "港澳台频道",
+      "aliases": [
+        "CN卡通台",
+        "CN卡通臺",
+        "CN卡通HD",
+        "CN卡通頻道",
+        "CN卡通频道"
+      ],
+      "logo": "logo/out/CN卡通.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Animax",
+      "group": "港澳台频道",
+      "aliases": [
+        "ANIMAX",
+        "AnimaxHD"
+      ],
+      "logo": "logo/out/Animax.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Nick Jr",
+      "group": "港澳台频道",
+      "aliases": [
+        "NickJr",
+        "NICK JR",
+        "Nick_Jr",
+        "Nicke Jr",
+        "Nick JrHD"
+      ],
+      "logo": "logo/out/Nick Jr.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "曼迪日本台",
+      "group": "港澳台频道",
+      "aliases": [
+        "曼迪日本",
+        "曼迪日本臺",
+        "曼迪日本頻道",
+        "曼迪日本频道",
+        "曼迪日本台HD",
+        "曼迪日本臺HD"
+      ],
+      "logo": "logo/out/曼迪日本台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Nickelodeon",
+      "group": "港澳台频道",
+      "aliases": [
+        "NICKELODEON",
+        "NickelodeonHD"
+      ],
+      "logo": "logo/out/Nickelodeon.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CBeebies",
+      "group": "港澳台频道",
+      "aliases": [
+        "CBEEBIES",
+        "CBeebiesHD",
+        "BBCcbeebies"
+      ],
+      "logo": "logo/out/CBeebies.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CARTOONITO",
+      "group": "港澳台频道",
+      "aliases": [
+        "CARTOONITOHD"
+      ],
+      "logo": "logo/out/CARTOONITO.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Dreamworks",
+      "group": "港澳台频道",
+      "aliases": [
+        "DREAMWORKS",
+        "DreamworksHD"
+      ],
+      "logo": "logo/out/Dreamworks.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "人间卫视",
+      "group": "港澳台频道",
+      "aliases": [
+        "人間衛視",
+        "人間衛視臺",
+        "人间卫视台",
+        "人間衛視HD",
+        "人間衛視頻道",
+        "人间卫视HD",
+        "人间卫视频道"
+      ],
+      "logo": "logo/out/人间卫视.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "大爱一台",
+      "group": "港澳台频道",
+      "aliases": [
+        "大愛一",
+        "大爱一",
+        "大愛一台",
+        "大愛一臺",
+        "大愛一頻道",
+        "大爱一频道",
+        "大愛一臺HD",
+        "大爱一台HD"
+      ],
+      "logo": "logo/out/大爱一台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "大爱二台",
+      "group": "港澳台频道",
+      "aliases": [
+        "大愛二",
+        "大爱二",
+        "大愛二台",
+        "大愛二臺",
+        "大愛二頻道",
+        "大爱二频道",
+        "大愛二臺HD",
+        "大爱二台HD"
+      ],
+      "logo": "logo/out/大爱二台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "华藏卫视",
+      "group": "港澳台频道",
+      "aliases": [
+        "華藏衛視",
+        "华藏卫视台",
+        "華藏衛視臺",
+        "华藏卫视HD",
+        "华藏卫视频道",
+        "華藏衛視HD",
+        "華藏衛視頻道"
+      ],
+      "logo": "logo/out/华藏卫视.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "好消息1台",
+      "group": "港澳台频道",
+      "aliases": [
+        "好消息1",
+        "好消息1臺",
+        "好消息1頻道",
+        "好消息1频道",
+        "好消息1台HD",
+        "好消息1臺HD"
+      ],
+      "logo": "logo/out/好消息1台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "好消息2台",
+      "group": "港澳台频道",
+      "aliases": [
+        "好消息2",
+        "好消息2臺",
+        "好消息2頻道",
+        "好消息2频道",
+        "好消息2台HD",
+        "好消息2臺HD"
+      ],
+      "logo": "logo/out/好消息2台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "唯心电视台",
+      "group": "港澳台频道",
+      "aliases": [
+        "唯心电视",
+        "唯心電視",
+        "唯心電視台",
+        "唯心電視臺",
+        "唯心电视频道",
+        "唯心電視頻道",
+        "唯心电视台HD",
+        "唯心電視臺HD"
+      ],
+      "logo": "logo/out/唯心电视台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "无上师电视",
+      "group": "港澳台频道",
+      "aliases": [
+        "無上師電視",
+        "无上师电视台",
+        "無上師電視臺",
+        "无上师电视HD",
+        "无上师电视频道",
+        "無上師電視HD",
+        "無上師電視頻道",
+        "Supreme Master TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "生命电视台",
+      "group": "港澳台频道",
+      "aliases": [
+        "生命电视",
+        "生命電視",
+        "生命電視台",
+        "生命電視臺",
+        "生命电视频道",
+        "生命電視頻道",
+        "生命电视台HD",
+        "生命電視臺HD"
+      ],
+      "logo": "logo/out/生命电视台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "佛卫慈悲台",
+      "group": "港澳台频道",
+      "aliases": [
+        "佛卫慈悲",
+        "佛衛慈悲",
+        "佛衛慈悲台",
+        "佛衛慈悲臺",
+        "佛卫慈悲频道",
+        "佛衛慈悲頻道",
+        "佛卫慈悲台HD",
+        "佛衛慈悲臺HD"
+      ],
+      "logo": "logo/out/佛卫慈悲台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "古典音乐台",
+      "group": "港澳台频道",
+      "aliases": [
+        "古典音乐",
+        "古典音樂",
+        "古典音樂台",
+        "古典音樂臺",
+        "古典音乐频道",
+        "古典音樂頻道",
+        "古典音乐台HD",
+        "古典音樂臺HD"
+      ],
+      "logo": "logo/out/古典音乐台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "电影原声台CMusic",
+      "group": "港澳台频道",
+      "aliases": [
+        "电影原声台CMUSIC",
+        "電影原聲台CMusic",
+        "電影原聲臺CMUSIC",
+        "電影原聲臺CMusic",
+        "电影原声台CMusicHD",
+        "電影原聲臺CMusicHD"
+      ],
+      "logo": "logo/out/电影原声台CMusic.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Mezzo Live HD",
+      "group": "港澳台频道",
+      "aliases": [
+        "MezzoLiveHD",
+        "MEZZO LIVE HD",
+        "Mezzo_Live_HD",
+        "Mezzo Live HDHD"
+      ],
+      "logo": "logo/out/Mezzo Live HD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "FashionBox",
+      "group": "港澳台频道",
+      "aliases": [
+        "FASHIONBOX",
+        "FashionBoxHD"
+      ],
+      "logo": "logo/out/FashionBox.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Z",
+      "group": "港澳台频道",
+      "aliases": [
+        "ZHD"
+      ],
+      "logo": "logo/out/Z.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "智林体育台",
+      "group": "港澳台频道",
+      "aliases": [
+        "智林体育",
+        "智林體育",
+        "智林體育台",
+        "智林體育臺",
+        "智林体育频道",
+        "智林體育頻道",
+        "智林体育台HD",
+        "智林體育臺HD"
+      ],
+      "logo": "logo/out/智林体育台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯魅力台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯魅力",
+        "博斯魅力臺",
+        "博斯魅力頻道",
+        "博斯魅力频道",
+        "博斯魅力台HD",
+        "博斯魅力臺HD"
+      ],
+      "logo": "logo/out/博斯魅力台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯网球台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯網球",
+        "博斯网球",
+        "博斯網球台",
+        "博斯網球檯",
+        "博斯網球頻道",
+        "博斯网球频道",
+        "博斯網球檯HD",
+        "博斯网球台HD"
+      ],
+      "logo": "logo/out/博斯网球台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "EURO SPORTS",
+      "group": "港澳台频道",
+      "aliases": [
+        "EUROSPORTS",
+        "EURO_SPORTS",
+        "EURO SPORTSHD"
+      ],
+      "logo": "logo/out/EURO SPORTS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TRACE Urban",
+      "group": "港澳台频道",
+      "aliases": [
+        "TRACEUrban",
+        "TRACE URBAN",
+        "TRACE_Urban",
+        "TRACE UrbanHD"
+      ],
+      "logo": "logo/out/TRACE Urban.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Hami体育1台",
+      "group": "港澳台频道",
+      "aliases": [
+        "Hami体育1",
+        "Hami體育1",
+        "HAMI体育1台",
+        "HAMI體育1臺",
+        "Hami體育1台",
+        "Hami體育1臺",
+        "Hami体育1频道",
+        "Hami體育1頻道",
+        "Hami体育1台HD",
+        "Hami體育1臺HD"
+      ],
+      "logo": "logo/out/Hami体育1台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA宠物运动",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA寵物運動",
+        "ELTA宠物运动台",
+        "ELTA寵物運動臺",
+        "ELTA宠物运动HD",
+        "ELTA宠物运动频道",
+        "ELTA寵物運動HD",
+        "ELTA寵物運動頻道",
+        "ELTA宠物"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX1台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX1",
+        "ELTA體育MAX1",
+        "ELTA體育MAX1台",
+        "ELTA體育MAX1臺",
+        "ELTA体育MAX 1台",
+        "ELTA体育MAX1频道",
+        "ELTA體育MAX 1臺",
+        "ELTA體育MAX1頻道",
+        "ELTA体育MAX1台HD",
+        "ELTA體育MAX1臺HD"
+      ],
+      "logo": "logo/out/ELTA体育MAX1台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX2台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX2",
+        "ELTA體育MAX2",
+        "ELTA體育MAX2台",
+        "ELTA體育MAX2臺",
+        "ELTA体育MAX 2台",
+        "ELTA体育MAX2频道",
+        "ELTA體育MAX 2臺",
+        "ELTA體育MAX2頻道",
+        "ELTA体育MAX2台HD",
+        "ELTA體育MAX2臺HD"
+      ],
+      "logo": "logo/out/ELTA体育MAX2台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX3台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX3",
+        "ELTA體育MAX3",
+        "ELTA體育MAX3台",
+        "ELTA體育MAX3臺",
+        "ELTA体育MAX 3台",
+        "ELTA体育MAX3频道",
+        "ELTA體育MAX 3臺",
+        "ELTA體育MAX3頻道",
+        "ELTA体育MAX3台HD",
+        "ELTA體育MAX3臺HD"
+      ],
+      "logo": "logo/out/ELTA体育MAX3台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX4台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX4",
+        "ELTA體育MAX4",
+        "ELTA體育MAX4台",
+        "ELTA體育MAX4臺",
+        "ELTA体育MAX 4台",
+        "ELTA体育MAX4频道",
+        "ELTA體育MAX 4臺",
+        "ELTA體育MAX4頻道",
+        "ELTA体育MAX4台HD",
+        "ELTA體育MAX4臺HD"
+      ],
+      "logo": "logo/out/ELTA体育MAX4台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX5台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX5",
+        "ELTA體育MAX5",
+        "ELTA體育MAX5台",
+        "ELTA體育MAX5臺",
+        "ELTA体育MAX 5台",
+        "ELTA体育MAX5频道",
+        "ELTA體育MAX 5臺",
+        "ELTA體育MAX5頻道",
+        "ELTA体育MAX5台HD",
+        "ELTA體育MAX5臺HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX6台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX6",
+        "ELTA體育MAX6",
+        "ELTA體育MAX6台",
+        "ELTA體育MAX6臺",
+        "ELTA体育MAX 6台",
+        "ELTA体育MAX6频道",
+        "ELTA體育MAX 6臺",
+        "ELTA體育MAX6頻道",
+        "ELTA体育MAX6台HD",
+        "ELTA體育MAX6臺HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX7台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX7",
+        "ELTA體育MAX7",
+        "ELTA體育MAX7台",
+        "ELTA體育MAX7臺",
+        "ELTA体育MAX 7台",
+        "ELTA体育MAX7频道",
+        "ELTA體育MAX 7臺",
+        "ELTA體育MAX7頻道",
+        "ELTA体育MAX7台HD",
+        "ELTA體育MAX7臺HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育MAX8台",
+      "group": "港澳台频道",
+      "aliases": [
+        "ELTA体育MAX8",
+        "ELTA體育MAX8",
+        "ELTA體育MAX8台",
+        "ELTA體育MAX8臺",
+        "ELTA体育MAX 8台",
+        "ELTA体育MAX8频道",
+        "ELTA體育MAX 8臺",
+        "ELTA體育MAX8頻道",
+        "ELTA体育MAX8台HD",
+        "ELTA體育MAX8臺HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育台1",
+      "group": "港澳台频道",
+      "aliases": [
+        "愛爾達體育 一",
+        "爱尔达体育 一",
+        "ELTA體育台1",
+        "ELTA體育臺1",
+        "ELTA体育台1HD",
+        "ELTA體育臺1HD",
+        "爱尔达体育1",
+        "ELTA体育1",
+        "爱尔达体育一"
+      ],
+      "logo": "logo/out/ELTA体育台1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育台2",
+      "group": "港澳台频道",
+      "aliases": [
+        "愛爾達體育 二",
+        "爱尔达体育 二",
+        "ELTA體育台2",
+        "ELTA體育臺2",
+        "ELTA体育台2HD",
+        "ELTA體育臺2HD",
+        "爱尔达体育2",
+        "ELTA体育2",
+        "爱尔达体育二"
+      ],
+      "logo": "logo/out/ELTA体育台2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育台3",
+      "group": "港澳台频道",
+      "aliases": [
+        "愛爾達體育 三",
+        "爱尔达体育 三",
+        "ELTA體育台3",
+        "ELTA體育臺3",
+        "ELTA体育台3HD",
+        "ELTA體育臺3HD",
+        "爱尔达体育3",
+        "ELTA体育3",
+        "爱尔达体育三"
+      ],
+      "logo": "logo/out/ELTA体育台3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ELTA体育台4",
+      "group": "港澳台频道",
+      "aliases": [
+        "愛爾達體育 四",
+        "爱尔达体育 四",
+        "ELTA體育台4",
+        "ELTA體育臺4",
+        "ELTA体育台4HD",
+        "ELTA體育臺4HD",
+        "爱尔达体育4",
+        "ELTA体育4",
+        "爱尔达体育四"
+      ],
+      "logo": "logo/out/ELTA体育台4.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯高球一台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯高球一",
+        "博斯高球一臺",
+        "博斯高球一頻道",
+        "博斯高球一频道",
+        "博斯高球一台HD",
+        "博斯高球一臺HD"
+      ],
+      "logo": "logo/out/博斯高球一台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯高球二台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯高球二",
+        "博斯高球二臺",
+        "博斯高球二頻道",
+        "博斯高球二频道",
+        "博斯高球二台HD",
+        "博斯高球二臺HD"
+      ],
+      "logo": "logo/out/博斯高球二台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯无限一台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯无限一",
+        "博斯無限一",
+        "博斯無限一台",
+        "博斯無限一臺",
+        "博斯无限一频道",
+        "博斯無限一頻道",
+        "博斯无限一台HD",
+        "博斯無限一臺HD",
+        "博斯无限1"
+      ],
+      "logo": "logo/out/博斯无限一台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯无限二台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯无限二",
+        "博斯無限二",
+        "博斯無限二台",
+        "博斯無限二臺",
+        "博斯无限二频道",
+        "博斯無限二頻道",
+        "博斯无限二台HD",
+        "博斯無限二臺HD"
+      ],
+      "logo": "logo/out/博斯无限二台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯运动一台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯运动一",
+        "博斯運動一",
+        "博斯運動一台",
+        "博斯運動一臺",
+        "博斯运动一频道",
+        "博斯運動一頻道",
+        "博斯运动一台HD",
+        "博斯運動一臺HD"
+      ],
+      "logo": "logo/out/博斯运动一台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "博斯运动二台",
+      "group": "港澳台频道",
+      "aliases": [
+        "博斯运动二",
+        "博斯運動二",
+        "博斯運動二台",
+        "博斯運動二臺",
+        "博斯运动二频道",
+        "博斯運動二頻道",
+        "博斯运动二台HD",
+        "博斯運動二臺HD"
+      ],
+      "logo": "logo/out/博斯运动二台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "DAZN 1",
+      "group": "港澳台频道",
+      "aliases": [
+        "DAZN1",
+        "DAZN_1",
+        "DAZN 1HD"
+      ],
+      "logo": "logo/out/DAZN 1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "DAZN 2",
+      "group": "港澳台频道",
+      "aliases": [
+        "DAZN2",
+        "DAZN_2",
+        "DAZN 2HD"
+      ],
+      "logo": "logo/out/DAZN 2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "DAZN 3",
+      "group": "港澳台频道",
+      "aliases": [
+        "DAZN3",
+        "DAZN_3",
+        "DAZN 3HD"
+      ],
+      "logo": "logo/out/DAZN 3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Ginx TV电竞频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "Ginx TV电竞",
+        "Ginx TV電競",
+        "Ginx TV电竞台",
+        "Ginx TV電競臺",
+        "GinxTV电竞频道",
+        "GinxTV電競頻道",
+        "GINX TV电竞频道",
+        "GINX TV電競頻道",
+        "Ginx TV電競頻道",
+        "Ginx_TV电竞频道",
+        "Ginx_TV電競頻道",
+        "Ginx TV电竞频道HD",
+        "Ginx TV電競頻道HD",
+        "GINX TV"
+      ],
+      "logo": "logo/out/Ginx TV电竞频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TRACE Sport Stars",
+      "group": "港澳台频道",
+      "aliases": [
+        "TRACESportStars",
+        "TRACE SPORT STARS",
+        "TRACE_Sport_Stars",
+        "Trace Sport Stars",
+        "TRACE Sport StarsHD"
+      ],
+      "logo": "logo/out/TRACE Sport Stars.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "AXN",
+      "group": "港澳台频道",
+      "aliases": [
+        "AXNHD"
+      ],
+      "logo": "logo/out/AXN.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "壹电影",
+      "group": "港澳台频道",
+      "aliases": [
+        "壹電影",
+        "壹电影台",
+        "壹電影臺",
+        "壹电影HD",
+        "壹电影频道",
+        "壹電影HD",
+        "壹電影頻道"
+      ],
+      "logo": "logo/out/壹电影.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HBO原创",
+      "group": "港澳台频道",
+      "aliases": [
+        "HBO原創",
+        "HBO原创台",
+        "HBO原創臺",
+        "HBO原创HD",
+        "HBO原创频道",
+        "HBO原創HD",
+        "HBO原創頻道"
+      ],
+      "logo": "logo/out/HBO原创.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HBO强档",
+      "group": "港澳台频道",
+      "aliases": [
+        "HBO強檔",
+        "HBO強檔臺",
+        "HBO强档台",
+        "HBO強檔HD",
+        "HBO強檔頻道",
+        "HBO强档HD",
+        "HBO强档频道"
+      ],
+      "logo": "logo/out/HBO强档.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HBO家庭",
+      "group": "港澳台频道",
+      "aliases": [
+        "HBO家庭台",
+        "HBO家庭臺",
+        "HBO家庭HD",
+        "HBO家庭頻道",
+        "HBO家庭频道"
+      ],
+      "logo": "logo/out/HBO家庭.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CINEMAX",
+      "group": "港澳台频道",
+      "aliases": [
+        "CINEMAXHD"
+      ],
+      "logo": "logo/out/CINEMAX.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "数位电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "数位电影",
+        "數位電影",
+        "數位電影台",
+        "數位電影臺",
+        "数位电影频道",
+        "數位電影頻道",
+        "数位电影台HD",
+        "數位電影臺HD",
+        "Digital Movie"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天电影",
+        "靖天電影",
+        "靖天電影台",
+        "靖天電影臺",
+        "靖天电影频道",
+        "靖天電影頻道",
+        "靖天电影台HD",
+        "靖天電影臺HD"
+      ],
+      "logo": "logo/out/靖天电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "靖天映画台",
+      "group": "港澳台频道",
+      "aliases": [
+        "靖天映画",
+        "靖天映畫",
+        "靖天映畫台",
+        "靖天映畫臺",
+        "靖天映画频道",
+        "靖天映畫頻道",
+        "靖天映画台HD",
+        "靖天映畫臺HD"
+      ],
+      "logo": "logo/out/靖天映画台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "纬来电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "緯來電影",
+        "纬来电影",
+        "緯來電影台",
+        "緯來電影臺",
+        "緯來電影頻道",
+        "纬来电影频道",
+        "緯來電影臺HD",
+        "纬来电影台HD"
+      ],
+      "logo": "logo/out/纬来电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森洋片台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森洋片",
+        "東森洋片",
+        "東森洋片台",
+        "東森洋片臺",
+        "东森洋片频道",
+        "東森洋片頻道",
+        "东森洋片台HD",
+        "東森洋片臺HD"
+      ],
+      "logo": "logo/out/东森洋片台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森电影",
+        "東森電影",
+        "東森電影台",
+        "東森電影臺",
+        "东森电影频道",
+        "東森電影頻道",
+        "东森电影台HD",
+        "東森電影臺HD"
+      ],
+      "logo": "logo/out/东森电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华洋片台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華洋片",
+        "龙华洋片",
+        "龍華洋片台",
+        "龍華洋片臺",
+        "龍華洋片頻道",
+        "龙华洋片频道",
+        "龍華洋片臺HD",
+        "龙华洋片台HD"
+      ],
+      "logo": "logo/out/龙华洋片台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙华电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍華電影",
+        "龙华电影",
+        "龍華電影台",
+        "龍華電影臺",
+        "龍華電影頻道",
+        "龙华电影频道",
+        "龍華電影臺HD",
+        "龙华电影台HD"
+      ],
+      "logo": "logo/out/龙华电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙祥电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍祥電影",
+        "龙祥电影",
+        "龍祥電影台",
+        "龍祥電影臺",
+        "龍祥電影頻道",
+        "龙祥电影频道",
+        "龍祥電影臺HD",
+        "龙祥电影台HD"
+      ],
+      "logo": "logo/out/龙祥电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "amc最爱电影",
+      "group": "港澳台频道",
+      "aliases": [
+        "AMC最愛電影",
+        "AMC最爱电影",
+        "amc最愛電影",
+        "amc最愛電影臺",
+        "amc最爱电影台",
+        "amc最愛電影HD",
+        "amc最愛電影頻道",
+        "amc最爱电影HD",
+        "amc最爱电影频道"
+      ],
+      "logo": "logo/out/amc最爱电影.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KIX动作电影",
+      "group": "港澳台频道",
+      "aliases": [
+        "KIX動作電影",
+        "KIX动作电影台",
+        "KIX動作電影臺",
+        "KIX动作电影HD",
+        "KIX动作电影频道",
+        "KIX動作電影HD",
+        "KIX動作電影頻道",
+        "KIX"
+      ],
+      "logo": "logo/out/KIX动作电影.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "好莱坞电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "好莱坞电影",
+        "好萊塢電影",
+        "好萊塢電影台",
+        "好萊塢電影臺",
+        "好莱坞电影频道",
+        "好萊塢電影頻道",
+        "好莱坞电影台HD",
+        "好萊塢電影臺HD"
+      ],
+      "logo": "logo/out/好莱坞电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "华纳电视频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "华纳电视",
+        "華納電視",
+        "华纳电视台",
+        "華納電視臺",
+        "華納電視頻道",
+        "华纳电视频道HD",
+        "華納電視頻道HD"
+      ],
+      "logo": "logo/out/华纳电视频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CinemaWorld",
+      "group": "港澳台频道",
+      "aliases": [
+        "CINEMAWORLD",
+        "CinemaWorldHD"
+      ],
+      "logo": "logo/out/CinemaWorld.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CATCHPLAY电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "CATCHPLAY电影",
+        "CATCHPLAY電影",
+        "CATCHPLAY 电影",
+        "CATCHPLAY 電影",
+        "CATCHPLAY電影台",
+        "CATCHPLAY電影臺",
+        "CATCHPLAY电影频道",
+        "CATCHPLAY電影頻道",
+        "CATCHPLAY电影台HD",
+        "CATCHPLAY電影臺HD"
+      ],
+      "logo": "logo/out/CATCHPLAY电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Thrill惊栗电影台",
+      "group": "港澳台频道",
+      "aliases": [
+        "Thrill惊栗电影",
+        "Thrill驚慄電影",
+        "THRILL惊栗电影台",
+        "THRILL驚慄電影臺",
+        "Thrill驚慄電影台",
+        "Thrill驚慄電影臺",
+        "Thrill惊栗电影频道",
+        "Thrill驚慄電影頻道",
+        "Thrill惊栗电影台HD",
+        "Thrill驚慄電影臺HD",
+        "Thrill"
+      ],
+      "logo": "logo/out/Thrill惊栗电影台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Tvn",
+      "group": "港澳台频道",
+      "aliases": [
+        "TVN",
+        "TvnHD"
+      ],
+      "logo": "logo/out/Tvn.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TLC",
+      "group": "港澳台频道",
+      "aliases": [
+        "TLCHD"
+      ],
+      "logo": "logo/out/TLC.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HGTV",
+      "group": "港澳台频道",
+      "aliases": [
+        "HGTVHD"
+      ],
+      "logo": "logo/out/HGTV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "INULTRA",
+      "group": "港澳台频道",
+      "aliases": [
+        "INULTRAHD"
+      ],
+      "logo": "logo/out/INULTRA.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "探索频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "探索",
+        "探索台",
+        "探索臺",
+        "探索頻道",
+        "探索頻道HD",
+        "探索频道HD",
+        "Discovery Channel"
+      ],
+      "logo": "logo/out/探索频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "动物星球",
+      "group": "港澳台频道",
+      "aliases": [
+        "動物星球",
+        "动物星球台",
+        "動物星球檯",
+        "动物星球HD",
+        "动物星球频道",
+        "動物星球HD",
+        "動物星球頻道",
+        "Animal Planet"
+      ],
+      "logo": "logo/out/动物星球.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "历史频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "历史",
+        "歷史",
+        "历史台",
+        "歷史臺",
+        "歷史頻道",
+        "历史频道HD",
+        "歷史頻道HD",
+        "History Channel"
+      ],
+      "logo": "logo/out/历史频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "幸福空间",
+      "group": "港澳台频道",
+      "aliases": [
+        "幸福空間",
+        "幸福空間臺",
+        "幸福空间台",
+        "幸福空間HD",
+        "幸福空間頻道",
+        "幸福空间HD",
+        "幸福空间频道",
+        "Happy Space"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Ci罪案侦缉",
+      "group": "港澳台频道",
+      "aliases": [
+        "CI罪案侦缉",
+        "CI罪案偵緝",
+        "Ci罪案偵緝",
+        "Ci罪案侦缉台",
+        "Ci罪案偵緝臺",
+        "Ci罪案侦缉HD",
+        "Ci罪案侦缉频道",
+        "Ci罪案偵緝HD",
+        "Ci罪案偵緝頻道",
+        "Crime + Investigation",
+        "CI"
+      ],
+      "logo": "logo/out/Ci罪案侦缉.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "达芬奇频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "达芬奇",
+        "達芬奇",
+        "达芬奇台",
+        "達芬奇台",
+        "达文西频道",
+        "達文西頻道",
+        "達芬奇頻道",
+        "达芬奇频道HD",
+        "達芬奇頻道HD"
+      ],
+      "logo": "logo/out/达芬奇频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "麦哲伦频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "麥哲倫",
+        "麦哲伦",
+        "麥哲倫臺",
+        "麦哲伦台",
+        "麥哲倫頻道",
+        "麥哲倫頻道HD",
+        "麦哲伦频道HD",
+        "Magellan TV"
+      ],
+      "logo": "logo/out/麦哲伦频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "数位纪实台",
+      "group": "港澳台频道",
+      "aliases": [
+        "数位纪实",
+        "數位紀實",
+        "數位紀實台",
+        "數位紀實臺",
+        "数位纪实频道",
+        "數位紀實頻道",
+        "数位纪实台HD",
+        "數位紀實臺HD",
+        "Digital Documentary"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Smart知识台",
+      "group": "港澳台频道",
+      "aliases": [
+        "Smart知識",
+        "Smart知识",
+        "SMART知識臺",
+        "SMART知识台",
+        "Smart知識台",
+        "Smart知識臺",
+        "Smart知識頻道",
+        "Smart知识频道",
+        "Smart知識臺HD",
+        "Smart知识台HD"
+      ],
+      "logo": "logo/out/Smart知识台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Discovery Asia",
+      "group": "亚太频道",
+      "aliases": [
+        "探索頻道ASIA",
+        "探索频道ASIA",
+        "DiscoveryAsia",
+        "Discoveryasia",
+        "DISCOVERY ASIA",
+        "Discovery_Asia",
+        "Discovery AsiaHD"
+      ],
+      "logo": "logo/out/Discovery Asia.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "探索科学频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "探索科学",
+        "探索科學",
+        "探索科学台",
+        "探索科學臺",
+        "探索科學頻道",
+        "探索科学频道HD",
+        "探索科學頻道HD"
+      ],
+      "logo": "logo/out/探索科学频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "探索家庭健康",
+      "group": "港澳台频道",
+      "aliases": [
+        "探索家庭健康台",
+        "探索家庭健康臺",
+        "探索家庭健康HD",
+        "探索家庭健康頻道",
+        "探索家庭健康频道",
+        "Discovery Home Health",
+        "Discovery Health"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "探索动力频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "探索动力",
+        "探索動力",
+        "探索动力台",
+        "探索動力臺",
+        "探索動力頻道",
+        "探索动力频道HD",
+        "探索動力頻道HD",
+        "Discovery Turbo"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CNEX纪实频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "CNEX紀實",
+        "CNEX纪实",
+        "CNEX紀實臺",
+        "CNEX纪实台",
+        "CNEX紀實頻道",
+        "CNEX紀實頻道HD",
+        "CNEX纪实频道HD",
+        "CNEX"
+      ],
+      "logo": "logo/out/CNEX纪实频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Lifetime",
+      "group": "港澳台频道",
+      "aliases": [
+        "LIFETIME",
+        "LifetimeHD"
+      ],
+      "logo": "logo/out/Lifetime.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "BBC Earth",
+      "group": "港澳台频道",
+      "aliases": [
+        "BBCEarth",
+        "BBC EARTH",
+        "BBC_Earth",
+        "BBC EarthHD"
+      ],
+      "logo": "logo/out/BBC Earth.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ROCK Action",
+      "group": "港澳台频道",
+      "aliases": [
+        "ROCKAction",
+        "ROCK ACTION",
+        "ROCK_Action",
+        "ROCK ActionHD"
+      ],
+      "logo": "logo/out/ROCK Action.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "LOVE NATURE",
+      "group": "港澳台频道",
+      "aliases": [
+        "LOVENATURE",
+        "LOVE_NATURE",
+        "LOVE NATUREHD",
+        "Love Nature 4K"
+      ],
+      "logo": "logo/out/LOVE NATURE.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "PET CLUB TV",
+      "group": "港澳台频道",
+      "aliases": [
+        "PETCLUBTV",
+        "PET_CLUB_TV",
+        "PET CLUB TVHD"
+      ],
+      "logo": "logo/out/PET CLUB TV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ROCK X Stream",
+      "group": "港澳台频道",
+      "aliases": [
+        "ROCKXStream",
+        "ROCK X STREAM",
+        "ROCK_X_Stream",
+        "ROCK X StreamHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Travel Channel",
+      "group": "港澳台频道",
+      "aliases": [
+        "TravelChannel",
+        "TRAVEL CHANNEL",
+        "Travel_Channel",
+        "Travel ChannelHD"
+      ],
+      "logo": "logo/out/Travel Channel.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Global Trekker",
+      "group": "港澳台频道",
+      "aliases": [
+        "GlobalTrekker",
+        "GLOBAL TREKKER",
+        "Global_Trekker",
+        "Global TrekkerHD"
+      ],
+      "logo": "logo/out/Global Trekker.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "BBC Lifestyle HD",
+      "group": "港澳台频道",
+      "aliases": [
+        "BBCLifestyleHD",
+        "BBC LIFESTYLE HD",
+        "BBC_Lifestyle_HD",
+        "BBC Lifestyle HDHD"
+      ],
+      "logo": "logo/out/BBC Lifestyle HD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ROCK Entertainment",
+      "group": "港澳台频道",
+      "aliases": [
+        "ROCKEntertainment",
+        "ROCK ENTERTAINMENT",
+        "ROCK_Entertainment",
+        "ROCK EntertainmentHD"
+      ],
+      "logo": "logo/out/ROCK Entertainment.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "DW",
+      "group": "港澳台频道",
+      "aliases": [
+        "DWHD",
+        "DW English"
+      ],
+      "logo": "logo/out/DW.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CNN",
+      "group": "港澳台频道",
+      "aliases": [
+        "CNNHD"
+      ],
+      "logo": "logo/out/CNN.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "BBC",
+      "group": "港澳台频道",
+      "aliases": [
+        "BBCHD"
+      ],
+      "logo": "logo/out/BBC.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "FOX news",
+      "group": "港澳台频道",
+      "aliases": [
+        "FOXnews",
+        "FOX NEWS",
+        "FOX_news",
+        "FOX newsHD"
+      ],
+      "logo": "logo/out/FOX news.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ABC News",
+      "group": "港澳台频道",
+      "aliases": [
+        "ABCNews",
+        "ABC NEWS",
+        "ABC_News",
+        "ABC NewsHD"
+      ],
+      "logo": "logo/out/ABC News.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SKY NEWS",
+      "group": "港澳台频道",
+      "aliases": [
+        "SKYNEWS",
+        "SKY_NEWS",
+        "SKY NEWSHD"
+      ],
+      "logo": "logo/out/SKY NEWS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TV5Monde",
+      "group": "港澳台频道",
+      "aliases": [
+        "TV5MONDE",
+        "TV 5Monde",
+        "TV5 Monde",
+        "TV5MondeHD"
+      ],
+      "logo": "logo/out/TV5Monde.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Euronews",
+      "group": "港澳台频道",
+      "aliases": [
+        "EURONEWS",
+        "EuronewsHD"
+      ],
+      "logo": "logo/out/Euronews.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "FRANCE 24",
+      "group": "港澳台频道",
+      "aliases": [
+        "FRANCE24",
+        "FRANCE_24",
+        "FRANCE 24HD"
+      ],
+      "logo": "logo/out/FRANCE 24.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "镜新闻频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "鏡新聞",
+        "镜新闻",
+        "鏡新聞臺",
+        "镜新闻台",
+        "鏡新聞頻道",
+        "鏡新聞频道",
+        "鏡新聞頻道HD",
+        "镜新闻频道HD"
+      ],
+      "logo": "logo/out/镜新闻频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "公视新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "公視新聞",
+        "公视新闻",
+        "公視新聞台",
+        "公視新聞臺",
+        "公視新聞頻道",
+        "公视新闻频道",
+        "公視新聞臺HD",
+        "公视新闻台HD"
+      ],
+      "logo": "logo/out/公视新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中天新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "中天新聞",
+        "中天新闻",
+        "中天新聞台",
+        "中天新聞臺",
+        "中天新聞頻道",
+        "中天新闻频道",
+        "中天新聞臺HD",
+        "中天新闻台HD"
+      ],
+      "logo": "logo/out/中天新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中天新闻二",
+      "group": "港澳台频道",
+      "aliases": [
+        "中天新聞二",
+        "中天新聞二臺",
+        "中天新闻二台",
+        "中天新聞二HD",
+        "中天新聞二頻道",
+        "中天新闻二HD",
+        "中天新闻二频道",
+        "中天新闻2"
+      ],
+      "logo": "logo/out/中天新闻二.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "非凡新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "非凡新聞",
+        "非凡新闻",
+        "非凡新聞台",
+        "非凡新聞臺",
+        "非凡新聞頻道",
+        "非凡新闻频道",
+        "非凡新聞臺HD",
+        "非凡新闻台HD"
+      ],
+      "logo": "logo/out/非凡新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森新闻",
+        "東森新聞",
+        "東森新聞台",
+        "東森新聞臺",
+        "东森新闻频道",
+        "東森新聞頻道",
+        "东森新闻台HD",
+        "東森新聞臺HD"
+      ],
+      "logo": "logo/out/东森新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "民视新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "民視新聞",
+        "民视新闻",
+        "民視新聞台",
+        "民視新聞臺",
+        "民視新聞頻道",
+        "民视新闻频道",
+        "民視新聞臺HD",
+        "民视新闻台HD"
+      ],
+      "logo": "logo/out/民视新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "年代新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "年代新聞",
+        "年代新闻",
+        "年代新聞台",
+        "年代新聞臺",
+        "年代新聞頻道",
+        "年代新闻频道",
+        "年代新聞臺HD",
+        "年代新闻台HD"
+      ],
+      "logo": "logo/out/年代新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "三立新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "三立新聞",
+        "三立新闻",
+        "三立新聞台",
+        "三立新聞臺",
+        "三立新聞頻道",
+        "三立新闻频道",
+        "三立新聞臺HD",
+        "三立新闻台HD"
+      ],
+      "logo": "logo/out/三立新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "三立 iNEWS",
+      "group": "港澳台频道",
+      "aliases": [
+        "三立iNEWS",
+        "三立 INEWS",
+        "三立_iNEWS",
+        "三立 iNEWSHD"
+      ],
+      "logo": "logo/out/三立 iNEWS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "壹电视新闻",
+      "group": "港澳台频道",
+      "aliases": [
+        "壹新聞",
+        "壹新闻",
+        "壹電視新聞",
+        "壹电视新闻台",
+        "壹電視新聞臺",
+        "壹电视新闻HD",
+        "壹电视新闻频道",
+        "壹電視新聞HD",
+        "壹電視新聞頻道"
+      ],
+      "logo": "logo/out/壹电视新闻.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "台视新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "台视新闻",
+        "臺視新聞",
+        "台視新聞台",
+        "臺視新聞臺",
+        "台视新闻频道",
+        "臺視新聞頻道",
+        "台视新闻台HD",
+        "臺視新聞臺HD"
+      ],
+      "logo": "logo/out/台视新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "台视财经台",
+      "group": "港澳台频道",
+      "aliases": [
+        "台视财经",
+        "臺視財經",
+        "台視財經台",
+        "臺視財經臺",
+        "台视财经频道",
+        "臺視財經頻道",
+        "台视财经台HD",
+        "臺視財經臺HD"
+      ],
+      "logo": "logo/out/台视财经台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "华视新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "华视新闻",
+        "華視新聞",
+        "華視新聞台",
+        "華視新聞臺",
+        "华视新闻频道",
+        "華視新聞頻道",
+        "华视新闻台HD",
+        "華視新聞臺HD"
+      ],
+      "logo": "logo/out/华视新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中视新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "中視新聞",
+        "中视新闻",
+        "中視新聞台",
+        "中視新聞臺",
+        "中視新聞頻道",
+        "中视新闻频道",
+        "中視新聞臺HD",
+        "中视新闻台HD"
+      ],
+      "logo": "logo/out/中视新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "中天亚洲台",
+      "group": "港澳台频道",
+      "aliases": [
+        "中天亚洲",
+        "中天亞洲",
+        "中天亞洲台",
+        "中天亞洲臺",
+        "中天亚洲频道",
+        "中天亞洲頻道",
+        "中天亚洲台HD",
+        "中天亞洲臺HD"
+      ],
+      "logo": "logo/out/中天亚洲台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "东森财经台",
+      "group": "港澳台频道",
+      "aliases": [
+        "东森财经",
+        "東森財經",
+        "東森財經台",
+        "東森財經臺",
+        "东森财经频道",
+        "東森財經頻道",
+        "东森财经台HD",
+        "東森財經臺HD"
+      ],
+      "logo": "logo/out/东森财经台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "寰宇财经台",
+      "group": "港澳台频道",
+      "aliases": [
+        "寰宇財經",
+        "寰宇财经",
+        "寰宇財經台",
+        "寰宇財經臺",
+        "寰宇財經頻道",
+        "寰宇财经频道",
+        "寰宇財經臺HD",
+        "寰宇财经台HD"
+      ],
+      "logo": "logo/out/寰宇财经台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "寰宇新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "寰宇新聞",
+        "寰宇新闻",
+        "寰宇新聞台",
+        "寰宇新聞臺",
+        "寰宇新聞頻道",
+        "寰宇新闻频道",
+        "寰宇新聞臺HD",
+        "寰宇新闻台HD"
+      ],
+      "logo": "logo/out/寰宇新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "彭博财经台",
+      "group": "港澳台频道",
+      "aliases": [
+        "彭博財經",
+        "彭博财经",
+        "彭博財經台",
+        "彭博財經臺",
+        "彭博財經頻道",
+        "彭博财经频道",
+        "彭博財經臺HD",
+        "彭博财经台HD"
+      ],
+      "logo": "logo/out/彭博财经台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "今日俄罗斯",
+      "group": "港澳台频道",
+      "aliases": [
+        "今日俄羅斯",
+        "今日俄罗斯台",
+        "今日俄羅斯臺",
+        "今日俄罗斯HD",
+        "今日俄罗斯频道",
+        "今日俄羅斯HD",
+        "今日俄羅斯頻道"
+      ],
+      "logo": "logo/out/今日俄罗斯.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "半岛新闻台",
+      "group": "港澳台频道",
+      "aliases": [
+        "半岛新闻",
+        "半島新聞",
+        "半島新聞台",
+        "半島新聞臺",
+        "半岛新闻频道",
+        "半島新聞頻道",
+        "半岛新闻台HD",
+        "半島新聞臺HD"
+      ],
+      "logo": "logo/out/半岛新闻台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Arirang",
+      "group": "亚太频道",
+      "aliases": [
+        "阿裏郎電視台",
+        "阿裏郎電視臺",
+        "阿里郎电视台",
+        "阿里郎電視臺",
+        "ARIRANG",
+        "ArirangHD"
+      ],
+      "logo": "logo/out/Arirang.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NHK新闻资讯台",
+      "group": "港澳台频道",
+      "aliases": [
+        "NHK新聞資訊",
+        "NHK新闻资讯",
+        "NHK新聞資訊台",
+        "NHK新聞資訊臺",
+        "NHK新聞資訊頻道",
+        "NHK新闻资讯频道",
+        "NHK新聞資訊臺HD",
+        "NHK新闻资讯台HD"
+      ],
+      "logo": "logo/out/NHK新闻资讯台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "寰宇新闻台湾台",
+      "group": "港澳台频道",
+      "aliases": [
+        "寰宇新聞臺灣",
+        "寰宇新闻台湾",
+        "寰宇新聞台灣台",
+        "寰宇新聞臺灣臺",
+        "寰宇新聞臺灣頻道",
+        "寰宇新闻台湾频道",
+        "寰宇新聞臺灣臺HD",
+        "寰宇新闻台湾台HD"
+      ],
+      "logo": "logo/out/寰宇新闻台湾台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "华丽翡翠台",
+      "group": "港澳台频道",
+      "aliases": [
+        "华丽翡翠",
+        "華麗翡翠",
+        "華麗翡翠臺",
+        "华丽翡翠频道",
+        "華麗翡翠頻道",
+        "华丽翡翠台HD",
+        "華麗翡翠臺HD"
+      ],
+      "logo": "logo/out/华丽翡翠台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "翡翠剧集台",
+      "group": "港澳台频道",
+      "aliases": [
+        "翡翠剧集",
+        "翡翠劇集",
+        "翡翠劇集臺",
+        "翡翠剧集频道",
+        "翡翠劇集頻道",
+        "翡翠剧集台HD",
+        "翡翠劇集臺HD"
+      ],
+      "logo": "logo/out/翡翠剧集台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "天映频道",
+      "group": "港澳台频道",
+      "aliases": [
+        "天映",
+        "天映台",
+        "天映臺",
+        "天映頻道",
+        "天映頻道HD",
+        "天映频道HD",
+        "天映頻道(ID)",
+        "天映頻道(SG)",
+        "天映频道(ID)",
+        "天映频道(SG)",
+        "天映頻道HD(MYS多音轨)",
+        "天映频道HD(MYS多音轨)",
+        "Celestial Movies"
+      ],
+      "logo": "logo/out/天映频道.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "亚洲武侠",
+      "group": "港澳台频道",
+      "aliases": [
+        "亞洲武俠",
+        "亚洲武侠台",
+        "亞洲武俠臺",
+        "亚洲武侠HD",
+        "亚洲武侠频道",
+        "亞洲武俠HD",
+        "亞洲武俠頻道",
+        "Asian Action"
+      ],
+      "logo": "logo/out/亚洲武侠.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "澳视卫星",
+      "group": "港澳台频道",
+      "aliases": [
+        "澳視衛星",
+        "澳視衛星臺",
+        "澳视卫星台",
+        "澳視衛星HD",
+        "澳視衛星頻道",
+        "澳视卫星HD",
+        "澳视卫星频道",
+        "TDM Satellite"
+      ],
+      "logo": "logo/out/澳视卫星.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CH5",
+      "group": "港澳台频道",
+      "aliases": [
+        "CH 5",
+        "CH5HD",
+        "新加坡5频道",
+        "Channel5",
+        "Channel 5"
+      ],
+      "logo": "logo/out/CH5.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CH8",
+      "group": "港澳台频道",
+      "aliases": [
+        "CH 8",
+        "CH8HD",
+        "新加坡8频道",
+        "Channel8",
+        "Channel 8"
+      ],
+      "logo": "logo/out/CH8.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CHU",
+      "group": "港澳台频道",
+      "aliases": [
+        "CHUHD",
+        "新加坡U频道",
+        "ChannelU",
+        "Channel U"
+      ],
+      "logo": "logo/out/CHU.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro AEC",
+      "group": "港澳台频道",
+      "aliases": [
+        "AstroAEC",
+        "ASTRO AEC",
+        "Astro_AEC",
+        "Astro_Aec",
+        "Astro AECHD"
+      ],
+      "logo": "logo/out/Astro AEC.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro欢喜台",
+      "group": "港澳台频道",
+      "aliases": [
+        "欢喜台",
+        "歡喜臺",
+        "Astro欢喜",
+        "Astro歡喜",
+        "ASTRO欢喜台",
+        "ASTRO歡喜臺",
+        "Astro歡喜臺",
+        "Astro欢喜频道",
+        "Astro歡喜頻道",
+        "Astro欢喜台HD",
+        "Astro歡喜臺HD"
+      ],
+      "logo": "logo/out/Astro欢喜台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro AOD",
+      "group": "港澳台频道",
+      "aliases": [
+        "AstroAOD",
+        "ASTRO AOD",
+        "Astro_AOD",
+        "Astro_Aod",
+        "Astro AODHD"
+      ],
+      "logo": "logo/out/Astro AOD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "八度空间",
+      "group": "港澳台频道",
+      "aliases": [
+        "八度空間",
+        "八度空間臺",
+        "八度空间台",
+        "八度空間HD",
+        "八度空間頻道",
+        "八度空间HD",
+        "八度空间频道",
+        "8TV Malaysia"
+      ],
+      "logo": "logo/out/八度空间.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now Sports 精选",
+      "group": "港澳台频道",
+      "aliases": [
+        "NowSports精选",
+        "NowSports精選",
+        "NOW SPORTS 精选",
+        "NOW SPORTS 精選",
+        "Now Sports 精選",
+        "Now_Sports_精选",
+        "Now_Sports_精選",
+        "Now Sports 精选台",
+        "Now Sports 精選臺",
+        "Now Sports 精选HD",
+        "Now Sports 精选频道",
+        "Now Sports 精選HD",
+        "Now Sports 精選頻道",
+        "Now Sports Prime"
+      ],
+      "logo": "logo/out/Now Sports 精选.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "雷霆881",
+      "group": "港澳台频道",
+      "aliases": [
+        "雷霆881HD",
+        "雷霆881“电台”",
+        "雷霆881「电台」",
+        "雷霆881「電台」",
+        "雷霆881「電臺」",
+        "CR1",
+        "Commercial Radio 1"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "叱咤903",
+      "group": "港澳台频道",
+      "aliases": [
+        "叱吒903",
+        "叱吒903HD",
+        "叱咤903HD",
+        "叱吒903「電臺」",
+        "叱咤903“电台”",
+        "叱咤903「电台」",
+        "叱咤903「電台」",
+        "CR2",
+        "Commercial Radio 2"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "AM864",
+      "group": "港澳台频道",
+      "aliases": [
+        "AM 864",
+        "AM864HD",
+        "AM864“电台”",
+        "AM864「电台」",
+        "AM864「電台」",
+        "AM864「電臺」"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "RTHK 33",
+      "group": "港澳台频道",
+      "aliases": [
+        "RTHK33",
+        "港台电视33",
+        "RTHK_33",
+        "RTHK 33HD",
+        "RTHK 33“官方”",
+        "RTHK 33「官方」"
+      ],
+      "logo": "logo/out/RTHK 33.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MTV综合台",
+      "group": "港澳台频道",
+      "aliases": [
+        "MTV綜合",
+        "MTV综合",
+        "MTV綜合台",
+        "MTV綜合臺",
+        "MTV綜合頻道",
+        "MTV综合频道",
+        "MTV綜合臺HD",
+        "MTV综合台HD"
+      ],
+      "logo": "logo/out/MTV综合台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "龙祥时代",
+      "group": "港澳台频道",
+      "aliases": [
+        "龍祥時代",
+        "龍祥時代臺",
+        "龙祥时代台",
+        "龍祥時代HD",
+        "龍祥時代頻道",
+        "龙祥时代HD",
+        "龙祥时代频道"
+      ],
+      "logo": "logo/out/龙祥时代.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HBO",
+      "group": "亚太频道",
+      "aliases": [
+        "HBOHD",
+        "HBO  HD"
+      ],
+      "logo": "logo/out/HBO.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS 1",
+      "group": "亚太频道",
+      "aliases": [
+        "KBS1",
+        "KBS_1",
+        "KBS 1HD"
+      ],
+      "logo": "logo/out/KBS 1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS 2",
+      "group": "亚太频道",
+      "aliases": [
+        "KBS2",
+        "KBS_2",
+        "KBS 2HD"
+      ],
+      "logo": "logo/out/KBS 2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MBC",
+      "group": "亚太频道",
+      "aliases": [
+        "MBCHD"
+      ],
+      "logo": "logo/out/MBC.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SBS",
+      "group": "亚太频道",
+      "aliases": [
+        "SBSHD"
+      ],
+      "logo": "logo/out/SBS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "YTN",
+      "group": "亚太频道",
+      "aliases": [
+        "YTNHD"
+      ],
+      "logo": "logo/out/YTN.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MBN",
+      "group": "亚太频道",
+      "aliases": [
+        "MBNHD"
+      ],
+      "logo": "logo/out/MBN.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "OCN",
+      "group": "亚太频道",
+      "aliases": [
+        "OCNHD"
+      ],
+      "logo": "logo/out/OCN.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Mnet",
+      "group": "亚太频道",
+      "aliases": [
+        "MNET",
+        "MnetHD"
+      ],
+      "logo": "logo/out/Mnet.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "iNet",
+      "group": "亚太频道",
+      "aliases": [
+        "INET",
+        "iNetHD",
+        "iNET"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "JTBC",
+      "group": "亚太频道",
+      "aliases": [
+        "JTBCHD"
+      ],
+      "logo": "logo/out/JTBC.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "채널A",
+      "group": "亚太频道",
+      "aliases": [
+        "채널AHD",
+        "Channel A"
+      ],
+      "logo": "logo/out/채널A.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "바둑TV",
+      "group": "亚太频道",
+      "aliases": [
+        "바둑TVHD",
+        "Baduk TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TV조선",
+      "group": "亚太频道",
+      "aliases": [
+        "TV조선HD",
+        "TV Chosun"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SBS골프",
+      "group": "亚太频道",
+      "aliases": [
+        "SBS골프HD",
+        "SBS Golf"
+      ],
+      "logo": "logo/out/SBS골프.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "JTBC골프",
+      "group": "亚太频道",
+      "aliases": [
+        "JTBC골프HD",
+        "JTBC Golf"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS스포츠",
+      "group": "亚太频道",
+      "aliases": [
+        "KBS스포츠HD",
+        "KBS Sports",
+        "KBS N Sports"
+      ],
+      "logo": "logo/out/KBS스포츠.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SBS스포츠",
+      "group": "亚太频道",
+      "aliases": [
+        "SBS스포츠HD",
+        "SBS Sports"
+      ],
+      "logo": "logo/out/SBS스포츠.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MBC스포츠+",
+      "group": "亚太频道",
+      "aliases": [
+        "MBC스포츠+HD",
+        "MBC Sports Plus",
+        "MBC Sports+"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS드라마",
+      "group": "亚太频道",
+      "aliases": [
+        "KBS드라마HD",
+        "KBS Drama"
+      ],
+      "logo": "logo/out/KBS드라마.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS JOY",
+      "group": "亚太频道",
+      "aliases": [
+        "KBSJOY",
+        "KBS_JOY",
+        "KBS JOYHD"
+      ],
+      "logo": "logo/out/KBS JOY.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS Life",
+      "group": "亚太频道",
+      "aliases": [
+        "KBSLife",
+        "KBS LIFE",
+        "KBS_Life",
+        "KBS LifeHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS KIDS",
+      "group": "亚太频道",
+      "aliases": [
+        "KBSKIDS",
+        "KBS_KIDS",
+        "KBS KIDSHD"
+      ],
+      "logo": "logo/out/KBS KIDS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS Story",
+      "group": "亚太频道",
+      "aliases": [
+        "KBSStory",
+        "KBS STORY",
+        "KBS_Story",
+        "KBS StoryHD"
+      ],
+      "logo": "logo/out/KBS Story.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS WORLD",
+      "group": "亚太频道",
+      "aliases": [
+        "KBSWORLD",
+        "KBS_WORLD",
+        "KBS WORLDHD"
+      ],
+      "logo": "logo/out/KBS WORLD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "KBS NEWSD",
+      "group": "亚太频道",
+      "aliases": [
+        "KBSNEWSD",
+        "KBS_NEWSD",
+        "KBS NEWSDHD",
+        "KBS News D"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "时代剧専门チャンネル",
+      "group": "亚太频道",
+      "aliases": [
+        "時代劇専門チャンネル",
+        "时代剧専门チャンネルHD",
+        "時代劇専門チャンネルHD",
+        "Jidaigeki Channel"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "日本テレビ",
+      "group": "亚太频道",
+      "aliases": [
+        "日本テレビHD",
+        "Nippon TV",
+        "NTV"
+      ],
+      "logo": "logo/out/日本テレビ.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "フジテレビ",
+      "group": "亚太频道",
+      "aliases": [
+        "フジテレビHD",
+        "Fuji TV"
+      ],
+      "logo": "logo/out/フジテレビ.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "テレビ东京",
+      "group": "亚太频道",
+      "aliases": [
+        "テレビ東京",
+        "テレビ东京台",
+        "テレビ東京臺",
+        "テレビ东京HD",
+        "テレビ东京频道",
+        "テレビ東京HD",
+        "テレビ東京頻道",
+        "TV Tokyo"
+      ],
+      "logo": "logo/out/テレビ东京.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "テレビ朝日",
+      "group": "亚太频道",
+      "aliases": [
+        "テレビ朝日台",
+        "テレビ朝日臺",
+        "テレビ朝日HD",
+        "テレビ朝日頻道",
+        "テレビ朝日频道",
+        "TV Asahi"
+      ],
+      "logo": "logo/out/テレビ朝日.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ゴルフネットワーク",
+      "group": "亚太频道",
+      "aliases": [
+        "ゴルフネットワークHD",
+        "Golf Network"
+      ],
+      "logo": "logo/out/ゴルフネットワーク.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "WOWOWライブ",
+      "group": "亚太频道",
+      "aliases": [
+        "WOWOWライブHD",
+        "WOWOW Live"
+      ],
+      "logo": "logo/out/WOWOWライブ.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "WOWOWプラス",
+      "group": "亚太频道",
+      "aliases": [
+        "WOWOWプラスHD",
+        "WOWOW Plus"
+      ],
+      "logo": "logo/out/WOWOWプラス.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "WOWOWシネマ",
+      "group": "亚太频道",
+      "aliases": [
+        "WOWOWシネマHD",
+        "WOWOW Cinema"
+      ],
+      "logo": "logo/out/WOWOWシネマ.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TBSテレビ",
+      "group": "亚太频道",
+      "aliases": [
+        "TBSテレビHD",
+        "TBS"
+      ],
+      "logo": "logo/out/TBSテレビ.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NHK総合",
+      "group": "亚太频道",
+      "aliases": [
+        "NHK総合台",
+        "NHK総合臺",
+        "NHK総合HD",
+        "NHK総合頻道",
+        "NHK総合频道",
+        "NHK General",
+        "NHK G"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NHK Eテレ",
+      "group": "亚太频道",
+      "aliases": [
+        "NHKEテレ",
+        "NHK_Eテレ",
+        "NHK EテレHD",
+        "NHK E-Tele",
+        "NHK Educational"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "BSプレミアム",
+      "group": "亚太频道",
+      "aliases": [
+        "BSプレミアムHD",
+        "NHK BS Premium",
+        "BS Premium"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ＢＳアニマックス",
+      "group": "亚太频道",
+      "aliases": [
+        "ＢＳアニマックスHD",
+        "BS Animax"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "チャンネル银河",
+      "group": "亚太频道",
+      "aliases": [
+        "チャンネル銀河",
+        "チャンネル銀河臺",
+        "チャンネル银河台",
+        "チャンネル銀河HD",
+        "チャンネル銀河頻道",
+        "チャンネル银河HD",
+        "チャンネル银河频道",
+        "Channel Ginga"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TV1",
+      "group": "亚太频道",
+      "aliases": [
+        "TV 1",
+        "TV1HD"
+      ],
+      "logo": "logo/out/TV1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TV2",
+      "group": "亚太频道",
+      "aliases": [
+        "TV 2",
+        "TV2HD"
+      ],
+      "logo": "logo/out/TV2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TV3",
+      "group": "亚太频道",
+      "aliases": [
+        "TV 3",
+        "TV3HD"
+      ],
+      "logo": "logo/out/TV3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TV6",
+      "group": "亚太频道",
+      "aliases": [
+        "TV 6",
+        "TV6HD"
+      ],
+      "logo": "logo/out/TV6.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TV9",
+      "group": "亚太频道",
+      "aliases": [
+        "TV 9",
+        "TV9HD"
+      ],
+      "logo": "logo/out/TV9.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVS",
+      "group": "亚太频道",
+      "aliases": [
+        "TVSHD"
+      ],
+      "logo": "logo/out/TVS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "8TV",
+      "group": "亚太频道",
+      "aliases": [
+        "8 TV",
+        "8TVHD"
+      ],
+      "logo": "logo/out/8TV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "RTM",
+      "group": "亚太频道",
+      "aliases": [
+        "RTMHD",
+        "RTM Malaysia"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NTV7",
+      "group": "亚太频道",
+      "aliases": [
+        "NTV 7",
+        "NTV7HD"
+      ],
+      "logo": "logo/out/NTV7.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "AFN",
+      "group": "亚太频道",
+      "aliases": [
+        "AFNHD"
+      ],
+      "logo": "logo/out/AFN.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "GOLF",
+      "group": "亚太频道",
+      "aliases": [
+        "GOLFHD"
+      ],
+      "logo": "logo/out/GOLF.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CNBC",
+      "group": "亚太频道",
+      "aliases": [
+        "CNBCHD"
+      ],
+      "logo": "logo/out/CNBC.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Suntv",
+      "group": "亚太频道",
+      "aliases": [
+        "SUNTV",
+        "SuntvHD"
+      ],
+      "logo": "logo/out/Suntv.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "爱奇艺",
+      "group": "亚太频道",
+      "aliases": [
+        "愛奇藝",
+        "愛奇藝臺",
+        "爱奇艺台",
+        "愛奇藝HD",
+        "愛奇藝頻道",
+        "爱奇艺HD",
+        "爱奇艺频道"
+      ],
+      "logo": "logo/out/爱奇艺.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TVokey",
+      "group": "亚太频道",
+      "aliases": [
+        "TVOKEY",
+        "TVokeyHD"
+      ],
+      "logo": "logo/out/TVokey.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Starvijay",
+      "group": "亚太频道",
+      "aliases": [
+        "STARVIJAY",
+        "STAR VIJAY",
+        "StarvijayHD"
+      ],
+      "logo": "logo/out/Starvijay.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ZEEcinema",
+      "group": "亚太频道",
+      "aliases": [
+        "ZEECINEMA",
+        "ZEEcinemaHD",
+        "Zee Cinema"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Discovery",
+      "group": "亚太频道",
+      "aliases": [
+        "DISCOVERY",
+        "DiscoveryHD"
+      ],
+      "logo": "logo/out/Discovery.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Tvalhijrah",
+      "group": "亚太频道",
+      "aliases": [
+        "TVALHIJRAH",
+        "TvalhijrahHD"
+      ],
+      "logo": "logo/out/Tvalhijrah.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro QJ",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroQJ",
+        "ASTRO QJ",
+        "Astro_QJ",
+        "Astro QJHD",
+        "Astro Quan Jia"
+      ],
+      "logo": "logo/out/Astro QJ.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Boo",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroBoo",
+        "ASTRO BOO",
+        "Astro_Boo",
+        "Astro BooHD",
+        "Astro BOO"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Ria",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroRia",
+        "ASTRO RIA",
+        "Astro_Ria",
+        "Astro RiaHD"
+      ],
+      "logo": "logo/out/Astro Ria.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Aura",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroAura",
+        "ASTRO AURA",
+        "Astro_Aura",
+        "Astro AuraHD"
+      ],
+      "logo": "logo/out/Astro Aura.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Rania",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroRania",
+        "ASTRO RANIA",
+        "Astro_Rania",
+        "Astro RaniaHD"
+      ],
+      "logo": "logo/out/Astro Rania.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Awani",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroAwani",
+        "ASTRO AWANI",
+        "Astro_Awani",
+        "Astro AwaniHD"
+      ],
+      "logo": "logo/out/Astro Awani.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Ceria",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroCeria",
+        "ASTRO CERIA",
+        "Astro_Ceria",
+        "Astro CeriaHD"
+      ],
+      "logo": "logo/out/Astro Ceria.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Oasis",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroOasis",
+        "ASTRO OASIS",
+        "Astro_Oasis",
+        "Astro OasisHD"
+      ],
+      "logo": "logo/out/Astro Oasis.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Citra",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroCitra",
+        "ASTRO CITRA",
+        "Astro_Citra",
+        "Astro CitraHD"
+      ],
+      "logo": "logo/out/Astro Citra.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Prima",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroPrima",
+        "ASTRO PRIMA",
+        "Astro_Prima",
+        "Astro PrimaHD"
+      ],
+      "logo": "logo/out/Astro Prima.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Arena",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroArena",
+        "ASTRO ARENA",
+        "Astro_Arena",
+        "Astro ArenaHD"
+      ],
+      "logo": "logo/out/Astro Arena.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Arena2",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroArena2",
+        "ASTRO ARENA2",
+        "Astro_Arena2",
+        "Astro Arena 2",
+        "Astro Arena2HD"
+      ],
+      "logo": "logo/out/Astro Arena2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Vellithirai",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroVellithirai",
+        "ASTRO VELLITHIRAI",
+        "Astro_Vellithirai",
+        "Astro VellithiraiHD"
+      ],
+      "logo": "logo/out/Astro Vellithirai.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Arenbola",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroArenbola",
+        "ASTRO ARENBOLA",
+        "Astro_Arenbola",
+        "Astro ArenbolaHD",
+        "Astro Arena Bola"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Arenbola2",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroArenbola2",
+        "ASTRO ARENBOLA2",
+        "Astro_Arenbola2",
+        "Astro Arenbola 2",
+        "Astro Arenbola2HD",
+        "Astro Arena Bola 2"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Football",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroFootball",
+        "ASTRO FOOTBALL",
+        "Astro_Football",
+        "Astro FootballHD"
+      ],
+      "logo": "logo/out/Astro Football.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Badminton",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroBadminton",
+        "ASTRO BADMINTON",
+        "Astro_Badminton",
+        "Astro BadmintonHD"
+      ],
+      "logo": "logo/out/Astro Badminton.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Sports puls",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroSportspuls",
+        "ASTRO SPORTS PULS",
+        "Astro_Sports puls",
+        "Astro_Sports_puls",
+        "Astro Sports pulsHD",
+        "Astro Sports Plus"
+      ],
+      "logo": "logo/out/Astro Sports puls.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Premier league1",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroPremierleague1",
+        "ASTRO PREMIER LEAGUE1",
+        "Astro_Premier league1",
+        "Astro_Premier_league1",
+        "Astro Premier league 1",
+        "Astro Premier league1HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Astro Premier league2",
+      "group": "亚太频道",
+      "aliases": [
+        "AstroPremierleague2",
+        "ASTRO PREMIER LEAGUE2",
+        "Astro_Premier league2",
+        "Astro_Premier_league2",
+        "Astro Premier league 2",
+        "Astro Premier league2HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ZEETV",
+      "group": "亚太频道",
+      "aliases": [
+        "ZEETVHD"
+      ],
+      "logo": "logo/out/ZEETV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR MAA",
+      "group": "亚太频道",
+      "aliases": [
+        "STARMAA",
+        "STAR_MAA",
+        "STAR MAAHD",
+        "Star Maa"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MTV India",
+      "group": "亚太频道",
+      "aliases": [
+        "MTVIndia",
+        "MTV INDIA",
+        "MTV_India",
+        "MTV IndiaHD"
+      ],
+      "logo": "logo/out/MTV India.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR Plus",
+      "group": "亚太频道",
+      "aliases": [
+        "STARPlus",
+        "STAR PLUS",
+        "STAR Puls",
+        "STAR_Plus",
+        "STAR PlusHD"
+      ],
+      "logo": "logo/out/STAR Plus.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR GOLD",
+      "group": "亚太频道",
+      "aliases": [
+        "STARGOLD",
+        "STAR_GOLD",
+        "STAR GOLDHD"
+      ],
+      "logo": "logo/out/STAR GOLD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR GOLD2",
+      "group": "亚太频道",
+      "aliases": [
+        "STARGOLD2",
+        "STAR_GOLD2",
+        "STAR GOLD 2",
+        "STAR GOLD2HD",
+        "Star Gold 2"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR MOVIE",
+      "group": "亚太频道",
+      "aliases": [
+        "STARMOVIE",
+        "STAR_MOVIE",
+        "STAR MOVIEHD",
+        "Star Movies"
+      ],
+      "logo": "logo/out/STAR MOVIE.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR BHARAT",
+      "group": "亚太频道",
+      "aliases": [
+        "STARBHARAT",
+        "STAR_BHARAT",
+        "STAR BHARATHD"
+      ],
+      "logo": "logo/out/STAR BHARAT.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR SPORTS1",
+      "group": "亚太频道",
+      "aliases": [
+        "STARSPORTS1",
+        "STAR_SPORTS1",
+        "STAR SPORTS 1",
+        "STAR SPORTS1HD",
+        "Star Sports 1"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR SPORTS2",
+      "group": "亚太频道",
+      "aliases": [
+        "STARSPORTS2",
+        "STAR_SPORTS2",
+        "STAR SPORTS 2",
+        "STAR SPORTS2HD"
+      ],
+      "logo": "logo/out/STAR SPORTS2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR MOVIES SLT",
+      "group": "亚太频道",
+      "aliases": [
+        "STARMOVIESSLT",
+        "STAR_MOVIES_SLT",
+        "STAR MOVIES SLTHD",
+        "Star Movies Select"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR MAA MOVIES",
+      "group": "亚太频道",
+      "aliases": [
+        "STARMAAMOVIES",
+        "STAR_MAA_MOVIES",
+        "STAR MAA MOVIESHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR GOLD SELECT",
+      "group": "亚太频道",
+      "aliases": [
+        "STARGOLDSELECT",
+        "STAR_GOLD_SELECT",
+        "STAR GOLD SELECTHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR VIJAY Super",
+      "group": "亚太频道",
+      "aliases": [
+        "STARVIJAYSuper",
+        "STAR VIJAY SUPER",
+        "STAR_VIJAY_Super",
+        "STAR VIJAY SuperHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR SPORT SELECT1",
+      "group": "亚太频道",
+      "aliases": [
+        "STARSPORTSELECT1",
+        "STAR_SPORT_SELECT1",
+        "STAR SPORT SELECT 1",
+        "STAR SPORT SELECT1HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "STAR SPORT SELECT2",
+      "group": "亚太频道",
+      "aliases": [
+        "STARSPORTSELECT2",
+        "STAR_SPORT_SELECT2",
+        "STAR SPORT SELECT 2",
+        "STAR SPORT SELECT2HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "3 เอชดี",
+      "group": "亚太频道",
+      "aliases": [
+        "3เอชดี",
+        "3_เอชดี",
+        "3 เอชดีHD",
+        "Channel 3",
+        "Thai TV3"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "5 เอชดี",
+      "group": "亚太频道",
+      "aliases": [
+        "5เอชดี",
+        "5_เอชดี",
+        "5 เอชดีHD",
+        "Channel 5 Thailand",
+        "TV5 Thailand"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "7 เอชดี",
+      "group": "亚太频道",
+      "aliases": [
+        "7เอชดี",
+        "7_เอชดี",
+        "7 เอชดีHD",
+        "Channel 7",
+        "Thai TV7"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "เจเคเอ็น 18",
+      "group": "亚太频道",
+      "aliases": [
+        "เจเคเอ็น18",
+        "เจเคเอ็น_18",
+        "เจเคเอ็น 18HD",
+        "JKN 18"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "เนชั่น ชาแนล",
+      "group": "亚太频道",
+      "aliases": [
+        "เนชั่นชาแนล",
+        "เนชั่น_ชาแนล",
+        "เนชั่น ชาแนลHD",
+        "Nation Channel",
+        "Nation TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "เวิร์คพอยท์",
+      "group": "亚太频道",
+      "aliases": [
+        "เวิร์คพอยท์HD",
+        "Workpoint"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "เอ็นบีที 2 เอชดี",
+      "group": "亚太频道",
+      "aliases": [
+        "เอ็นบีที2เอชดี",
+        "เอ็นบีที_2_เอชดี",
+        "เอ็นบีที 2 เอชดีHD",
+        "NBT 2 HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "เอ็มคอท เอชดี 30",
+      "group": "亚太频道",
+      "aliases": [
+        "เอ็มคอทเอชดี30",
+        "เอ็มคอท_เอชดี_30",
+        "เอ็มคอท เอชดี 30HD",
+        "MCOT HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ไทไชโย",
+      "group": "亚太频道",
+      "aliases": [
+        "ไทไชโยHD",
+        "Thai Chaiyo"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "โมโน 29",
+      "group": "亚太频道",
+      "aliases": [
+        "โมโน29",
+        "โมโน_29",
+        "โมโน 29HD",
+        "MONO29"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Thai PBS",
+      "group": "国际频道",
+      "aliases": [
+        "ThaiPBS",
+        "THAI PBS",
+        "Thai_PBS",
+        "Thai PBSHD",
+        "ไทยพีบีเอส เอชดี"
+      ],
+      "logo": "logo/out/Thai PBS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ไทยรัฐทีวี เอชดี",
+      "group": "亚太频道",
+      "aliases": [
+        "ไทยรัฐทีวีเอชดี",
+        "ไทยรัฐทีวี_เอชดี",
+        "ไทยรัฐทีวี เอชดีHD",
+        "Thairath TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ทรู ปลูกปัญญา",
+      "group": "亚太频道",
+      "aliases": [
+        "ทรูปลูกปัญญา",
+        "ทรู_ปลูกปัญญา",
+        "ทรู ปลูกปัญญาHD",
+        "True Plookpanya"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ยาตีมทีวี",
+      "group": "亚太频道",
+      "aliases": [
+        "ยาตีมทีวีHD",
+        "Yateem TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "จีเอ็มเอ็ม 25",
+      "group": "亚太频道",
+      "aliases": [
+        "จีเอ็มเอ็ม25",
+        "จีเอ็มเอ็ม_25",
+        "จีเอ็มเอ็ม 25HD",
+        "GMM 25"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ช่อง 8",
+      "group": "亚太频道",
+      "aliases": [
+        "ช่อง8",
+        "ช่อง_8",
+        "ช่อง 8HD",
+        "Channel 8 Thailand",
+        "Thai Channel 8"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ซีเอ็นเอ็น",
+      "group": "亚太频道",
+      "aliases": [
+        "ซีเอ็นเอ็นHD",
+        "CNN Thailand"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ทรูโฟร์ยู",
+      "group": "亚太频道",
+      "aliases": [
+        "ทรูโฟร์ยูHD",
+        "True4U"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ทีพีทีวี",
+      "group": "亚太频道",
+      "aliases": [
+        "ทีพีทีวีHD",
+        "TPTV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ท็อปนิวส์",
+      "group": "亚太频道",
+      "aliases": [
+        "ท็อปนิวส์HD",
+        "Top News Thailand"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ทีเอ็นเอ็น",
+      "group": "亚太频道",
+      "aliases": [
+        "ทีเอ็นเอ็นHD",
+        "TNN"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ไวท์แชนแนล",
+      "group": "亚太频道",
+      "aliases": [
+        "ไวท์แชนแนลHD",
+        "White Channel"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "การ์ตูนคลับแชนเนล",
+      "group": "亚太频道",
+      "aliases": [
+        "การ์ตูนคลับแชนเนลHD",
+        "Cartoon Club"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "บูมเมอแรง",
+      "group": "亚太频道",
+      "aliases": [
+        "บูมเมอแรงHD",
+        "Boomerang Thailand"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "พีพีทีวี เอชดี",
+      "group": "亚太频道",
+      "aliases": [
+        "พีพีทีวีเอชดี",
+        "พีพีทีวี_เอชดี",
+        "พีพีทีวี เอชดีHD",
+        "PPTV HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ราม่า แชลเนล",
+      "group": "亚太频道",
+      "aliases": [
+        "ราม่าแชลเนล",
+        "ราม่า_แชลเนล",
+        "ราม่า แชลเนลHD",
+        "Rama Channel"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "วัน เอชดี 31",
+      "group": "亚太频道",
+      "aliases": [
+        "วันเอชดี31",
+        "วัน_เอชดี_31",
+        "วัน เอชดี 31HD",
+        "One HD",
+        "One31"
+      ],
+      "logo": "logo/out/วัน เอชดี 31.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ธรรมะทีวี",
+      "group": "亚太频道",
+      "aliases": [
+        "ธรรมะทีวีHD",
+        "Dhamma TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "อมรินทร์ ทีวี เอชดี",
+      "group": "亚太频道",
+      "aliases": [
+        "อมรินทร์ทีวีเอชดี",
+        "อมรินทร์_ทีวี_เอชดี",
+        "อมรินทร์ ทีวี เอชดีHD",
+        "Amarin TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CM+|cmp",
+      "group": "亚太频道",
+      "aliases": [
+        "CM+|CMP",
+        "CM+|cmpHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "E乐|E乐",
+      "group": "亚太频道",
+      "aliases": [
+        "E樂|E樂",
+        "E乐|E乐台",
+        "E樂|E樂臺",
+        "E乐|E乐HD",
+        "E乐|E乐频道",
+        "E樂|E樂HD",
+        "E樂|E樂頻道"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "佳乐|佳乐",
+      "group": "亚太频道",
+      "aliases": [
+        "佳樂|佳樂",
+        "佳乐|佳乐台",
+        "佳樂|佳樂臺",
+        "佳乐|佳乐HD",
+        "佳乐|佳乐频道",
+        "佳樂|佳樂HD",
+        "佳樂|佳樂頻道"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CNA",
+      "group": "亚太频道",
+      "aliases": [
+        "CNAHD",
+        "亚洲新闻台",
+        "亞洲新聞台",
+        "亞洲新聞臺"
+      ],
+      "logo": "logo/out/CNA.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Suria",
+      "group": "亚太频道",
+      "aliases": [
+        "SURIA",
+        "SuriaHD"
+      ],
+      "logo": "logo/out/Suria.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SPOTV",
+      "group": "亚太频道",
+      "aliases": [
+        "SPOTVHD"
+      ],
+      "logo": "logo/out/SPOTV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SPOTV2",
+      "group": "亚太频道",
+      "aliases": [
+        "SPOTV 2",
+        "SPOTV2HD"
+      ],
+      "logo": "logo/out/SPOTV2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Now Jelli",
+      "group": "亚太频道",
+      "aliases": [
+        "NowJelli",
+        "NOW JELLI",
+        "Now_Jelli",
+        "Now JelliHD"
+      ],
+      "logo": "logo/out/Now Jelli.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HITS",
+      "group": "亚太频道",
+      "aliases": [
+        "HITSHD"
+      ],
+      "logo": "logo/out/HITS.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW 70s",
+      "group": "亚太频道",
+      "aliases": [
+        "NOW70s",
+        "NOW 70S",
+        "NOW_70s",
+        "NOW 70 s",
+        "NOW 70sHD",
+        "Now 70s"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW 80s",
+      "group": "亚太频道",
+      "aliases": [
+        "NOW80s",
+        "NOW 80S",
+        "NOW_80s",
+        "NOW 80 s",
+        "NOW 80sHD"
+      ],
+      "logo": "logo/out/NOW 80s.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "W-Sport",
+      "group": "亚太频道",
+      "aliases": [
+        "W-SPORT",
+        "W-SportHD"
+      ],
+      "logo": "logo/out/W-Sport.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NOW ROCK",
+      "group": "亚太频道",
+      "aliases": [
+        "NOWROCK",
+        "NOW_ROCK",
+        "NOW ROCKHD",
+        "Now Rock"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HITS now",
+      "group": "亚太频道",
+      "aliases": [
+        "HITSnow",
+        "HITS NOW",
+        "HITS_now",
+        "HITS nowHD"
+      ],
+      "logo": "logo/out/HITS now.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HitsMovies",
+      "group": "亚太频道",
+      "aliases": [
+        "HITSMOVIES",
+        "HitsMoviesHD"
+      ],
+      "logo": "logo/out/HitsMovies.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Vasantham",
+      "group": "亚太频道",
+      "aliases": [
+        "VASANTHAM",
+        "VasanthamHD"
+      ],
+      "logo": "logo/out/Vasantham.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HUB 都会台",
+      "group": "亚太频道",
+      "aliases": [
+        "HUB 都会",
+        "HUB 都會",
+        "HUB都会台",
+        "HUB都會臺",
+        "HUB 都會台",
+        "HUB 都會臺",
+        "HUB_都会台",
+        "HUB_都會臺",
+        "HUB 都会频道",
+        "HUB 都會頻道",
+        "HUB 都会台HD",
+        "HUB 都會臺HD"
+      ],
+      "logo": "logo/out/HUB 都会台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HUB 娱家台",
+      "group": "亚太频道",
+      "aliases": [
+        "HUB 娛家",
+        "HUB 娱家",
+        "HUB娛家臺",
+        "HUB娱家台",
+        "HUB 娛家台",
+        "HUB 娛家臺",
+        "HUB_娛家臺",
+        "HUB_娱家台",
+        "HUB 娛家頻道",
+        "HUB 娱家频道",
+        "HUB 娛家臺HD",
+        "HUB 娱家台HD"
+      ],
+      "logo": "logo/out/HUB 娱家台.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HUB 如意台",
+      "group": "亚太频道",
+      "aliases": [
+        "HUB 如意",
+        "HUB如意台",
+        "HUB如意臺",
+        "HUB 如意臺",
+        "HUB_如意台",
+        "HUB_如意臺",
+        "HUB 如意頻道",
+        "HUB 如意频道",
+        "HUB 如意台HD",
+        "HUB 如意臺HD",
+        "HUB Ruyi"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubPremier1",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBPREMIER1",
+        "HubPremier 1",
+        "HubPremier1HD"
+      ],
+      "logo": "logo/out/HubPremier1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubPremier2",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBPREMIER2",
+        "HubPremier 2",
+        "HubPremier2HD"
+      ],
+      "logo": "logo/out/HubPremier2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubPremier3",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBPREMIER3",
+        "HubPremier 3",
+        "HubPremier3HD"
+      ],
+      "logo": "logo/out/HubPremier3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubPremier4",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBPREMIER4",
+        "HubPremier 4",
+        "HubPremier4HD"
+      ],
+      "logo": "logo/out/HubPremier4.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubPremier5",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBPREMIER5",
+        "HubPremier 5",
+        "HubPremier5HD"
+      ],
+      "logo": "logo/out/HubPremier5.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubPremier6",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBPREMIER6",
+        "HubPremier 6",
+        "HubPremier6HD"
+      ],
+      "logo": "logo/out/HubPremier6.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubPremier7",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBPREMIER7",
+        "HubPremier 7",
+        "HubPremier7HD"
+      ],
+      "logo": "logo/out/HubPremier7.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_1",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_1",
+        "HubSports 1",
+        "HubSports_1HD"
+      ],
+      "logo": "logo/out/HubSports_1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_2",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_2",
+        "HubSports 2",
+        "HubSports_2HD"
+      ],
+      "logo": "logo/out/HubSports_2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_3",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_3",
+        "HubSports 3",
+        "HubSports_3HD"
+      ],
+      "logo": "logo/out/HubSports_3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_4",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_4",
+        "HubSports 4",
+        "HubSports_4HD"
+      ],
+      "logo": "logo/out/HubSports_4.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_5",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_5",
+        "HubSports 5",
+        "HubSports_5HD"
+      ],
+      "logo": "logo/out/HubSports_5.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_6",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_6",
+        "HubSports 6",
+        "HubSports_6HD"
+      ],
+      "logo": "logo/out/HubSports_6.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_7",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_7",
+        "HubSports 7",
+        "HubSports_7HD"
+      ],
+      "logo": "logo/out/HubSports_7.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "HubSports_8",
+      "group": "亚太频道",
+      "aliases": [
+        "HUBSPORTS_8",
+        "HubSports 8",
+        "HubSports_8HD"
+      ],
+      "logo": "logo/out/HubSports_8.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Fight Sports",
+      "group": "亚太频道",
+      "aliases": [
+        "FightSports",
+        "FIGHT SPORTS",
+        "Fight_Sports",
+        "Fight SportsHD"
+      ],
+      "logo": "logo/out/Fight Sports.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Beinsports 1",
+      "group": "亚太频道",
+      "aliases": [
+        "Beinsports1",
+        "BEINSPORTS 1",
+        "Beinsports_1",
+        "Beinsports 1HD"
+      ],
+      "logo": "logo/out/Beinsports 1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Beinsports 2",
+      "group": "亚太频道",
+      "aliases": [
+        "Beinsports2",
+        "BEINSPORTS 2",
+        "Beinsports_2",
+        "Beinsports 2HD"
+      ],
+      "logo": "logo/out/Beinsports 2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Beinsports 3",
+      "group": "亚太频道",
+      "aliases": [
+        "Beinsports3",
+        "BEINSPORTS 3",
+        "Beinsports_3",
+        "Beinsports 3HD"
+      ],
+      "logo": "logo/out/Beinsports 3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TNTSports 1",
+      "group": "国际频道",
+      "aliases": [
+        "TNTSports1",
+        "TNTSPORTS 1",
+        "TNTSports_1",
+        "TNTSports 1HD"
+      ],
+      "logo": "logo/out/TNTSports 1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TNTSports 2",
+      "group": "国际频道",
+      "aliases": [
+        "TNTSports2",
+        "TNTSPORTS 2",
+        "TNTSports_2",
+        "TNTSports 2HD"
+      ],
+      "logo": "logo/out/TNTSports 2.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TNTSports 3",
+      "group": "国际频道",
+      "aliases": [
+        "TNTSports3",
+        "TNTSPORTS 3",
+        "TNTSports_3",
+        "TNTSports 3HD"
+      ],
+      "logo": "logo/out/TNTSports 3.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TNTSports 4",
+      "group": "国际频道",
+      "aliases": [
+        "TNTSports4",
+        "TNTSPORTS 4",
+        "TNTSports_4",
+        "TNTSports 4HD"
+      ],
+      "logo": "logo/out/TNTSports 4.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports F1",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsF1",
+        "SKYSPORTS F1",
+        "Skysports_F1",
+        "Skysports F 1",
+        "Skysports F1HD"
+      ],
+      "logo": "logo/out/Skysports F1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Mix",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsMix",
+        "SKYSPORTS MIX",
+        "Skysports_Mix",
+        "Skysports MixHD"
+      ],
+      "logo": "logo/out/Skysports Mix.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Golf",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsGolf",
+        "SKYSPORTS GOLF",
+        "Skysports_Golf",
+        "Skysports GolfHD"
+      ],
+      "logo": "logo/out/Skysports Golf.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports News",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsNews",
+        "SKYSPORTS NEWS",
+        "Skysports_News",
+        "Skysports NewsHD"
+      ],
+      "logo": "logo/out/Skysports News.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Plus",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsPlus",
+        "SKYSPORTS PLUS",
+        "Skysports_Plus",
+        "Skysports PlusHD",
+        "Sky Sports Plus"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Action",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsAction",
+        "SKYSPORTS ACTION",
+        "Skysports_Action",
+        "Skysports ActionHD"
+      ],
+      "logo": "logo/out/Skysports Action.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Racing",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsRacing",
+        "SKYSPORTS RACING",
+        "Skysports_Racing",
+        "Skysports RacingHD"
+      ],
+      "logo": "logo/out/Skysports Racing.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Tennis",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsTennis",
+        "SKYSPORTS TENNIS",
+        "Skysports_Tennis",
+        "Skysports TennisHD"
+      ],
+      "logo": "logo/out/Skysports Tennis.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Cricket",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsCricket",
+        "SKYSPORTS CRICKET",
+        "Skysports_Cricket",
+        "Skysports CricketHD"
+      ],
+      "logo": "logo/out/Skysports Cricket.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Football",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsFootball",
+        "SKYSPORTS FOOTBALL",
+        "Skysports_Football",
+        "Skysports FootballHD"
+      ],
+      "logo": "logo/out/Skysports Football.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Mainevent",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsMainevent",
+        "SKYSPORTS MAINEVENT",
+        "Skysports_Mainevent",
+        "Skysports MaineventHD"
+      ],
+      "logo": "logo/out/Skysports Mainevent.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Skysports Premierleague",
+      "group": "国际频道",
+      "aliases": [
+        "SkysportsPremierleague",
+        "SKYSPORTS PREMIERLEAGUE",
+        "Skysports_Premierleague",
+        "Skysports PremierleagueHD"
+      ],
+      "logo": "logo/out/Skysports Premierleague.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CBC",
+      "group": "国际频道",
+      "aliases": [
+        "CBCHD"
+      ],
+      "logo": "logo/out/CBC.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CTV",
+      "group": "国际频道",
+      "aliases": [
+        "CTVHD"
+      ],
+      "logo": "logo/out/CTV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "GLB",
+      "group": "国际频道",
+      "aliases": [
+        "GLBHD",
+        "GLB TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SN1",
+      "group": "国际频道",
+      "aliases": [
+        "SN 1",
+        "SN1HD",
+        "Sportsnet One",
+        "Sportsnet 1"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SNE",
+      "group": "国际频道",
+      "aliases": [
+        "SNEHD",
+        "Sportsnet East"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MLB",
+      "group": "国际频道",
+      "aliases": [
+        "MLBHD"
+      ],
+      "logo": "logo/out/MLB.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TSN1",
+      "group": "国际频道",
+      "aliases": [
+        "TSN 1",
+        "TSN1HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TSN2",
+      "group": "国际频道",
+      "aliases": [
+        "TSN 2",
+        "TSN2HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TSN3",
+      "group": "国际频道",
+      "aliases": [
+        "TSN 3",
+        "TSN3HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TSN4",
+      "group": "国际频道",
+      "aliases": [
+        "TSN 4",
+        "TSN4HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TSN5",
+      "group": "国际频道",
+      "aliases": [
+        "TSN 5",
+        "TSN5HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SN360",
+      "group": "国际频道",
+      "aliases": [
+        "SN 360",
+        "SN360HD",
+        "Sportsnet 360"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "НТВ",
+      "group": "国际频道",
+      "aliases": [
+        "НТВHD",
+        "NTV Russia"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "1_HD",
+      "group": "国际频道",
+      "aliases": [
+        "1 HD",
+        "1_HDHD"
+      ],
+      "logo": "logo/out/1_HD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "везда",
+      "group": "国际频道",
+      "aliases": [
+        "вездаHD",
+        "Zvezda"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Футбол",
+      "group": "国际频道",
+      "aliases": [
+        "ФутболHD",
+        "Futbol"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ULTRA HD",
+      "group": "国际频道",
+      "aliases": [
+        "ULTRAHD",
+        "ULTRA_HD",
+        "ULTRA HDHD",
+        "Ultra HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Hollywood",
+      "group": "国际频道",
+      "aliases": [
+        "HOLLYWOOD",
+        "HollywoodHD"
+      ],
+      "logo": "logo/out/Hollywood.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Star Cinema",
+      "group": "国际频道",
+      "aliases": [
+        "StarCinema",
+        "STAR CINEMA",
+        "Star_Cinema",
+        "Star CinemaHD",
+        "Star Cinema Philippines"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Матч ТВ",
+      "group": "国际频道",
+      "aliases": [
+        "МатчТВ",
+        "Матч_ТВ",
+        "Матч ТВHD",
+        "Match TV"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "МАТЧ! БОЕЦ",
+      "group": "国际频道",
+      "aliases": [
+        "МАТЧ!БОЕЦ",
+        "МАТЧ!_БОЕЦ",
+        "МАТЧ! БОЕЦHD",
+        "Match Boets"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "МАТЧ! ИГРА",
+      "group": "国际频道",
+      "aliases": [
+        "МАТЧ!ИГРА",
+        "МАТЧ!_ИГРА",
+        "МАТЧ! ИГРАHD",
+        "Match Igra"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "МАТЧ! АРЕНА",
+      "group": "国际频道",
+      "aliases": [
+        "МАТЧ!АРЕНА",
+        "МАТЧ!_АРЕНА",
+        "МАТЧ! АРЕНАHD",
+        "Match Arena"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "МАТЧ! СТРАНА",
+      "group": "国际频道",
+      "aliases": [
+        "МАТЧ!СТРАНА",
+        "МАТЧ!_СТРАНА",
+        "МАТЧ! СТРАНАHD",
+        "Match Strana"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "МАТЧ! ФУТБОЛ 1",
+      "group": "国际频道",
+      "aliases": [
+        "МАТЧ!ФУТБОЛ1",
+        "МАТЧ!_ФУТБОЛ_1",
+        "МАТЧ! ФУТБОЛ 1HD",
+        "Match Futbol 1"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "МАТЧ! ФУТБОЛ 2",
+      "group": "国际频道",
+      "aliases": [
+        "МАТЧ!ФУТБОЛ2",
+        "МАТЧ!_ФУТБОЛ_2",
+        "МАТЧ! ФУТБОЛ 2HD",
+        "Match Futbol 2"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "МАТЧ! ФУТБОЛ 3",
+      "group": "国际频道",
+      "aliases": [
+        "МАТЧ!ФУТБОЛ3",
+        "МАТЧ!_ФУТБОЛ_3",
+        "МАТЧ! ФУТБОЛ 3HD",
+        "Match Futbol 3"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NEWS1",
+      "group": "国际频道",
+      "aliases": [
+        "NEWS 1",
+        "NEWS1HD",
+        "News1"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "France 24 Español",
+      "group": "国际频道",
+      "aliases": [
+        "France24Español",
+        "FRANCE 24 ESPAÑOL",
+        "France_24_Español",
+        "France 24 EspañolHD",
+        "France 24 Spanish"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Bloomberg TV Asia",
+      "group": "国际频道",
+      "aliases": [
+        "BloombergTVAsia",
+        "BLOOMBERG TV ASIA",
+        "Bloomberg_TV_Asia",
+        "Bloomberg TV AsiaHD",
+        "Bloomberg Asia"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Bloomberg TV Europe",
+      "group": "国际频道",
+      "aliases": [
+        "BloombergTVEurope",
+        "BLOOMBERG TV EUROPE",
+        "Bloomberg_TV_Europe",
+        "Bloomberg TV EuropeHD",
+        "Bloomberg Europe"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Bloomberg TV US",
+      "group": "国际频道",
+      "aliases": [
+        "BloombergTVUS",
+        "BLOOMBERG TV US",
+        "Bloomberg_TV_US",
+        "Bloomberg TV USHD",
+        "Bloomberg US",
+        "Bloomberg Television"
+      ],
+      "logo": "logo/out/Bloomberg TV US.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "TRT World",
+      "group": "国际频道",
+      "aliases": [
+        "TRTWorld",
+        "TRT WORLD",
+        "TRT_World",
+        "TRT WorldHD"
+      ],
+      "logo": "logo/out/TRT World.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Al Jazeera English",
+      "group": "国际频道",
+      "aliases": [
+        "AlJazeeraEnglish",
+        "AL JAZEERA ENGLISH",
+        "Al_Jazeera_English",
+        "Al Jazeera EnglishHD"
+      ],
+      "logo": "logo/out/Al Jazeera English.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NBA",
+      "group": "国际频道",
+      "aliases": [
+        "NBAHD"
+      ],
+      "logo": "logo/out/NBA.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "高尔夫网球HD",
+      "group": "国际频道",
+      "aliases": [
+        "高爾夫網球HD",
+        "高尔夫网球HDHD",
+        "高爾夫網球HDHD"
+      ],
+      "logo": "logo/out/高尔夫网球HD.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Sky Racing 1",
+      "group": "亚太频道",
+      "aliases": [
+        "SkyRacing1",
+        "SKY RACING 1",
+        "Sky_Racing_1",
+        "Sky Racing 1HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Sky Racing 2",
+      "group": "亚太频道",
+      "aliases": [
+        "SkyRacing2",
+        "SKY RACING 2",
+        "Sky_Racing_2",
+        "Sky Racing 2HD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "World of Freesports",
+      "group": "国际频道",
+      "aliases": [
+        "WorldofFreesports",
+        "WORLD OF FREESPORTS",
+        "World_of_Freesports",
+        "World of FreesportsHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "FUEL TV",
+      "group": "国际频道",
+      "aliases": [
+        "FUELTV",
+        "FUEL_TV",
+        "FUEL TVHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "FloRacing",
+      "group": "国际频道",
+      "aliases": [
+        "FLORACING",
+        "FloRacingHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "SportsGrid",
+      "group": "国际频道",
+      "aliases": [
+        "SPORTSGRID",
+        "SportsGridHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "ACCDN",
+      "group": "国际频道",
+      "aliases": [
+        "ACCDNHD",
+        "ACC Digital Network",
+        "ACC Network"
+      ],
+      "logo": "logo/out/ACCDN.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Pac-12 Insider",
+      "group": "国际频道",
+      "aliases": [
+        "Pac-12Insider",
+        "PAC-12 INSIDER",
+        "Pac-12_Insider",
+        "Pac-12 InsiderHD",
+        "Pac-12 Network"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "beIN Sports Xtra",
+      "group": "国际频道",
+      "aliases": [
+        "beINSportsXtra",
+        "BEIN SPORTS XTRA",
+        "beIN_Sports_Xtra",
+        "beIN Sports XtraHD"
+      ],
+      "logo": "logo/out/beIN Sports Xtra.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "FIFA+",
+      "group": "国际频道",
+      "aliases": [
+        "FIFA+HD",
+        "FIFA Plus"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Tennis Channel International",
+      "group": "国际频道",
+      "aliases": [
+        "TennisChannelInternational",
+        "TENNIS CHANNEL INTERNATIONAL",
+        "Tennis_Channel_International",
+        "Tennis Channel InternationalHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MTRSPT1",
+      "group": "国际频道",
+      "aliases": [
+        "MTRSPT 1",
+        "MTRSPT1HD",
+        "MotorTrend",
+        "Motorsport TV"
+      ],
+      "logo": "logo/out/MTRSPT1.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "FashionTV Paris L'Original",
+      "group": "国际频道",
+      "aliases": [
+        "FashionTVParisL'Original",
+        "FASHIONTV PARIS L'ORIGINAL",
+        "FashionTV_Paris_L'Original",
+        "FashionTV Paris L'OriginalHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Global Fashion Channel",
+      "group": "国际频道",
+      "aliases": [
+        "GlobalFashionChannel",
+        "GLOBAL FASHION CHANNEL",
+        "Global_Fashion_Channel",
+        "Global Fashion ChannelHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Qello Concerts",
+      "group": "国际频道",
+      "aliases": [
+        "QelloConcerts",
+        "QELLO CONCERTS",
+        "Qello_Concerts",
+        "Qello ConcertsHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Totalmusic Concerts",
+      "group": "国际频道",
+      "aliases": [
+        "TotalmusicConcerts",
+        "TOTALMUSIC CONCERTS",
+        "Totalmusic_Concerts",
+        "Totalmusic ConcertsHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Wipeout Xtra",
+      "group": "国际频道",
+      "aliases": [
+        "WipeoutXtra",
+        "WIPEOUT XTRA",
+        "Wipeout_Xtra",
+        "Wipeout XtraHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Graham Norton",
+      "group": "国际频道",
+      "aliases": [
+        "GrahamNorton",
+        "GRAHAM NORTON",
+        "Graham_Norton",
+        "Graham NortonHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Mystery TV",
+      "group": "国际频道",
+      "aliases": [
+        "MysteryTV",
+        "MYSTERY TV",
+        "Mystery_TV",
+        "Mystery TVHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Estrella TV",
+      "group": "国际频道",
+      "aliases": [
+        "EstrellaTV",
+        "ESTRELLA TV",
+        "Estrella_TV",
+        "Estrella TVHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MovieSphere",
+      "group": "国际频道",
+      "aliases": [
+        "MOVIESPHERE",
+        "MovieSphereHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Rai Italia",
+      "group": "国际频道",
+      "aliases": [
+        "RaiItalia",
+        "RAI ITALIA",
+        "Rai_Italia",
+        "Rai ItaliaHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Rai World Premium",
+      "group": "国际频道",
+      "aliases": [
+        "RaiWorldPremium",
+        "RAI WORLD PREMIUM",
+        "Rai_World_Premium",
+        "Rai World PremiumHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Mediaset Italia",
+      "group": "国际频道",
+      "aliases": [
+        "MediasetItalia",
+        "MEDIASET ITALIA",
+        "Mediaset_Italia",
+        "Mediaset ItaliaHD",
+        "Mediaset"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "History Hit",
+      "group": "国际频道",
+      "aliases": [
+        "HistoryHit",
+        "HISTORY HIT",
+        "History_Hit",
+        "History HitHD"
+      ],
+      "logo": "logo/out/History Hit.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Court TV",
+      "group": "国际频道",
+      "aliases": [
+        "CourtTV",
+        "COURT TV",
+        "Court_TV",
+        "Court TVHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Documentary+",
+      "group": "国际频道",
+      "aliases": [
+        "DOCUMENTARY+",
+        "Documentary+HD",
+        "Documentary Plus"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "InTravel",
+      "group": "国际频道",
+      "aliases": [
+        "INTRAVEL",
+        "InTravelHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "NASA+",
+      "group": "国际频道",
+      "aliases": [
+        "NASA+HD"
+      ],
+      "logo": "logo/out/NASA+.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Gusto TV",
+      "group": "国际频道",
+      "aliases": [
+        "GustoTV",
+        "GUSTO TV",
+        "Gusto_TV",
+        "Gusto TVHD"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "연합뉴스TV",
+      "group": "亚太频道",
+      "aliases": [
+        "연합뉴스TVHD",
+        "Yonhap News TV"
+      ],
+      "logo": "logo/out/연합뉴스TV.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Australia ABC News",
+      "group": "亚太频道",
+      "aliases": [
+        "AustraliaABCNews",
+        "AUSTRALIA ABC NEWS",
+        "Australia_ABC_News",
+        "Australia ABC NewsHD",
+        "ABC News Australia",
+        "ABC Australia"
+      ],
+      "logo": "logo/out/Australia ABC News.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "Россия-24",
+      "group": "国际频道",
+      "aliases": [
+        "Россия-24HD",
+        "Russia 24"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "第一频道台",
+      "group": "国际频道",
+      "aliases": [
+        "第一頻道",
+        "第一频道",
+        "第一頻道台",
+        "第一頻道臺",
+        "第一頻道頻道",
+        "第一频道频道",
+        "第一頻道臺HD",
+        "第一频道台HD",
+        "Channel One Russia",
+        "Perviy Kanal"
+      ],
+      "logo": "",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "世界地理",
+      "group": "国际频道",
+      "aliases": [
+        "世界地理台",
+        "世界地理臺",
+        "世界地理HD",
+        "世界地理頻道",
+        "世界地理频道"
+      ],
+      "logo": "logo/out/世界地理.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "MCE",
+      "group": "国际频道",
+      "aliases": [
+        "MCEHD"
+      ],
+      "logo": "logo/out/MCE.png",
+      "tvg_id": "",
+      "region": "out"
+    },
+    {
+      "name": "CCTV1",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV1.png",
+      "tvg_id": "CCTV1",
+      "region": "land"
+    },
+    {
+      "name": "CCTV2",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV2.png",
+      "tvg_id": "CCTV2",
+      "region": "land"
+    },
+    {
+      "name": "CCTV3",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV3.png",
+      "tvg_id": "CCTV3",
+      "region": "land"
+    },
+    {
+      "name": "CCTV4",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV4.png",
+      "tvg_id": "CCTV4",
+      "region": "land"
+    },
+    {
+      "name": "CCTV5",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV5.png",
+      "tvg_id": "CCTV5",
+      "region": "land"
+    },
+    {
+      "name": "CCTV5+",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV5+.png",
+      "tvg_id": "CCTV5PLUS",
+      "region": "land"
+    },
+    {
+      "name": "CCTV6",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV6.png",
+      "tvg_id": "CCTV6",
+      "region": "land"
+    },
+    {
+      "name": "CCTV7",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV7.png",
+      "tvg_id": "CCTV7",
+      "region": "land"
+    },
+    {
+      "name": "CCTV8",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV8.png",
+      "tvg_id": "CCTV8",
+      "region": "land"
+    },
+    {
+      "name": "CCTV9",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV9.png",
+      "tvg_id": "CCTV9",
+      "region": "land"
+    },
+    {
+      "name": "CCTV10",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV10.png",
+      "tvg_id": "CCTV10",
+      "region": "land"
+    },
+    {
+      "name": "CCTV11",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV11.png",
+      "tvg_id": "CCTV11",
+      "region": "land"
+    },
+    {
+      "name": "CCTV12",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV12.png",
+      "tvg_id": "CCTV12",
+      "region": "land"
+    },
+    {
+      "name": "CCTV13",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV13.png",
+      "tvg_id": "CCTV13",
+      "region": "land"
+    },
+    {
+      "name": "CCTV14",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV14.png",
+      "tvg_id": "CCTV14",
+      "region": "land"
+    },
+    {
+      "name": "CCTV15",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV15.png",
+      "tvg_id": "CCTV15",
+      "region": "land"
+    },
+    {
+      "name": "CCTV17",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/CCTV17.png",
+      "tvg_id": "CCTV17",
+      "region": "land"
+    },
+    {
+      "name": "高尔夫网球",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/高尔夫网球.png",
+      "tvg_id": "gefwq",
+      "region": "land"
+    },
+    {
+      "name": "央视台球",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/央视台球.png",
+      "tvg_id": "ystq",
+      "region": "land"
+    },
+    {
+      "name": "世界地理",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/世界地理.png",
+      "tvg_id": "sjdl",
+      "region": "land"
+    },
+    {
+      "name": "女性时尚",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/女性时尚.png",
+      "tvg_id": "nxss",
+      "region": "land"
+    },
+    {
+      "name": "中国教育1台",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/中国教育1台.png",
+      "tvg_id": "CETV1",
+      "region": "land"
+    },
+    {
+      "name": "中国教育4台",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/中国教育4台.png",
+      "tvg_id": "CETV4",
+      "region": "land"
+    },
+    {
+      "name": "兵器科技",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/兵器科技.png",
+      "tvg_id": "YSBQKJ",
+      "region": "land"
+    },
+    {
+      "name": "风云足球",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/风云足球.png",
+      "tvg_id": "YSFYZQ",
+      "region": "land"
+    },
+    {
+      "name": "怀旧剧场",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/怀旧剧场.png",
+      "tvg_id": "YSHJJC",
+      "region": "land"
+    },
+    {
+      "name": "风云剧场",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/风云剧场.png",
+      "tvg_id": "YSFYJC",
+      "region": "land"
+    },
+    {
+      "name": "风云音乐",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/风云音乐.png",
+      "tvg_id": "YSFYYY",
+      "region": "land"
+    },
+    {
+      "name": "央视文化精品",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/央视文化精品.png",
+      "tvg_id": "YSWHJP",
+      "region": "land"
+    },
+    {
+      "name": "第一剧场",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/第一剧场.png",
+      "tvg_id": "YSDYJC",
+      "region": "land"
+    },
+    {
+      "name": "卫生健康",
+      "group": "01·央视",
+      "aliases": [],
+      "logo": "logo/land/卫生健康.png",
+      "tvg_id": "YSWSJK",
+      "region": "land"
+    },
+    {
+      "name": "CCTV4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/CCTV4K.png",
+      "tvg_id": "CCTV4K",
+      "region": "land"
+    },
+    {
+      "name": "CCTV164K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/CCTV164K.png",
+      "tvg_id": "CCTV164K",
+      "region": "land"
+    },
+    {
+      "name": "重庆卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/重庆卫视4K.png",
+      "tvg_id": "CQWS4K",
+      "region": "land"
+    },
+    {
+      "name": "北京卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/北京卫视4K.png",
+      "tvg_id": "BJWS4K",
+      "region": "land"
+    },
+    {
+      "name": "广东卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/广东卫视4K.png",
+      "tvg_id": "GDWS4K",
+      "region": "land"
+    },
+    {
+      "name": "深圳卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/深圳卫视4K.png",
+      "tvg_id": "SZWS4K",
+      "region": "land"
+    },
+    {
+      "name": "东方卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/东方卫视4K.png",
+      "tvg_id": "DFWS4K",
+      "region": "land"
+    },
+    {
+      "name": "江苏卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/江苏卫视4K.png",
+      "tvg_id": "JSWS4K",
+      "region": "land"
+    },
+    {
+      "name": "浙江卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/浙江卫视4K.png",
+      "tvg_id": "ZJWS4K",
+      "region": "land"
+    },
+    {
+      "name": "山东卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/山东卫视4K.png",
+      "tvg_id": "SDWS4K",
+      "region": "land"
+    },
+    {
+      "name": "湖南卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/湖南卫视4K.png",
+      "tvg_id": "HUNWS4K",
+      "region": "land"
+    },
+    {
+      "name": "四川卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/四川卫视4K.png",
+      "tvg_id": "SCWS4K",
+      "region": "land"
+    },
+    {
+      "name": "华数4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/华数4K.png",
+      "tvg_id": "HS4K",
+      "region": "land"
+    },
+    {
+      "name": "辽宁卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/辽宁卫视4K.png",
+      "tvg_id": "LNWS4K",
+      "region": "land"
+    },
+    {
+      "name": "天津卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/天津卫视4K.png",
+      "tvg_id": "TJWS4K",
+      "region": "land"
+    },
+    {
+      "name": "江西卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/江西卫视4K.png",
+      "tvg_id": "JXWS4K",
+      "region": "land"
+    },
+    {
+      "name": "贵州卫视4K",
+      "group": "02·4K",
+      "aliases": [],
+      "logo": "logo/land/贵州卫视4K.png",
+      "tvg_id": "GZWS4K",
+      "region": "land"
+    },
+    {
+      "name": "重庆卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/重庆卫视.png",
+      "tvg_id": "CQWS",
+      "region": "land"
+    },
+    {
+      "name": "湖南卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/湖南卫视.png",
+      "tvg_id": "HUNWS",
+      "region": "land"
+    },
+    {
+      "name": "浙江卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/浙江卫视.png",
+      "tvg_id": "ZJWS",
+      "region": "land"
+    },
+    {
+      "name": "江苏卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/江苏卫视.png",
+      "tvg_id": "JSWS",
+      "region": "land"
+    },
+    {
+      "name": "安徽卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/安徽卫视.png",
+      "tvg_id": "AHWS",
+      "region": "land"
+    },
+    {
+      "name": "北京卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/北京卫视.png",
+      "tvg_id": "BJWS",
+      "region": "land"
+    },
+    {
+      "name": "天津卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/天津卫视.png",
+      "tvg_id": "TJWS",
+      "region": "land"
+    },
+    {
+      "name": "辽宁卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/辽宁卫视.png",
+      "tvg_id": "LNWS",
+      "region": "land"
+    },
+    {
+      "name": "山东卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/山东卫视.png",
+      "tvg_id": "SDWS",
+      "region": "land"
+    },
+    {
+      "name": "黑龙江卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/黑龙江卫视.png",
+      "tvg_id": "HLJWS",
+      "region": "land"
+    },
+    {
+      "name": "深圳卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/深圳卫视.png",
+      "tvg_id": "SZWS",
+      "region": "land"
+    },
+    {
+      "name": "湖北卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/湖北卫视.png",
+      "tvg_id": "HBWS",
+      "region": "land"
+    },
+    {
+      "name": "东方卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/东方卫视.png",
+      "tvg_id": "DFWS",
+      "region": "land"
+    },
+    {
+      "name": "东南卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/东南卫视.png",
+      "tvg_id": "DNWS",
+      "region": "land"
+    },
+    {
+      "name": "河南卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/河南卫视.png",
+      "tvg_id": "HENWS",
+      "region": "land"
+    },
+    {
+      "name": "四川卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/四川卫视.png",
+      "tvg_id": "SCWS",
+      "region": "land"
+    },
+    {
+      "name": "海南卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/海南卫视.png",
+      "tvg_id": "HAINWS",
+      "region": "land"
+    },
+    {
+      "name": "河北卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/河北卫视.png",
+      "tvg_id": "HEBWS",
+      "region": "land"
+    },
+    {
+      "name": "贵州卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/贵州卫视.png",
+      "tvg_id": "GZWS",
+      "region": "land"
+    },
+    {
+      "name": "江西卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/江西卫视.png",
+      "tvg_id": "JXWS",
+      "region": "land"
+    },
+    {
+      "name": "广东卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/广东卫视.png",
+      "tvg_id": "GDWS",
+      "region": "land"
+    },
+    {
+      "name": "广西卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/广西卫视.png",
+      "tvg_id": "GXWS",
+      "region": "land"
+    },
+    {
+      "name": "吉林卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/吉林卫视.png",
+      "tvg_id": "JNWS",
+      "region": "land"
+    },
+    {
+      "name": "陕西卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/陕西卫视.png",
+      "tvg_id": "SHXWS",
+      "region": "land"
+    },
+    {
+      "name": "山西卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/山西卫视.png",
+      "tvg_id": "SXWS",
+      "region": "land"
+    },
+    {
+      "name": "内蒙古卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/内蒙古卫视.png",
+      "tvg_id": "NMGWS",
+      "region": "land"
+    },
+    {
+      "name": "青海卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/青海卫视.png",
+      "tvg_id": "QHWS",
+      "region": "land"
+    },
+    {
+      "name": "宁夏卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/宁夏卫视.png",
+      "tvg_id": "NXWS",
+      "region": "land"
+    },
+    {
+      "name": "山东教育卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/山东教育卫视.png",
+      "tvg_id": "SDJYWS",
+      "region": "land"
+    },
+    {
+      "name": "甘肃卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/甘肃卫视.png",
+      "tvg_id": "GSWS",
+      "region": "land"
+    },
+    {
+      "name": "云南卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/云南卫视.png",
+      "tvg_id": "YNWS",
+      "region": "land"
+    },
+    {
+      "name": "新疆卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/新疆卫视.png",
+      "tvg_id": "XJWS",
+      "region": "land"
+    },
+    {
+      "name": "兵团卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/兵团卫视.png",
+      "tvg_id": "BTWS",
+      "region": "land"
+    },
+    {
+      "name": "西藏卫视",
+      "group": "03·省市卫视",
+      "aliases": [],
+      "logo": "logo/land/西藏卫视.png",
+      "tvg_id": "XZWS",
+      "region": "land"
+    },
+    {
+      "name": "重庆新闻",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆新闻.png",
+      "tvg_id": "CQXW",
+      "region": "land"
+    },
+    {
+      "name": "重庆影视剧",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆影视剧.png",
+      "tvg_id": "CQYSJ",
+      "region": "land"
+    },
+    {
+      "name": "重庆文体娱乐",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆文体娱乐.png",
+      "tvg_id": "CQWTYL",
+      "region": "land"
+    },
+    {
+      "name": "重庆新农村",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆新农村.png",
+      "tvg_id": "CQXNC",
+      "region": "land"
+    },
+    {
+      "name": "重庆少儿",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆少儿.png",
+      "tvg_id": "CQSE",
+      "region": "land"
+    },
+    {
+      "name": "重庆社会与法",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆社会与法.png",
+      "tvg_id": "CQSHYF",
+      "region": "land"
+    },
+    {
+      "name": "重庆红叶",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆红叶.png",
+      "tvg_id": "CQHY",
+      "region": "land"
+    },
+    {
+      "name": "重庆红岩文化",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆红岩文化.png",
+      "tvg_id": "CQHYWH",
+      "region": "land"
+    },
+    {
+      "name": "重庆汽摩",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆汽摩.png",
+      "tvg_id": "CQQM",
+      "region": "land"
+    },
+    {
+      "name": "重庆移动",
+      "group": "04·重庆地方",
+      "aliases": [],
+      "logo": "logo/land/重庆移动.png",
+      "tvg_id": "CQYD",
+      "region": "land"
+    },
+    {
+      "name": "CHC家庭影院",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/CHC家庭影院.png",
+      "tvg_id": "CHCjtyy",
+      "region": "land"
+    },
+    {
+      "name": "CHC动作电影",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/CHC动作电影.png",
+      "tvg_id": "CHCdzdy",
+      "region": "land"
+    },
+    {
+      "name": "CHC影迷电影",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/CHC影迷电影.png",
+      "tvg_id": "CHCymdy",
+      "region": "land"
+    },
+    {
+      "name": "求索记录",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/求索记录.png",
+      "tvg_id": "QS",
+      "region": "land"
+    },
+    {
+      "name": "卡酷动画",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/卡酷动画.png",
+      "tvg_id": "kkdh",
+      "region": "land"
+    },
+    {
+      "name": "金鹰卡通",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/金鹰卡通.png",
+      "tvg_id": "jykt",
+      "region": "land"
+    },
+    {
+      "name": "精彩影视",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/精彩影视.png",
+      "tvg_id": "jcys",
+      "region": "land"
+    },
+    {
+      "name": "多彩文体",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/多彩文体.png",
+      "tvg_id": "dcwt",
+      "region": "land"
+    },
+    {
+      "name": "都市剧场",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/都市剧场.png",
+      "tvg_id": "dsjc",
+      "region": "land"
+    },
+    {
+      "name": "动漫秀场",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/动漫秀场.png",
+      "tvg_id": "dmxc",
+      "region": "land"
+    },
+    {
+      "name": "乐游",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/乐游.png",
+      "tvg_id": "ly",
+      "region": "land"
+    },
+    {
+      "name": "法治天地",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/法治天地.png",
+      "tvg_id": "fztd",
+      "region": "land"
+    },
+    {
+      "name": "金色学堂",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/金色学堂.png",
+      "tvg_id": "jsxt",
+      "region": "land"
+    },
+    {
+      "name": "游戏风云",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/游戏风云.png",
+      "tvg_id": "yxfy",
+      "region": "land"
+    },
+    {
+      "name": "生活时尚",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/生活时尚.png",
+      "tvg_id": "shss",
+      "region": "land"
+    },
+    {
+      "name": "梨园频道",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/梨园频道.png",
+      "tvg_id": "lypd",
+      "region": "land"
+    },
+    {
+      "name": "快乐垂钓",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/快乐垂钓.png",
+      "tvg_id": "klcd",
+      "region": "land"
+    },
+    {
+      "name": "书画",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/书画.png",
+      "tvg_id": "shpd",
+      "region": "land"
+    },
+    {
+      "name": "星影",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/星影.png",
+      "tvg_id": "xy",
+      "region": "land"
+    },
+    {
+      "name": "东方财经",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/东方财经.png",
+      "tvg_id": "dfcj",
+      "region": "land"
+    },
+    {
+      "name": "武术世界",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/武术世界.png",
+      "tvg_id": "wssj",
+      "region": "land"
+    },
+    {
+      "name": "嘉佳卡通",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/嘉佳卡通.png",
+      "tvg_id": "jjkt",
+      "region": "land"
+    },
+    {
+      "name": "IPTV电视剧",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV电视剧.png",
+      "tvg_id": "IPTVdsj",
+      "region": "land"
+    },
+    {
+      "name": "IPTV军旅剧场",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV军旅剧场.png",
+      "tvg_id": "IPTVjljc",
+      "region": "land"
+    },
+    {
+      "name": "IPTV古装剧场",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV古装剧场.png",
+      "tvg_id": "IPTVgzjc",
+      "region": "land"
+    },
+    {
+      "name": "IPTV精选",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV精选.png",
+      "tvg_id": "IPTVjx",
+      "region": "land"
+    },
+    {
+      "name": "IPTV动画",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV动画.png",
+      "tvg_id": "IPTVdh",
+      "region": "land"
+    },
+    {
+      "name": "IPTV光影",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV光影.png",
+      "tvg_id": "IPTVgy",
+      "region": "land"
+    },
+    {
+      "name": "IPTV武侠剧场",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV武侠剧场.png",
+      "tvg_id": "IPTVwxjc",
+      "region": "land"
+    },
+    {
+      "name": "IPTV喜剧影院",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV喜剧影院.png",
+      "tvg_id": "IPTVxjyy",
+      "region": "land"
+    },
+    {
+      "name": "IPTV动作影院",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV动作影院.png",
+      "tvg_id": "IPTVdzyy",
+      "region": "land"
+    },
+    {
+      "name": "IPTV家庭影院",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV家庭影院.png",
+      "tvg_id": "IPTVjtyy",
+      "region": "land"
+    },
+    {
+      "name": "IPTV热播剧场",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV热播剧场.png",
+      "tvg_id": "IPTVybjc",
+      "region": "land"
+    },
+    {
+      "name": "IPTV经典电影",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV经典电影.png",
+      "tvg_id": "IPTVjddy",
+      "region": "land"
+    },
+    {
+      "name": "IPTV魅力时尚",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV魅力时尚.png",
+      "tvg_id": "IPTVmlss",
+      "region": "land"
+    },
+    {
+      "name": "IPTV少儿动画",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV少儿动画.png",
+      "tvg_id": "IPTVsedh",
+      "region": "land"
+    },
+    {
+      "name": "IPTV谍战剧场",
+      "group": "05·IPTV",
+      "aliases": [],
+      "logo": "logo/land/IPTV谍战剧场.png",
+      "tvg_id": "IPTVdzjc",
+      "region": "land"
+    }
+  ]
+}
