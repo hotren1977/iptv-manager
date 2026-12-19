@@ -11,14 +11,18 @@ IPTV管理 - Windows 桌面软件
 PotPlayer 播放。
 频道库：本地文件 data/channels.json（首次运行自动生成种子库：
 565 非大陆 + 129 国内），增删改、搜索、分组筛选、导入/导出。
-图标：本地 logo/land（国内）+ logo/out（非国内），结构同 clashrule。
+图标：频道库 logo 存在线图标地址（主力库 hotren1977/iptv-manager，
+gh-proxy raw URL，UTF-8 中文原名，国内 logo/land/、非国内 logo/out/）；
+本地 logo/ 只是扁平图标缓存目录（不需要 land/out 子目录，可删，
+程序自动创建并按在线地址下载缓存）。
 
 打包 EXE（Windows）:
     pip install requests Pillow pyinstaller
     pyinstaller --onefile --windowed --name IPTVManager iptv_manager.py
     （中文名也可：--name IPTV管理，个别环境对中文 exe 名兼容差，推荐英文名）
-运行目录需带 data/ 与 logo/ 文件夹（与 exe 同级）。
+运行目录只需带 data/ 文件夹（与 exe 同级）；logo/ 为自动生成的图标缓存。
 """
+import hashlib
 import json
 import os
 import queue
@@ -30,8 +34,8 @@ import threading
 import time
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from tkinter import filedialog, messagebox, ttk
-from urllib.parse import unquote, urljoin
+from tkinter import filedialog, font as tkfont, messagebox, ttk
+from urllib.parse import quote, unquote, urljoin, urlparse
 
 try:
     import requests
@@ -50,7 +54,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(
     sys.executable if getattr(sys, "frozen", False) else __file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 LIB_PATH = os.path.join(DATA_DIR, "channels.json")
-LOGO_DIR = os.path.join(BASE_DIR, "logo")
+LOGO_DIR = os.path.join(BASE_DIR, "logo")  # 本地扁平图标缓存目录（可删）
+# 主力图标库在线地址前缀（UTF-8 中文原名，不编码，方便手动编辑）
+LOGO_BASE_URL = ("https://gh-proxy.com/https://raw.githubusercontent.com/"
+                 "hotren1977/iptv-manager/main/")
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
@@ -61,15 +68,23 @@ MEDIA_CT = ("mpegurl", "mp2t", "mp4", "octet-stream",
 
 # ---------- 深色电视墙配色（参考空间 IPTV频道管理） ----------
 BG = "#0b1220"          # 主背景
-BG_PANEL = "#0f172a"    # 卡片/面板
-BG_CARD = "#131e33"     # 列表行底
-BG_HEAD = "#0d1626"     # 顶栏/表头
-BORDER = "#22314d"
-TEXT = "#f1f5f9"
-MUTED = "#94a3b8"
-ACCENT = "#2f80ed"
-ACCENT_DARK = "#1b5fd0"
+BG_PANEL = "#0e1626"    # 面板
+BG_CARD = "#121c30"     # 卡片/列表行底
+BG_HEAD = "#0d1524"     # 顶栏/表头
+BG_INPUT = "#0f1930"    # 输入框底
+BG_CHIP = "#141f36"     # 未选中 chip/按钮底
+BORDER = "#1a2740"      # 深色细边框（贴近背景，不突兀）
+BORDER_HOVER = "#2a3d63"
+TEXT = "#e8eef7"
+MUTED = "#8b9bb4"
+ACCENT = "#3b82f6"
+ACCENT_DARK = "#2563eb"
 SEL_BG = "#1d3a5f"
+
+# 频道库分组改名（接续国内 01·央视~05·IPTV）；旧库启动/导入自动迁移
+GROUP_RENAME = {"港澳台频道": "06·港澳",
+                "亚太频道": "07·亚太",
+                "国际频道": "08·国际"}
 OK_FG = "#2ecc8f"
 FAIL_FG = "#ff6b6b"
 TESTING_FG = "#5aa9ff"
@@ -326,25 +341,45 @@ def check_url(session, url, timeout):
 
 
 # ---------------- 频道库（本地文件） ----------------
+def migrate_logo_url(logo):
+    """旧本地相对路径 logo/land|out/xxx.png → 在线图标地址；其余原样。"""
+    logo = (logo or "").strip()
+    if logo.startswith(("logo/land/", "logo/out/")):
+        return LOGO_BASE_URL + logo
+    return logo
+
+
+def migrate_library_groups(lib):
+    """旧分组名（港澳台频道/亚太频道/国际频道）→ 06·港澳/07·亚太/08·国际。
+    返回是否有改动（调用方负责写回）。"""
+    changed = False
+    for c in lib.get("channels", []):
+        new = GROUP_RENAME.get(c.get("group", ""))
+        if new:
+            c["group"] = new
+            changed = True
+    return changed
+
+
 def ensure_library():
-    """首次运行生成种子库：优先用随包 data/channels.json，
-    缺失时从 logo 目录扫描生成空分组库，保证程序可启动。"""
+    """默认打开程序目录 data/channels.json；缺失时生成空种子库。
+    logo/ 只是图标缓存目录，不存在自动创建（不需要 land/out 子目录）。
+    旧库里 logo/land|out/ 本地相对路径自动迁移为在线地址并写回。"""
     os.makedirs(DATA_DIR, exist_ok=True)
-    os.makedirs(os.path.join(LOGO_DIR, "land"), exist_ok=True)
-    os.makedirs(os.path.join(LOGO_DIR, "out"), exist_ok=True)
-    if os.path.exists(LIB_PATH):
-        return load_library()
-    channels = []
-    for region, group in (("land", "国内频道"), ("out", "港澳台频道")):
-        d = os.path.join(LOGO_DIR, region)
-        for fn in sorted(os.listdir(d)):
-            if fn.lower().endswith((".png", ".jpg", ".webp")):
-                channels.append({"name": os.path.splitext(fn)[0],
-                                 "group": group, "aliases": [],
-                                 "logo": f"logo/{region}/{fn}",
-                                 "tvg_id": "", "region": region})
-    lib = {"version": 1, "channels": channels}
-    save_library(lib)
+    os.makedirs(LOGO_DIR, exist_ok=True)
+    if not os.path.exists(LIB_PATH):
+        lib = {"version": 1, "channels": []}
+        save_library(lib)
+        return lib
+    lib = load_library()
+    changed = migrate_library_groups(lib)
+    for c in lib["channels"]:
+        new = migrate_logo_url(c.get("logo", ""))
+        if new != (c.get("logo") or ""):
+            c["logo"] = new
+            changed = True
+    if changed:
+        save_library(lib)
     return lib
 
 
@@ -363,17 +398,135 @@ def save_library(lib, path=LIB_PATH):
         json.dump(lib, f, ensure_ascii=False, indent=2)
 
 
+# ---------- 图标缓存（本地 logo/ 扁平缓存，在线地址下载） ----------
+_cache_index = None          # 缓存文件名 -> 来源 URL（同名冲突判定）
+_cache_index_lock = threading.Lock()
+
+
+def _cache_index_path():
+    return os.path.join(LOGO_DIR, ".cache-index.json")
+
+
+def _load_cache_index():
+    global _cache_index
+    if _cache_index is None:
+        try:
+            with open(_cache_index_path(), encoding="utf-8") as f:
+                _cache_index = json.load(f)
+        except Exception:
+            _cache_index = {}
+    return _cache_index
+
+
+def logo_cache_path(url):
+    """在线图标地址 → 本地缓存文件路径（logo/ 扁平目录）。
+    文件名用 URL 文件名（中文原名）；不同 URL 同名冲突时加短 hash 后缀。"""
+    fn = unquote(urlparse(url).path.rsplit("/", 1)[-1].split("?")[0])
+    fn = re.sub(r'[\\/:*?"<>|]', "_", fn).strip() or "logo.png"
+    if "." not in fn:
+        fn += ".png"
+    with _cache_index_lock:
+        index = _load_cache_index()
+        owner = index.get(fn)
+        if owner and owner != url:
+            stem, ext = os.path.splitext(fn)
+            fn = f"{stem}-{hashlib.md5(url.encode('utf-8')).hexdigest()[:8]}{ext}"
+            owner = index.get(fn)
+        if owner != url:
+            index[fn] = url
+            try:
+                os.makedirs(LOGO_DIR, exist_ok=True)
+                with open(_cache_index_path(), "w", encoding="utf-8") as f:
+                    json.dump(index, f, ensure_ascii=False)
+            except Exception:
+                pass
+    return os.path.join(LOGO_DIR, fn)
+
+
+def logo_legacy_path(url):
+    """旧版 logo/land|out/ 本地图标位置（迁移期作缓存来源，没有也无妨）。"""
+    m = re.search(r"/logo/(land|out)/([^/?#]+)", url)
+    if not m:
+        return ""
+    return os.path.join(LOGO_DIR, m.group(1), unquote(m.group(2)))
+
+
+def is_online_logo(logo):
+    return (logo or "").strip().startswith(("http://", "https://"))
+
+
 def logo_local_path(logo):
-    """logo 字段（本地相对路径或 clashrule 远程 URL）→ 本地文件路径。"""
+    """logo 字段 → 本地可显示文件路径（缓存命中/旧本地路径）；未缓存返回 ""。
+    在线地址查扁平缓存（及旧 land/out 位置）；本地相对/绝对路径兼容旧数据。"""
+    logo = (logo or "").strip()
     if not logo:
         return ""
-    if "/logo/land/" in logo or "/logo/out/" in logo:
-        region = "land" if "/logo/land/" in logo else "out"
-        fn = unquote(logo.rsplit("/", 1)[1].split("?")[0])
-        return os.path.join(LOGO_DIR, region, fn)
-    if logo.startswith(("http://", "https://")):
+    if is_online_logo(logo):
+        cache = logo_cache_path(logo)
+        if os.path.exists(cache):
+            return cache
+        legacy = logo_legacy_path(logo)
+        if legacy and os.path.exists(legacy):
+            try:  # 顺手迁入扁平缓存，之后可删 land/out
+                os.makedirs(LOGO_DIR, exist_ok=True)
+                shutil.copyfile(legacy, cache)
+                return cache
+            except Exception:
+                return legacy
         return ""
-    return os.path.join(BASE_DIR, logo.replace("/", os.sep))
+    path = logo if os.path.isabs(logo) else os.path.join(
+        BASE_DIR, logo.replace("/", os.sep))
+    if os.path.exists(path):
+        return path
+    # 旧相对路径 logo/land|out/xxx 且文件已删：退到扁平缓存同名文件
+    flat = os.path.join(LOGO_DIR, os.path.basename(path))
+    return flat if os.path.exists(flat) else ""
+
+
+def logo_download_url(logo):
+    """logo 字段 → 可下载的在线地址（在线原样，旧本地相对路径转在线）。"""
+    logo = (logo or "").strip()
+    if is_online_logo(logo):
+        return logo
+    migrated = migrate_logo_url(logo)
+    return migrated if is_online_logo(migrated) else ""
+
+
+def download_logo(url):
+    """下载在线图标到扁平缓存，成功返回缓存路径，失败返回 ""。"""
+    cache = logo_cache_path(url)
+    if os.path.exists(cache):
+        return cache
+    # UTF-8 中文原名地址请求时编码（存储/编辑保持原名）
+    req_url = quote(url, safe=":/?#[]@!$&'()*+,;=~%")
+    try:
+        if HAS_REQUESTS:
+            r = requests.get(req_url, headers={"User-Agent": UA},
+                             timeout=15)
+            r.raise_for_status()
+            data = r.content
+        else:
+            import urllib.request
+            req = urllib.request.Request(req_url,
+                                         headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = resp.read()
+    except Exception:
+        return ""
+    # 只缓存真实图片（防 404 页/HTML 误存）
+    if not (data.startswith(b"\x89PNG") or data.startswith(b"\xff\xd8")
+            or data.startswith(b"GIF8")
+            or (data[:4] == b"RIFF" and data[8:12] == b"WEBP")):
+        return ""
+    try:
+        os.makedirs(LOGO_DIR, exist_ok=True)
+        tmp = cache + ".tmp"
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, cache)
+    except Exception:
+        return ""
+    return cache
 
 
 def find_potplayer():
@@ -393,27 +546,214 @@ def find_potplayer():
     return ""
 
 
-# ---------------- 界面（卡片墙，参考空间「IPTV频道管理」） ----------------
-CARD_W, CARD_H = 176, 148
+# ---------------- 圆角控件（Canvas 绘制，深色细边框） ----------------
+def draw_round_rect(canvas, x1, y1, x2, y2, r, **kw):
+    """Canvas 圆角矩形（smooth 多边形）。"""
+    r = min(r, (x2 - x1) / 2, (y2 - y1) / 2)
+    pts = [x1 + r, y1, x2 - r, y1, x2, y1, x2, y1 + r,
+           x2, y2 - r, x2, y2, x2 - r, y2, x1 + r, y2,
+           x1, y2, x1, y2 - r, x1, y1 + r, x1, y1]
+    return canvas.create_polygon(pts, smooth=True, splinesteps=24, **kw)
+
+
+def _parent_bg(parent):
+    try:
+        return parent["bg"]
+    except Exception:
+        return BG
+
+
+class RoundedButton(tk.Canvas):
+    """圆角按钮（替代 tk.Button 的直角+白色 highlight 边框）。"""
+
+    def __init__(self, parent, text, command=None, primary=False,
+                 font_size=10, padx=16, height=34, radius=9):
+        self._font = tkfont.Font(family=FONT, size=font_size,
+                                 weight="bold" if primary else "normal")
+        w = self._font.measure(text) + padx * 2
+        super().__init__(parent, width=w, height=height,
+                         bg=_parent_bg(parent), highlightthickness=0,
+                         bd=0, cursor="hand2")
+        self._text, self._command = text, command
+        self._primary, self._radius = primary, radius
+        self._bw, self._bh = w, height  # 注意:不能用 self._w(tk内部控件路径)
+        self._rect = draw_round_rect(self, 1, 1, w - 1, height - 1, radius,
+                                     fill="", outline="")
+        self._label = self.create_text(w / 2, height / 2, text=text,
+                                       font=self._font)
+        self._paint()
+        self.bind("<Enter>", lambda e: self._paint(hover=True))
+        self.bind("<Leave>", lambda e: self._paint())
+        self.bind("<Button-1>", lambda e: self._command and self._command())
+
+    def _paint(self, hover=False):
+        if self._primary:
+            fill = ACCENT_DARK if hover else ACCENT
+            outline, fg = fill, "white"
+        else:
+            fill = SEL_BG if hover else BG_CHIP
+            outline = BORDER_HOVER if hover else BORDER
+            fg = TEXT
+        self.itemconfig(self._rect, fill=fill, outline=outline, width=1)
+        self.itemconfig(self._label, fill=fg)
+
+    def set_primary(self, on):
+        self._primary = bool(on)
+        self._paint()
+
+    def config(self, **kw):
+        if "text" in kw:
+            self._text = kw.pop("text")
+            self.itemconfig(self._label, text=self._text)
+        if kw:
+            return super().config(**kw)
+    configure = config
+
+
+class RoundedEntry(tk.Canvas):
+    """圆角输入框外框 + 内嵌 Entry（无白色边框，聚焦时柔和蓝边）。"""
+
+    def __init__(self, parent, width=30):
+        w = int(width * 7.4) + 24
+        h = 34
+        super().__init__(parent, width=w, height=h, bg=_parent_bg(parent),
+                         highlightthickness=0, bd=0)
+        self._h = h
+        self._rect = draw_round_rect(self, 1, 1, w - 1, h - 1, 9,
+                                     fill=BG_INPUT, outline=BORDER, width=1)
+        self._entry = tk.Entry(self, width=width, font=(FONT, 10),
+                               bg=BG_INPUT, fg=TEXT,
+                               insertbackground=TEXT, bd=0, relief="flat",
+                               highlightthickness=0,
+                               selectbackground=SEL_BG,
+                               selectforeground=TEXT)
+        self._win = self.create_window(12, h / 2, window=self._entry,
+                                       anchor="w", width=w - 24, height=22)
+        self._entry.bind("<FocusIn>", lambda e: self.itemconfig(
+            self._rect, outline=ACCENT))
+        self._entry.bind("<FocusOut>", lambda e: self.itemconfig(
+            self._rect, outline=BORDER))
+        self.bind("<Configure>", self._on_configure)
+
+    def _on_configure(self, e):
+        if e.width > 4 and e.width != getattr(self, "_last_w", None):
+            self._last_w = e.width
+            self.delete(self._rect)
+            self._rect = draw_round_rect(self, 1, 1, e.width - 1,
+                                         self._h - 1, 9, fill=BG_INPUT,
+                                         outline=BORDER, width=1)
+            self.tag_lower(self._rect)
+            self.itemconfigure(self._win, width=e.width - 24)
+
+    def get(self):
+        return self._entry.get()
+
+    def insert(self, index, text):
+        r = self._entry.insert(index, text)
+        self._entry.xview_moveto(0)  # 防长文本插入后首字被遮
+        return r
+
+    def delete(self, first, last=None):
+        return self._entry.delete(first, last)
+
+    def bind(self, seq=None, func=None, add=None):
+        # 键盘事件绑到内嵌 Entry（如搜索框 KeyRelease）
+        if seq and ("Key" in seq or "Focus" in seq):
+            return self._entry.bind(seq, func, add)
+        return super().bind(seq, func, add)
+
+    def focus_set(self):
+        self._entry.focus_set()
+
+
+class RoundedPanel(tk.Canvas):
+    """圆角面板：Canvas 画圆角底+深色细边，内嵌 Frame 放子控件。"""
+
+    def __init__(self, parent, fill=BG_PANEL, radius=14, padx=14, pady=10,
+                 expand_inner=False):
+        super().__init__(parent, bg=_parent_bg(parent),
+                         highlightthickness=0, bd=0, height=10)
+        self._fill, self._radius = fill, radius
+        self._padx, self._pady = padx, pady
+        self._expand = expand_inner
+        self._rect = None
+        self.inner = tk.Frame(self, bg=fill)
+        self._win = self.create_window(padx, pady, window=self.inner,
+                                       anchor="nw")
+        self.inner.bind("<Configure>", self._on_inner)
+        self.bind("<Configure>", self._on_configure)
+
+    def _sync_height(self):
+        if not self._expand:
+            h = self.inner.winfo_reqheight() + self._pady * 2
+            if h > self._pady * 2 and abs(h - self.winfo_height()) > 1:
+                self.config(height=h)
+
+    def _on_inner(self, e):
+        self._sync_height()
+
+    def _on_configure(self, e):
+        if e.width <= 4 or e.height <= 4:
+            return
+        if self._rect is not None:
+            self.delete(self._rect)
+        self._rect = draw_round_rect(self, 1, 1, e.width - 1, e.height - 1,
+                                     self._radius, fill=self._fill,
+                                     outline=BORDER, width=1)
+        self.tag_lower(self._rect)
+        if self._expand:
+            self.itemconfigure(self._win, width=e.width - self._padx * 2,
+                               height=e.height - self._pady * 2)
+        else:
+            # 只定宽，高度由 inner 自然高度决定（height=0 会塌陷）
+            self.itemconfigure(self._win, width=e.width - self._padx * 2)
+            self.after_idle(self._sync_height)
+
+
+class StatCard(tk.Canvas):
+    """顶部统计圆角卡。"""
+
+    def __init__(self, parent, title, fg):
+        w, h = 112, 62
+        super().__init__(parent, width=w, height=h, bg=_parent_bg(parent),
+                         highlightthickness=0, bd=0)
+        draw_round_rect(self, 1, 1, w - 1, h - 1, 12, fill=BG_CARD,
+                        outline=BORDER, width=1)
+        self._num = self.create_text(
+            w / 2, 24, text="0", fill=fg,
+            font=tkfont.Font(family=FONT, size=16, weight="bold"))
+        self.create_text(w / 2, 47, text=title, fill=MUTED,
+                         font=tkfont.Font(family=FONT, size=8))
+
+    def config(self, **kw):
+        if "text" in kw:
+            self.itemconfig(self._num, text=kw.pop("text"))
+        if kw:
+            return super().config(**kw)
+    configure = config
+
+
+CARD_W, CARD_H = 180, 152
 
 
 class CardWall(tk.Frame):
-    """台标墙：Canvas + 滚动 + 自适应列数网格卡片。分批渲染避免卡顿。"""
+    """台标墙：Canvas 圆角卡片网格 + 滚动 + 自适应列数。分批渲染。"""
 
     def __init__(self, parent, app, on_double):
         super().__init__(parent, bg=BG)
         self.app = app
         self.on_double = on_double
-        self.entries = []          # [{idx,name,group,badge,badge_fg,logo,sub}]
-        self.cards = {}            # idx -> frame
+        self.entries = []
+        self.cards = {}            # idx -> {cv,rect,logo,badge}
         self.selected = set()
         self.cols = 0
         self._token = 0
         self.canvas = tk.Canvas(self, bg=BG, highlightthickness=0, bd=0)
         self.vsb = tk.Scrollbar(self, orient="vertical",
-                                command=self.canvas.yview, bg=BG_PANEL,
+                                command=self.canvas.yview, bg="#1c2b47",
                                 troughcolor=BG, bd=0, relief="flat",
                                 width=12, highlightthickness=0,
+                                highlightbackground=BG,
                                 activebackground=SEL_BG)
         self.canvas.configure(yscrollcommand=self.vsb.set)
         self.canvas.pack(side="left", fill="both", expand=True)
@@ -440,7 +780,7 @@ class CardWall(tk.Frame):
 
     def _on_resize(self, e):
         self.canvas.itemconfigure(self._win, width=e.width)
-        cols = max(1, (e.width - 8) // (CARD_W + 10))
+        cols = max(1, (e.width - 8) // (CARD_W + 12))
         if cols != self.cols:
             self.cols = cols
             self._relayout()
@@ -449,8 +789,8 @@ class CardWall(tk.Frame):
         self.entries = entries
         self._token += 1
         token = self._token
-        for f in self.cards.values():
-            f.destroy()
+        for c in self.cards.values():
+            c["cv"].destroy()
         self.cards = {}
         self.canvas.yview_moveto(0)
         self._render_chunk(token, 0)
@@ -460,7 +800,7 @@ class CardWall(tk.Frame):
             return
         end = min(len(self.entries), start + 90)
         for pos in range(start, end):
-            self._make_card(self.entries[pos], pos)
+            self._make_card(self.entries[pos])
         self._relayout()
         if end < len(self.entries):
             self.after(1, lambda: self._render_chunk(token, end))
@@ -471,44 +811,58 @@ class CardWall(tk.Frame):
         for pos, ent in enumerate(self.entries):
             card = self.cards.get(ent["idx"])
             if card is not None:
-                card.grid(row=pos // self.cols, column=pos % self.cols,
-                          padx=5, pady=5, sticky="nsew")
+                card["cv"].grid(row=pos // self.cols,
+                                column=pos % self.cols,
+                                padx=6, pady=6, sticky="nsew")
 
-    def _make_card(self, ent, pos):
+    def _make_card(self, ent):
         idx = ent["idx"]
-        sel = idx in self.selected
-        card = tk.Frame(self.inner, bg=BG_CARD, width=CARD_W, height=CARD_H,
-                        highlightbackground=ACCENT if sel else BORDER,
-                        highlightthickness=2 if sel else 1, cursor="hand2")
-        card.pack_propagate(False)
-        card.grid_propagate(False)
-        img = self.app.logo_image(ent.get("logo", ""), ent["name"],
-                                  132, 66)
+        cv = tk.Canvas(self.inner, width=CARD_W, height=CARD_H, bg=BG,
+                       highlightthickness=0, bd=0, cursor="hand2")
+        rect = draw_round_rect(cv, 1, 1, CARD_W - 1, CARD_H - 1, 14,
+                               fill=BG_CARD, outline=BORDER, width=1)
+        img = self.app.logo_image(ent.get("logo", ""), ent["name"], 132, 66)
         if img:
-            logo_lbl = tk.Label(card, image=img, bg=BG_CARD)
-            logo_lbl.image = img
+            logo_item = cv.create_image(CARD_W / 2, 48, image=img)
+            cv._img = img  # 防 GC
         else:
-            logo_lbl = tk.Label(card, text=(ent["name"][:1] or "?"),
-                                bg=BG_CARD, fg=ACCENT,
-                                font=(FONT, 26, "bold"))
-        logo_lbl.pack(pady=(12, 4))
+            logo_item = cv.create_text(
+                CARD_W / 2, 48, text=(ent["name"][:1] or "?"), fill=ACCENT,
+                font=tkfont.Font(family=FONT, size=26, weight="bold"))
         name = ent["name"] if len(ent["name"]) <= 14 else ent["name"][:13] + "…"
-        tk.Label(card, text=name, bg=BG_CARD, fg=TEXT,
-                 font=(FONT, 10, "bold")).pack()
+        cv.create_text(CARD_W / 2, 102, text=name, fill=TEXT,
+                       font=tkfont.Font(family=FONT, size=10, weight="bold"))
         sub = ent.get("sub") or ent.get("group", "")
-        tk.Label(card, text=sub, bg=BG_CARD, fg=MUTED,
-                 font=(FONT, 8)).pack(pady=(1, 0))
-        if ent.get("badge"):
-            tk.Label(card, text=ent["badge"], bg=BG_CARD,
-                     fg=ent.get("badge_fg", MUTED),
-                     font=(FONT, 8, "bold")).pack(pady=(2, 0))
-        for w in [card] + list(card.winfo_children()):
-            w.bind("<Button-1>", lambda e, i=idx: self._click(e, i))
-            w.bind("<Double-Button-1>", lambda e, i=idx: self.on_double(i))
-            w.bind("<MouseWheel>", self._wheel)
-            w.bind("<Button-4>", self._wheel)
-            w.bind("<Button-5>", self._wheel)
-        self.cards[idx] = card
+        cv.create_text(CARD_W / 2, 122, text=sub, fill=MUTED,
+                       font=tkfont.Font(family=FONT, size=8))
+        badge_item = cv.create_text(
+            CARD_W / 2, 140, text=ent.get("badge", ""),
+            fill=ent.get("badge_fg", MUTED),
+            font=tkfont.Font(family=FONT, size=8, weight="bold"))
+        cv.bind("<Button-1>", lambda e, i=idx: self._click(e, i))
+        cv.bind("<Double-Button-1>", lambda e, i=idx: self.on_double(i))
+        cv.bind("<MouseWheel>", self._wheel)
+        cv.bind("<Button-4>", self._wheel)
+        cv.bind("<Button-5>", self._wheel)
+        cv.bind("<Enter>", lambda e, i=idx: self._hover(i, True))
+        cv.bind("<Leave>", lambda e, i=idx: self._hover(i, False))
+        self.cards[idx] = {"cv": cv, "rect": rect, "logo": logo_item,
+                           "badge": badge_item}
+        self._paint_card(idx)
+
+    def _paint_card(self, idx, hover=False):
+        card = self.cards.get(idx)
+        if card is None:
+            return
+        sel = idx in self.selected
+        card["cv"].itemconfig(
+            card["rect"],
+            outline=ACCENT if sel else (BORDER_HOVER if hover else BORDER),
+            width=2 if sel else 1)
+
+    def _hover(self, idx, on):
+        if idx not in self.selected:
+            self._paint_card(idx, hover=on)
 
     def _click(self, e, idx):
         if e.state & 0x0004:  # Ctrl 多选
@@ -518,37 +872,46 @@ class CardWall(tk.Frame):
         self._paint_selection()
 
     def _paint_selection(self):
-        for idx, card in self.cards.items():
-            sel = idx in self.selected
-            card.config(highlightbackground=ACCENT if sel else BORDER,
-                        highlightthickness=2 if sel else 1)
+        for idx in self.cards:
+            self._paint_card(idx)
 
     def set_selected(self, idxs):
         self.selected = set(idxs)
         self._paint_selection()
+
+    def update_logo(self, logo):
+        """图标下载完成后刷新用到该 logo 的卡片（不整墙重渲染）。"""
+        for ent in self.entries:
+            if ent.get("logo") != logo:
+                continue
+            card = self.cards.get(ent["idx"])
+            if card is None:
+                continue
+            img = self.app.logo_image(logo, ent["name"], 132, 66)
+            if img:
+                cv = card["cv"]
+                cv.delete(card["logo"])
+                card["logo"] = cv.create_image(CARD_W / 2, 48, image=img)
+                cv._img = img
 
     def update_badge(self, idx, badge, fg):
         ent = next((x for x in self.entries if x["idx"] == idx), None)
         if ent is not None:
             ent["badge"], ent["badge_fg"] = badge, fg
         card = self.cards.get(idx)
-        if card is None:
-            return
-        labels = [w for w in card.winfo_children()
-                  if isinstance(w, tk.Label)]
-        if labels:
-            labels[-1].config(text=badge, fg=fg)
+        if card is not None:
+            card["cv"].itemconfig(card["badge"], text=badge, fill=fg)
 
 
 class ChipRow(tk.Frame):
-    """横向滚动的分组筛选 chips。"""
+    """横向滚动的分组筛选圆角 chips。"""
 
     def __init__(self, parent, on_pick):
         super().__init__(parent, bg=BG_PANEL)
         self.on_pick = on_pick
         self.value = "全部分组"
         self.buttons = {}
-        self.canvas = tk.Canvas(self, bg=BG_PANEL, height=34,
+        self.canvas = tk.Canvas(self, bg=BG_PANEL, height=36,
                                 highlightthickness=0, bd=0)
         self.canvas.pack(fill="x", expand=True)
         self.inner = tk.Frame(self.canvas, bg=BG_PANEL)
@@ -565,13 +928,32 @@ class ChipRow(tk.Frame):
         if self.value not in groups:
             self.value = "全部分组"
         for g in groups:
-            b = tk.Button(self.inner, text=g, cursor="hand2", bd=0,
-                          relief="flat", font=(FONT, 9), padx=12, pady=4,
-                          highlightthickness=1,
-                          command=lambda v=g: self.pick(v))
+            b = self._make_chip(g)
             b.pack(side="left", padx=3, pady=4)
             self.buttons[g] = b
         self._paint()
+
+    def _make_chip(self, g):
+        f = tkfont.Font(family=FONT, size=9)
+        w = f.measure(g) + 28
+        h = 28
+        cv = tk.Canvas(self.inner, width=w, height=h, bg=BG_PANEL,
+                       highlightthickness=0, bd=0, cursor="hand2")
+        cv._rect = draw_round_rect(cv, 1, 1, w - 1, h - 1, 14,
+                                   fill=BG_CHIP, outline=BORDER, width=1)
+        cv._label = cv.create_text(w / 2, h / 2, text=g, fill=MUTED, font=f)
+        cv.bind("<Button-1>", lambda e, v=g: self.pick(v))
+        cv.bind("<Enter>", lambda e, v=g: self._hover(v, True))
+        cv.bind("<Leave>", lambda e, v=g: self._hover(v, False))
+        return cv
+
+    def _hover(self, g, on):
+        if g == self.value:
+            return
+        b = self.buttons.get(g)
+        if b is not None:
+            b.itemconfig(b._rect, fill=SEL_BG if on else BG_CHIP,
+                         outline=BORDER_HOVER if on else BORDER)
 
     def pick(self, v):
         self.value = v
@@ -581,9 +963,9 @@ class ChipRow(tk.Frame):
     def _paint(self):
         for g, b in self.buttons.items():
             on = g == self.value
-            b.config(bg=ACCENT if on else BG_CARD,
-                     fg="white" if on else MUTED,
-                     highlightbackground=ACCENT if on else BORDER)
+            b.itemconfig(b._rect, fill=ACCENT if on else BG_CHIP,
+                         outline=ACCENT if on else BORDER)
+            b.itemconfig(b._label, fill="white" if on else MUTED)
 
     def get(self):
         return self.value
@@ -605,6 +987,10 @@ class App:
         self.timeout_var = tk.IntVar(value=10)
         self.potplayer_path = find_potplayer()
         self._logo_cache = {}
+        self._logo_downloading = set()
+        self._logo_failed = set()
+        self._logo_pool = ThreadPoolExecutor(max_workers=16)
+        self._logo_done_q = queue.Queue()  # 下载线程→主线程（tk 非线程安全）
         # 频道库默认打开程序目录 data/channels.json（相对 exe/脚本目录，
         # 不用 cwd）；不存在时 ensure_library 才生成种子并写回同一文件。
         self.library = ensure_library()
@@ -615,6 +1001,7 @@ class App:
         self.refresh_play()
         self.refresh_lib()
         root.after(120, self._poll_results)
+        root.after(200, self._poll_logo_downloads)
         if not HAS_REQUESTS:
             messagebox.showerror("缺少依赖",
                                  "需要 requests 库，请执行:\n\npip install requests")
@@ -629,45 +1016,44 @@ class App:
         s.configure("Dark.Treeview", background=BG_CARD,
                     fieldbackground=BG_CARD, foreground=TEXT,
                     rowheight=34, font=(FONT, 10), borderwidth=0,
-                    relief="flat")
+                    relief="flat", bordercolor=BG_CARD,
+                    lightcolor=BG_CARD, darkcolor=BG_CARD)
+        s.map("Dark.Treeview", bordercolor=[("focus", BG_CARD)])
         s.configure("Dark.Treeview.Heading", background=BG_HEAD,
                     foreground=MUTED, font=(FONT, 10, "bold"),
                     relief="flat", borderwidth=0)
         s.map("Dark.Treeview", background=[("selected", SEL_BG)],
               foreground=[("selected", TEXT)])
+        s.configure("Dark.Treeview.Heading", bordercolor=BG_HEAD,
+                    lightcolor=BG_HEAD, darkcolor=BG_HEAD)
         s.configure("Dark.Horizontal.TProgressbar", background=ACCENT,
-                    troughcolor=BG_PANEL, borderwidth=0, thickness=6)
-        s.configure("Dark.TNotebook", background=BG, borderwidth=0)
-        s.configure("Dark.TNotebook.Tab", background=BG_PANEL,
-                    foreground=MUTED, font=(FONT, 11, "bold"),
-                    padding=(22, 8), borderwidth=0)
-        s.map("Dark.TNotebook.Tab", background=[("selected", ACCENT)],
-              foreground=[("selected", "white")])
-        s.configure("Dark.TCombobox", fieldbackground=BG_CARD,
-                    background=BG_PANEL, foreground=TEXT,
-                    font=(FONT, 10), arrowcolor=MUTED)
-        s.configure("Dark.TSpinbox", fieldbackground=BG_CARD,
-                    background=BG_PANEL, foreground=TEXT, font=(FONT, 10))
+                    troughcolor=BG_PANEL, borderwidth=0, thickness=6,
+                    bordercolor=BG_PANEL, lightcolor=ACCENT,
+                    darkcolor=ACCENT)
+        # 下拉/数字框：深色边框，去掉 clam 默认浅色边
+        for style in ("Dark.TCombobox", "Dark.TSpinbox"):
+            s.configure(style, fieldbackground=BG_INPUT,
+                        background=BG_CHIP, foreground=TEXT,
+                        font=(FONT, 10), arrowcolor=MUTED, relief="flat",
+                        borderwidth=1, bordercolor=BORDER,
+                        lightcolor=BG_INPUT, darkcolor=BG_INPUT,
+                        selectbackground=BG_INPUT, selectforeground=TEXT,
+                        insertcolor=TEXT)
+            s.map(style, fieldbackground=[("readonly", BG_INPUT)],
+                  foreground=[("readonly", TEXT)],
+                  bordercolor=[("focus", ACCENT)])
+        # 下拉列表本身
+        self.root.option_add("*TCombobox*Listbox.background", BG_CARD)
+        self.root.option_add("*TCombobox*Listbox.foreground", TEXT)
+        self.root.option_add("*TCombobox*Listbox.selectBackground", SEL_BG)
+        self.root.option_add("*TCombobox*Listbox.selectForeground", TEXT)
+        self.root.option_add("*TCombobox*Listbox.borderWidth", 0)
 
     def btn(self, parent, text, command, primary=False):
-        bg = ACCENT if primary else BG_CARD
-        b = tk.Button(parent, text=text, command=command, bg=bg,
-                      fg="white" if primary else TEXT,
-                      activebackground=ACCENT_DARK if primary else SEL_BG,
-                      activeforeground="white",
-                      font=(FONT, 10, "bold" if primary else "normal"),
-                      bd=0, relief="flat", cursor="hand2",
-                      padx=14, pady=6, highlightthickness=1,
-                      highlightbackground=ACCENT if primary else BORDER)
-        b.bind("<Enter>", lambda e: b.config(
-            bg=ACCENT_DARK if primary else SEL_BG))
-        b.bind("<Leave>", lambda e: b.config(bg=bg))
-        return b
+        return RoundedButton(parent, text, command, primary=primary)
 
     def entry(self, parent, width=30):
-        return tk.Entry(parent, width=width, font=(FONT, 10), bg=BG_CARD,
-                        fg=TEXT, insertbackground=TEXT, relief="flat",
-                        highlightbackground=BORDER, highlightthickness=1)
+        return RoundedEntry(parent, width=width)
 
     def label(self, parent, text, bold=False, muted=False, size=10):
         return tk.Label(parent, text=text, bg=parent["bg"],
@@ -675,17 +1061,23 @@ class App:
                         font=(FONT, size, "bold" if bold else "normal"))
 
     def panel(self, parent):
-        f = tk.Frame(parent, bg=BG_PANEL, highlightbackground=BORDER,
-                     highlightthickness=1)
-        f.pack(fill="x", padx=12, pady=6)
-        inner = tk.Frame(f, bg=BG_PANEL)
-        inner.pack(fill="x", padx=12, pady=10)
-        return inner
+        p = RoundedPanel(parent)
+        p.pack(fill="x", padx=14, pady=5)
+        return p.inner
+
+    def rounded_box(self, parent, expand=False):
+        """对话框里的圆角盒，返回 inner Frame。"""
+        p = RoundedPanel(parent, expand_inner=expand)
+        if expand:
+            p.pack(fill="both", expand=True, padx=14, pady=6)
+        else:
+            p.pack(fill="x", padx=14, pady=8)
+        return p.inner
 
     def tree(self, parent, cols, widths):
-        wrap = tk.Frame(parent, bg=BG_PANEL, highlightbackground=BORDER,
-                        highlightthickness=1)
-        tv = ttk.Treeview(wrap, columns=[c[0] for c in cols],
+        wrap = RoundedPanel(parent, padx=8, pady=8, expand_inner=True)
+        inner = wrap.inner
+        tv = ttk.Treeview(inner, columns=[c[0] for c in cols],
                           show="tree headings", style="Dark.Treeview")
         tv.column("#0", width=64, anchor="center", stretch=False)
         tv.heading("#0", text="台标")
@@ -695,43 +1087,133 @@ class App:
                       anchor="center" if key in
                       ("status", "format", "resp", "count", "region")
                       else "w")
-        vsb = tk.Scrollbar(wrap, orient="vertical", command=tv.yview,
-                           bg=BG_PANEL, troughcolor=BG, bd=0,
+        vsb = tk.Scrollbar(inner, orient="vertical", command=tv.yview,
+                           bg="#1c2b47", troughcolor=BG_PANEL, bd=0,
                            relief="flat", width=12, highlightthickness=0,
+                           highlightbackground=BG_PANEL,
                            activebackground=SEL_BG)
         tv.configure(yscrollcommand=vsb.set)
-        tv.pack(side="left", fill="both", expand=True, padx=(8, 0), pady=8)
-        vsb.pack(side="right", fill="y", padx=(0, 6), pady=8)
+        tv.pack(side="left", fill="both", expand=True)
+        vsb.pack(side="right", fill="y", padx=(4, 0))
         return wrap, tv
 
     def logo_image(self, logo, name="", w=132, h=66):
-        """本地台标缩略图；缺图/Pillow 缺失返回 None（首字占位）。"""
+        """台标缩略图：在线地址先查本地缓存，未缓存后台下载后刷新卡片；
+        缺图/离线/下载失败返回 None（首字占位）。旧本地路径兼容。
+
+        有 Pillow 走高质量缩放；无 Pillow（打包环境常见）用 tkinter
+        原生 PhotoImage 加载 PNG/GIF（tk 8.6 支持 PNG）并 subsample
+        缩到 w×h 内。jpg/webp 无 Pillow 时无法解码，返回 None 占位。
+        """
         path = logo_local_path(logo)
-        if not path or not os.path.exists(path) or not HAS_PIL:
+        if not path or not os.path.exists(path):
+            self._queue_logo_download(logo)
             return None
-        key = (path, w, h)
+        key = (path, w, h, HAS_PIL)
         if key in self._logo_cache:
             return self._logo_cache[key]
-        try:
-            im = Image.open(path).convert("RGBA")
-            im.thumbnail((w, h))
-            bg = Image.new("RGBA", (w, h), (19, 30, 51, 255))
-            bg.alpha_composite(im, ((w - im.width) // 2,
-                                    (h - im.height) // 2))
-            photo = ImageTk.PhotoImage(bg)
-        except Exception:
-            photo = None
+        photo = None
+        if HAS_PIL:
+            try:
+                im = Image.open(path).convert("RGBA")
+                im.thumbnail((w, h))
+                bg = Image.new("RGBA", (w, h), (18, 28, 48, 255))
+                bg.alpha_composite(im, ((w - im.width) // 2,
+                                        (h - im.height) // 2))
+                photo = ImageTk.PhotoImage(bg)
+            except Exception:
+                photo = None
+        if photo is None and os.path.splitext(path)[1].lower() in (
+                ".png", ".gif"):
+            try:
+                img = tk.PhotoImage(file=path)
+                iw, ih = img.width(), img.height()
+                if iw > w or ih > h:
+                    import math
+                    factor = max(math.ceil(iw / w), math.ceil(ih / h))
+                    img = img.subsample(factor, factor)
+                photo = img
+            except Exception:
+                photo = None
         self._logo_cache[key] = photo
         return photo
 
+    def _queue_logo_download(self, logo):
+        """在线图标未缓存时后台下载（去重，失败本会话不重试）。"""
+        url = logo_download_url(logo)
+        if not url or url in self._logo_downloading \
+                or url in self._logo_failed:
+            return
+        self._logo_downloading.add(url)
+
+        def work():
+            path = download_logo(url)
+            self._logo_done_q.put((url, path))
+        self._logo_pool.submit(work)
+
+    def _poll_logo_downloads(self):
+        try:
+            while True:
+                url, path = self._logo_done_q.get_nowait()
+                self._on_logo_downloaded(url, path)
+        except queue.Empty:
+            pass
+        self.root.after(200, self._poll_logo_downloads)
+
+    def _on_logo_downloaded(self, url, path):
+        self._logo_downloading.discard(url)
+        if not path:
+            self._logo_failed.add(url)
+            return
+        # 清掉该图旧的占位缓存（None），刷新卡片与列表行
+        for key in [k for k in self._logo_cache if k[0] == path]:
+            del self._logo_cache[key]
+        for wall in (getattr(self, "play_wall", None),
+                     getattr(self, "lib_wall", None)):
+            if wall is not None:
+                wall.update_logo(url)
+        if hasattr(self, "play_tree"):
+            for i, it in enumerate(self.items):
+                if it.get("tvg_logo") == url and \
+                        self.play_tree.exists(str(i)):
+                    img = self.logo_image(url, it["name"], 56, 30)
+                    if img:
+                        self.play_tree.item(str(i), image=img, text="")
+        if hasattr(self, "lib_tree"):
+            for i, c in enumerate(self.library["channels"]):
+                if c.get("logo") == url and self.lib_tree.exists(str(i)):
+                    img = self.logo_image(url, c["name"], 56, 30)
+                    if img:
+                        self.lib_tree.item(str(i), image=img, text="")
+        self.refresh_diag()
+
+    def logo_diag(self):
+        """台标诊断：缓存目录路径、已缓存张数、Pillow 可用性。"""
+        cached = 0
+        if os.path.isdir(LOGO_DIR):
+            cached = sum(1 for fn in os.listdir(LOGO_DIR)
+                         if fn.lower().endswith(
+                             (".png", ".jpg", ".jpeg", ".webp", ".gif"))
+                         and os.path.isfile(os.path.join(LOGO_DIR, fn)))
+        return cached
+
+    def refresh_diag(self):
+        if not hasattr(self, "diag_lbl"):
+            return
+        cached = self.logo_diag()
+        self.diag_lbl.config(
+            text=(f"图标缓存 {LOGO_DIR}｜已缓存 {cached} 张｜"
+                  f"Pillow {'可用' if HAS_PIL else '未装（原生PNG加载）'}"),
+            fg=OK_FG if cached else MUTED)
+
     # ---------- 布局 ----------
     def _build_ui(self):
-        header = tk.Frame(self.root, bg=BG_HEAD,
-                          highlightbackground=BORDER, highlightthickness=1)
+        header = tk.Frame(self.root, bg=BG_HEAD)
         header.pack(fill="x")
+        tk.Frame(self.root, bg=BORDER, height=1).pack(fill="x")
         top = tk.Frame(header, bg=BG_HEAD)
         top.pack(fill="x", padx=16, pady=(10, 4))
-        tk.Label(top, text="📺 IPTV管理", bg=BG_HEAD, fg=TEXT,
+        tk.Label(top, text="IPTV管理", bg=BG_HEAD, fg=TEXT,
                  font=(FONT, 16, "bold")).pack(side="left")
         tk.Label(top, text="播放频道 · 频道库 · 台标墙", bg=BG_HEAD,
                  fg=MUTED, font=(FONT, 9)).pack(side="left", padx=10,
@@ -741,10 +1223,9 @@ class App:
                                 fg=OK_FG if self.potplayer_path else MUTED,
                                 font=(FONT, 9))
         self.pot_lbl.pack(side="right", pady=(6, 0))
-        tk.Button(top, text="设置路径", command=self.set_potplayer,
-                  bg=BG_HEAD, fg=ACCENT, bd=0, cursor="hand2",
-                  font=(FONT, 9, "underline")).pack(side="right", padx=6,
-                                                    pady=(6, 0))
+        RoundedButton(top, "设置路径", self.set_potplayer, font_size=9,
+                      padx=10, height=28, radius=8).pack(
+                          side="right", padx=6, pady=(4, 0))
         # 统计卡片行
         cards = tk.Frame(header, bg=BG_HEAD)
         cards.pack(fill="x", padx=16, pady=(4, 12))
@@ -754,24 +1235,41 @@ class App:
                                ("fail", "失效", FAIL_FG),
                                ("lib", "频道库", ACCENT),
                                ("logo", "有台标", TEXT)):
-            c = tk.Frame(cards, bg=BG_CARD, highlightbackground=BORDER,
-                         highlightthickness=1)
-            c.pack(side="left", padx=(0, 10), ipadx=16, ipady=6)
-            num = tk.Label(c, text="0", bg=BG_CARD, fg=fg,
-                           font=(FONT, 16, "bold"))
-            num.pack()
-            tk.Label(c, text=title, bg=BG_CARD, fg=MUTED,
-                     font=(FONT, 8)).pack()
-            self.stat_cards[key] = num
+            card = StatCard(cards, title, fg)
+            card.pack(side="left", padx=(0, 10))
+            self.stat_cards[key] = card
+        # 台标诊断：本地 logo/ 只是图标缓存目录（可删，自动重建下载）
+        self.diag_lbl = tk.Label(cards, text="", bg=BG_HEAD, fg=MUTED,
+                                 font=(FONT, 8), justify="left",
+                                 wraplength=520)
+        self.diag_lbl.pack(side="left", padx=(6, 0))
+        self.refresh_diag()
 
-        nb = ttk.Notebook(self.root, style="Dark.TNotebook")
-        nb.pack(fill="both", expand=True, padx=6, pady=6)
-        self.tab_play = tk.Frame(nb, bg=BG)
-        self.tab_lib = tk.Frame(nb, bg=BG)
-        nb.add(self.tab_play, text="播放频道")
-        nb.add(self.tab_lib, text="采集频道库")
+        # 圆角页签（替代 ttk.Notebook 的直角浅边页签）
+        tabbar = tk.Frame(self.root, bg=BG)
+        tabbar.pack(fill="x", padx=14, pady=(10, 2))
+        self.tab_btns = {}
+        for key, title in (("play", "播放频道"), ("lib", "采集频道库")):
+            b = RoundedButton(tabbar, title,
+                              lambda k=key: self._switch_tab(k),
+                              font_size=11, padx=24, height=38, radius=11)
+            b.pack(side="left", padx=(0, 8))
+            self.tab_btns[key] = b
+        container = tk.Frame(self.root, bg=BG)
+        container.pack(fill="both", expand=True)
+        self.tab_play = tk.Frame(container, bg=BG)
+        self.tab_lib = tk.Frame(container, bg=BG)
         self._build_play_tab()
         self._build_lib_tab()
+        self._switch_tab("play")
+
+    def _switch_tab(self, key):
+        self.tab_play.pack_forget()
+        self.tab_lib.pack_forget()
+        (self.tab_play if key == "play" else self.tab_lib).pack(
+            fill="both", expand=True)
+        for k, b in self.tab_btns.items():
+            b.set_primary(k == key)
 
     def _view_toggle(self, parent, which):
         var = tk.StringVar(value="卡片")
@@ -796,17 +1294,17 @@ class App:
 
     def _build_play_tab(self):
         bar = self.panel(self.tab_play)
-        self.btn(bar, "📂 导入本地m3u", self.import_local).pack(side="left", padx=4)
+        self.btn(bar, "导入本地m3u", self.import_local).pack(side="left", padx=4)
         self.url_entry = self.entry(bar, width=38)
-        self.url_entry.pack(side="left", padx=(10, 4), ipady=5)
+        self.url_entry.pack(side="left", padx=(10, 4))
         self.url_entry.insert(0, "https://")
-        self.btn(bar, "🌐 导入在线m3u", self.import_online).pack(side="left", padx=4)
-        self.btn(bar, "💾 导出m3u", self.export_m3u).pack(side="left", padx=4)
-        self.start_btn = self.btn(bar, "▶ 开始测试", self.start_test, True)
+        self.btn(bar, "导入在线m3u", self.import_online).pack(side="left", padx=4)
+        self.btn(bar, "导出m3u", self.export_m3u).pack(side="left", padx=4)
+        self.start_btn = self.btn(bar, "开始测试", self.start_test, True)
         self.start_btn.pack(side="left", padx=4)
-        self.stop_btn = self.btn(bar, "⏹ 停止", self.stop_test)
+        self.stop_btn = self.btn(bar, "停止", self.stop_test)
         self.stop_btn.pack(side="left", padx=4)
-        self.btn(bar, "▶ 播放选中", self.play_selected).pack(side="left", padx=4)
+        self.btn(bar, "播放选中", self.play_selected).pack(side="left", padx=4)
         self.label(bar, "并发", muted=True).pack(side="left", padx=(12, 2))
         ttk.Spinbox(bar, from_=1, to=64, width=5, textvariable=self.workers_var,
                     style="Dark.TSpinbox").pack(side="left")
@@ -819,7 +1317,7 @@ class App:
         row.pack(fill="x")
         self.label(row, "搜索", bold=True).pack(side="left")
         self.play_search = self.entry(row, width=24)
-        self.play_search.pack(side="left", padx=6, ipady=4)
+        self.play_search.pack(side="left", padx=6)
         self.play_search.bind("<KeyRelease>", lambda e: self.refresh_play())
         self.label(row, "状态", bold=True).pack(side="left", padx=(10, 4))
         self.play_status = ttk.Combobox(
@@ -829,8 +1327,8 @@ class App:
         self.play_status.pack(side="left")
         self.play_status.bind("<<ComboboxSelected>>",
                               lambda e: self.refresh_play())
-        self.btn(row, "🗑 删除失效项", self.delete_failed).pack(side="left", padx=10)
-        self.btn(row, "✖ 删除选中", self.delete_selected).pack(side="left", padx=4)
+        self.btn(row, "删除失效项", self.delete_failed).pack(side="left", padx=10)
+        self.btn(row, "删除选中", self.delete_selected).pack(side="left", padx=4)
         self.btn(row, "清空", self.clear_all).pack(side="left", padx=4)
         self.label(row, "视图", muted=True).pack(side="left", padx=(10, 4))
         self._view_toggle(row, "play").pack(side="left")
@@ -866,11 +1364,11 @@ class App:
         bar = self.panel(self.tab_lib)
         self.btn(bar, "＋ 新增频道", lambda: self.edit_lib_channel(None),
                  True).pack(side="left", padx=4)
-        self.btn(bar, "✎ 编辑选中", self.edit_lib_selected).pack(side="left", padx=4)
-        self.btn(bar, "✖ 删除选中", self.delete_lib_selected).pack(side="left", padx=4)
-        self.btn(bar, "📥 导入频道库", self.import_library).pack(side="left", padx=4)
-        self.btn(bar, "📤 导出JSON", lambda: self.export_library("json")).pack(side="left", padx=4)
-        self.btn(bar, "📤 导出TXT", lambda: self.export_library("txt")).pack(side="left", padx=4)
+        self.btn(bar, "编辑选中", self.edit_lib_selected).pack(side="left", padx=4)
+        self.btn(bar, "删除选中", self.delete_lib_selected).pack(side="left", padx=4)
+        self.btn(bar, "导入频道库", self.import_library).pack(side="left", padx=4)
+        self.btn(bar, "导出JSON", lambda: self.export_library("json")).pack(side="left", padx=4)
+        self.btn(bar, "导出TXT", lambda: self.export_library("txt")).pack(side="left", padx=4)
         self.label(bar, f"库文件 {LIB_PATH}", muted=True,
                    size=9).pack(side="left", padx=10)
 
@@ -879,7 +1377,7 @@ class App:
         row.pack(fill="x")
         self.label(row, "搜索", bold=True).pack(side="left")
         self.lib_search = self.entry(row, width=26)
-        self.lib_search.pack(side="left", padx=6, ipady=4)
+        self.lib_search.pack(side="left", padx=6)
         self.lib_search.bind("<KeyRelease>", lambda e: self.refresh_lib())
         self.label(row, "视图", muted=True).pack(side="left", padx=(10, 4))
         self._view_toggle(row, "lib").pack(side="left")
@@ -893,7 +1391,7 @@ class App:
         self.lib_wall.pack(fill="both", expand=True, padx=12, pady=6)
         cols = [("name", "频道名称"), ("group", "分组"),
                 ("region", "区域"), ("count", "别名数"),
-                ("aliases", "别名"), ("logo", "台标(本地)")]
+                ("aliases", "别名"), ("logo", "台标(在线地址)")]
         self.lib_tree_wrap, self.lib_tree = self.tree(
             self.tab_lib, cols,
             {"name": 200, "group": 130, "region": 70,
@@ -1211,9 +1709,7 @@ class App:
         dlg.transient(self.root)
         dlg.grab_set()
         img = self.logo_image(it.get("tvg_logo", ""), it["name"], 132, 66)
-        head = tk.Frame(dlg, bg=BG_PANEL, highlightbackground=BORDER,
-                        highlightthickness=1)
-        head.pack(fill="x", padx=14, pady=10)
+        head = self.rounded_box(dlg)
         lbl = tk.Label(head, image=img or "",
                        text="" if img else (it["name"][:1] or "?"),
                        bg=BG_PANEL, fg=TEXT, font=(FONT, 20, "bold"))
@@ -1222,11 +1718,7 @@ class App:
         tk.Label(head, text=it["name"], bg=BG_PANEL, fg=TEXT,
                  font=(FONT, 14, "bold")).pack(side="left", pady=10)
 
-        form = tk.Frame(dlg, bg=BG_PANEL, highlightbackground=BORDER,
-                        highlightthickness=1)
-        form.pack(fill="x", padx=14, pady=6)
-        inner = tk.Frame(form, bg=BG_PANEL)
-        inner.pack(fill="x", padx=14, pady=12)
+        inner = self.rounded_box(dlg)
         entries = {}
         rows = [("name", "频道名称"), ("tvg_id", "tvg-id"),
                 ("tvg_name", "tvg-name"), ("tvg_logo", "台标"),
@@ -1236,7 +1728,7 @@ class App:
                      font=(FONT, 10)).grid(row=r, column=0, sticky="w", pady=5)
             ent = self.entry(inner, width=64)
             ent.insert(0, it.get(key, ""))
-            ent.grid(row=r, column=1, sticky="we", pady=5, padx=6, ipady=4)
+            ent.grid(row=r, column=1, sticky="we", pady=5, padx=6)
             entries[key] = ent
         inner.columnconfigure(1, weight=1)
 
@@ -1261,8 +1753,8 @@ class App:
 
         bot = tk.Frame(dlg, bg=BG)
         bot.pack(fill="x", padx=14, pady=12)
-        self.btn(bot, "💾 保存修改", save, True).pack(side="left", padx=4)
-        self.btn(bot, "▶ PotPlayer 播放",
+        self.btn(bot, "保存修改", save, True).pack(side="left", padx=4)
+        self.btn(bot, "PotPlayer 播放",
                  lambda: self._play(it["url"], it["name"])).pack(side="left", padx=4)
         self.btn(bot, "关闭", dlg.destroy).pack(side="right", padx=4)
 
@@ -1320,7 +1812,7 @@ class App:
 
     def edit_lib_channel(self, idx):
         is_new = idx is None
-        c = {"name": "", "group": "港澳台频道", "aliases": [],
+        c = {"name": "", "group": "06·港澳", "aliases": [],
              "logo": "", "tvg_id": "", "region": "out"} if is_new \
             else dict(self.library["channels"][idx])
         dlg = tk.Toplevel(self.root)
@@ -1330,9 +1822,7 @@ class App:
         dlg.transient(self.root)
         dlg.grab_set()
         img = self.logo_image(c.get("logo", ""), c.get("name", ""), 132, 66)
-        head = tk.Frame(dlg, bg=BG_PANEL, highlightbackground=BORDER,
-                        highlightthickness=1)
-        head.pack(fill="x", padx=14, pady=10)
+        head = self.rounded_box(dlg)
         lbl = tk.Label(head, image=img or "",
                        text="" if img else (c.get("name", "?")[:1] or "?"),
                        bg=BG_PANEL, fg=TEXT, font=(FONT, 20, "bold"))
@@ -1340,16 +1830,12 @@ class App:
         lbl.pack(side="left", padx=14, pady=10)
         tk.Label(head, text=c.get("name") or "新增频道", bg=BG_PANEL,
                  fg=TEXT, font=(FONT, 14, "bold")).pack(side="left", pady=10)
-        form = tk.Frame(dlg, bg=BG_PANEL, highlightbackground=BORDER,
-                        highlightthickness=1)
-        form.pack(fill="both", expand=True, padx=14, pady=6)
-        inner = tk.Frame(form, bg=BG_PANEL)
-        inner.pack(fill="x", padx=14, pady=12)
+        inner = self.rounded_box(dlg, expand=True)
         entries = {}
         rows = [("name", "频道名称", c.get("name", "")),
                 ("group", "分组", c.get("group", "")),
                 ("tvg_id", "tvg-id", c.get("tvg_id", "")),
-                ("logo", "台标(本地)", c.get("logo", "")),
+                ("logo", "台标(在线地址)", c.get("logo", "")),
                 ("aliases", "别名(逗号分隔)",
                  ",".join(c.get("aliases", [])))]
         for r, (key, label, value) in enumerate(rows):
@@ -1357,7 +1843,7 @@ class App:
                      font=(FONT, 10)).grid(row=r, column=0, sticky="w", pady=6)
             ent = self.entry(inner, width=52)
             ent.insert(0, value)
-            ent.grid(row=r, column=1, sticky="we", pady=6, padx=6, ipady=4)
+            ent.grid(row=r, column=1, sticky="we", pady=6, padx=6)
             entries[key] = ent
         inner.columnconfigure(1, weight=1)
         tk.Label(inner, text="区域", width=16, bg=BG_PANEL, fg=MUTED,
@@ -1408,7 +1894,7 @@ class App:
             dlg.destroy()
         bot = tk.Frame(dlg, bg=BG)
         bot.pack(fill="x", padx=14, pady=(0, 14))
-        self.btn(bot, "💾 保存", save, True).pack(side="left", padx=4)
+        self.btn(bot, "保存", save, True).pack(side="left", padx=4)
         self.btn(bot, "取消", dlg.destroy).pack(side="right", padx=4)
 
     def delete_lib_selected(self):
@@ -1438,6 +1924,7 @@ class App:
         if not messagebox.askyesno(
                 "确认", f"导入 {len(lib['channels'])} 个频道，覆盖当前频道库?"):
             return
+        migrate_library_groups(lib)  # 导入旧库同样改新分组名
         self.library = lib
         save_library(self.library)
         self.refresh_lib()
