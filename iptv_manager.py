@@ -564,6 +564,35 @@ def draw_round_rect(canvas, x1, y1, x2, y2, r, **kw):
     return canvas.create_polygon(pts, smooth=True, splinesteps=24, **kw)
 
 
+class DragGhost(tk.Toplevel):
+    """拖拽幽灵：半透明置顶跟随鼠标（图标+文字，不放大不倾斜）。
+    Windows/macOS 支持 -alpha；不支持时退化为不透明。"""
+
+    def __init__(self, parent, w, h, draw):
+        super().__init__(parent)
+        self.overrideredirect(True)
+        self.attributes("-topmost", True)
+        try:
+            self.attributes("-alpha", 0.72)
+        except tk.TclError:
+            pass
+        cv = tk.Canvas(self, width=w, height=h, bg=BG,
+                       highlightthickness=0, bd=0)
+        cv.pack()
+        draw(cv)
+        self._gw, self._gh = w, h
+
+    def move(self, x_root, y_root, dx=None, dy=None):
+        dx = self._gw // 2 if dx is None else dx
+        dy = self._gh // 2 if dy is None else dy
+        self.geometry(f"+{int(x_root - dx)}+{int(y_root - dy)}")
+        self.lift()
+
+
+def ease_out(t):
+    return 1 - (1 - t) ** 3
+
+
 def _parent_bg(parent):
     try:
         return parent["bg"]
@@ -823,11 +852,15 @@ CARD_W, CARD_H = 180, 152
 class CardWall(tk.Frame):
     """台标墙：Canvas 圆角卡片网格 + 滚动 + 自适应列数。分批渲染。"""
 
-    def __init__(self, parent, app, on_double, on_reorder=None):
+    def __init__(self, parent, app, on_double, on_reorder=None,
+                 on_drop_group=None):
         super().__init__(parent, bg=BG)
         self.app = app
         self.on_double = on_double
         self.on_reorder = on_reorder  # 回调(可见idx新顺序列表)
+        self.on_drop_group = on_drop_group  # 回调(idx,x_root,y_root)->bool
+        self._anim = {}       # idx -> after id
+        self._pos = {}        # idx -> (x,y) 当前 place 坐标
         self._drag = None
         self.entries = []
         self.cards = {}            # idx -> {cv,rect,logo,badge}
@@ -891,15 +924,70 @@ class CardWall(tk.Frame):
         if end < len(self.entries):
             self.after(1, lambda: self._render_chunk(token, end))
 
-    def _relayout(self):
+    def _slot_xy(self, pos):
+        return (6 + (pos % self.cols) * (CARD_W + 12),
+                6 + (pos // self.cols) * (CARD_H + 12))
+
+    def _relayout(self, skip_idx=None, gap_pos=None, animate=False):
         if not self.cols:
-            return
-        for pos, ent in enumerate(self.entries):
+            w = self.canvas.winfo_width()
+            self.cols = max(1, (w - 8) // (CARD_W + 12)) if w > 50 else 6
+        pos = 0
+        for ent in self.entries:
+            if ent["idx"] == skip_idx:
+                continue
+            if gap_pos is not None and pos == gap_pos:
+                pos += 1
+            x, y = self._slot_xy(pos)
+            pos += 1
             card = self.cards.get(ent["idx"])
-            if card is not None:
-                card["cv"].grid(row=pos // self.cols,
-                                column=pos % self.cols,
-                                padx=6, pady=6, sticky="nsew")
+            if card is None:
+                continue
+            if animate:
+                self._slide(ent["idx"], x, y)
+            else:
+                card["cv"].place(x=x, y=y)
+                self._pos[ent["idx"]] = (x, y)
+        rows = (pos + self.cols - 1) // self.cols if pos else 0
+        self.inner.configure(
+            width=self.cols * (CARD_W + 12) + 6,
+            height=max(1, rows * (CARD_H + 12) + 6))
+        self.canvas.configure(scrollregion=self.canvas.bbox("all"))
+
+    def _slide(self, idx, tx, ty, dur=180):
+        """卡片滑动让位动画（只动可见区，约180ms缓动）。"""
+        card = self.cards.get(idx)
+        if card is None:
+            return
+        sx, sy = self._pos.get(idx, (tx, ty))
+        if (sx, sy) == (tx, ty):
+            return
+        # 只动画视口附近卡片，远处直接落位（694张不卡）
+        top = self.canvas.canvasy(0) - CARD_H * 2
+        bot = self.canvas.canvasy(self.canvas.winfo_height()) + CARD_H * 2
+        if not (top <= sy <= bot or top <= ty <= bot):
+            card["cv"].place(x=tx, y=ty)
+            self._pos[idx] = (tx, ty)
+            return
+        old = self._anim.pop(idx, None)
+        if old:
+            self.after_cancel(old)
+        steps = 12
+
+        def frame(i=0):
+            if not card["cv"].winfo_exists():
+                return
+            i += 1
+            t = ease_out(i / steps)
+            x, y = sx + (tx - sx) * t, sy + (ty - sy) * t
+            card["cv"].place(x=x, y=y)
+            self._pos[idx] = (x, y)
+            if i < steps:
+                self._anim[idx] = self.after(dur // steps, frame, i)
+            else:
+                self._pos[idx] = (tx, ty)
+                self._anim.pop(idx, None)
+        frame()
 
     def _make_card(self, ent):
         idx = ent["idx"]
@@ -961,8 +1049,37 @@ class CardWall(tk.Frame):
 
     def _press(self, e, idx):
         self._click(e, idx)
+        card = self.cards.get(idx)
         self._drag = {"idx": idx, "x": e.x_root, "y": e.y_root,
-                      "active": False, "order": [x["idx"] for x in self.entries]}
+                      "active": False,
+                      "order": [x["idx"] for x in self.entries],
+                      "target": None, "ghost": None,
+                      "dx": e.x, "dy": e.y}
+
+    def _make_ghost(self, ent):
+        def draw(cv):
+            draw_round_rect(cv, 1, 1, CARD_W - 1, CARD_H - 1, 14,
+                            fill=BG_CARD, outline=ACCENT, width=2)
+            img = self.app.logo_image(ent.get("logo", ""), ent["name"],
+                                      132, 66)
+            if img:
+                cv.create_image(CARD_W / 2, 48, image=img)
+                cv._img = img
+            else:
+                cv.create_text(CARD_W / 2, 48,
+                               text=(ent["name"][:1] or "?"), fill=ACCENT,
+                               font=tkfont.Font(family=FONT, size=26,
+                                                weight="bold"))
+            name = ent["name"] if len(ent["name"]) <= 14 \
+                else ent["name"][:13] + "…"
+            cv.create_text(CARD_W / 2, 102, text=name, fill=TEXT,
+                           font=tkfont.Font(family=FONT, size=10,
+                                            weight="bold"))
+            cv.create_text(CARD_W / 2, 122,
+                           text=ent.get("sub") or ent.get("group", ""),
+                           fill=MUTED,
+                           font=tkfont.Font(family=FONT, size=8))
+        return DragGhost(self, CARD_W, CARD_H, draw)
 
     def _drag_motion(self, e):
         d = self._drag
@@ -972,27 +1089,44 @@ class CardWall(tk.Frame):
             if abs(e.x_root - d["x"]) + abs(e.y_root - d["y"]) < 8:
                 return
             d["active"] = True
+            ent = next(x for x in self.entries if x["idx"] == d["idx"])
+            d["ghost"] = self._make_ghost(ent)
             card = self.cards.get(d["idx"])
             if card:
-                card["cv"].itemconfig(card["rect"], outline=ACCENT, width=3)
-        # 按指针在网格中的位置算目标槽位，预览重排
+                card["cv"].place_forget()  # 原位不留占位，网格立即合拢
+            d["target"] = d["order"].index(d["idx"])
+            self._relayout(skip_idx=d["idx"], gap_pos=d["target"],
+                           animate=True)
+        d["ghost"].move(e.x_root, e.y_root, d["dx"], d["dy"])
+        # 实时落点：指针所在格，其他卡滑动让位留空隙
         ix = e.x_root - self.inner.winfo_rootx()
         iy = e.y_root - self.inner.winfo_rooty()
         col = max(0, min(self.cols - 1, int(ix // (CARD_W + 12))))
         row = max(0, int(iy // (CARD_H + 12)))
         target = max(0, min(len(d["order"]) - 1, row * self.cols + col))
-        order = [x for x in d["order"] if x != d["idx"]]
-        order.insert(target, d["idx"])
-        if order != [x["idx"] for x in self.entries]:
-            by_idx = {x["idx"]: x for x in self.entries}
-            self.entries = [by_idx[i] for i in order]
-            self._relayout()
+        if target != d["target"]:
+            d["target"] = target
+            self._relayout(skip_idx=d["idx"], gap_pos=target,
+                           animate=True)
 
     def _drag_release(self, e):
         d, self._drag = self._drag, None
-        if d and d.get("active") and self.on_reorder:
-            self.on_reorder([x["idx"] for x in self.entries])
-            self._paint_selection()
+        if not d or not d.get("active"):
+            return
+        if d.get("ghost"):
+            d["ghost"].destroy()
+        # 跨组：松手在分组 chip 上则改分组
+        if self.on_drop_group and \
+                self.on_drop_group(d["idx"], e.x_root, e.y_root):
+            return
+        order = [x for x in d["order"] if x != d["idx"]]
+        order.insert(d["target"], d["idx"])
+        by_idx = {x["idx"]: x for x in self.entries}
+        self.entries = [by_idx[i] for i in order]
+        self._relayout(animate=True)
+        if self.on_reorder:
+            self.on_reorder(order)
+        self._paint_selection()
 
     def _paint_selection(self):
         for idx in self.cards:
@@ -1104,40 +1238,97 @@ class ChipRow(tk.Frame):
     def _chip_press(self, e, g):
         self.pick(g)
         if g != "全部分组" and self.on_reorder:
-            self._chip_drag = {"g": g, "x": e.x_root, "active": False,
+            b = self.buttons.get(g)
+            self._chip_drag = {"g": g, "x": e.x_root, "y": e.y_root,
+                               "active": False, "ghost": None,
+                               "dx": e.x, "dy": e.y,
+                               "w": b.winfo_width() if b else 80,
                                "order": [x for x in self.groups
                                          if x != "全部分组"]}
+
+    def _chip_positions(self, order, skip=None, gap=None):
+        """计算 chips 目标 x（全部分组固定首位）。"""
+        xs, x = {}, 3
+        seq = ["全部分组"] + [g for g in order if g != skip]
+        for i, g in enumerate(seq):
+            if gap is not None and i - 1 == gap and g != "全部分组":
+                x += self._chip_drag["w"] + 6
+            xs[g] = x
+            b = self.buttons.get(g)
+            x += (b.winfo_width() if b else 80) + 6
+        return xs
+
+    def _chip_slide(self, xs):
+        for g, tx in xs.items():
+            b = self.buttons.get(g)
+            if b is None:
+                continue
+            sx = b.winfo_x()
+            if sx == tx:
+                b.place(x=tx, y=4)
+                continue
+            steps = 10
+
+            def frame(i=0, b=b, sx=sx, tx=tx):
+                if not b.winfo_exists():
+                    return
+                i += 1
+                b.place(x=sx + (tx - sx) * ease_out(i / steps), y=4)
+                if i < steps:
+                    self.after(16, frame, i)
+            frame()
 
     def _chip_motion(self, e):
         d = self._chip_drag
         if not d:
             return
         if not d["active"]:
-            if abs(e.x_root - d["x"]) < 8:
+            if abs(e.x_root - d["x"]) + abs(e.y_root - d["y"]) < 8:
                 return
             d["active"] = True
+            w, h = d["w"], 28
+
+            def draw(cv, g=d["g"], w=w, h=h):
+                draw_round_rect(cv, 1, 1, w - 1, h - 1, 14,
+                                fill=BG_CHIP, outline=ACCENT, width=2,
+                                dash=(5, 3))
+                cv.create_text(w / 2, h / 2, text=g, fill=TEXT,
+                               font=tkfont.Font(family=FONT, size=9))
+            d["ghost"] = DragGhost(self, w, h, draw)
             b = self.buttons.get(d["g"])
             if b:
-                b.itemconfig(b._rect, outline=ACCENT, width=2)
-        # 按指针 x 找最近 chip 槽位预览重排
-        centers = []
-        for g in d["order"]:
-            b = self.buttons.get(g)
-            if b:
-                centers.append((b.winfo_rootx() + b.winfo_width() / 2, g))
-        if not centers:
-            return
-        target_g = min(centers, key=lambda t: abs(t[0] - e.x_root))[1]
-        order = [x for x in d["order"] if x != d["g"]]
-        order.insert(order.index(target_g), d["g"])
-        if order != d["order"]:
-            d["order"] = order
-            self.set_groups(["全部分组"] + order)
+                b.place_forget()
+            for g in self.buttons:
+                if g != d["g"]:
+                    bb = self.buttons[g]
+                    bb.pack_forget()
+                    bb.place(x=bb.winfo_x(), y=4)
+            d["gap"] = d["order"].index(d["g"])
+            self._chip_slide(self._chip_positions(
+                d["order"], skip=d["g"], gap=d["gap"]))
+        d["ghost"].move(e.x_root, e.y_root, d["dx"], d["dy"])
+        # 落点：指针 x 对应槽位
+        ix = e.x_root - self.inner.winfo_rootx()
+        xs = self._chip_positions(d["order"], skip=d["g"])
+        slots = sorted((xs[g], g) for g in d["order"] if g != d["g"])
+        gap = sum(1 for x, _ in slots if ix > x)
+        gap = max(0, min(len(d["order"]) - 1, gap))
+        if gap != d.get("gap"):
+            d["gap"] = gap
+            self._chip_slide(self._chip_positions(
+                d["order"], skip=d["g"], gap=gap))
 
     def _chip_release(self, e):
         d, self._chip_drag = self._chip_drag, None
-        if d and d.get("active") and self.on_reorder:
-            self.on_reorder(d["order"])
+        if not d or not d.get("active"):
+            return
+        if d.get("ghost"):
+            d["ghost"].destroy()
+        order = [x for x in d["order"] if x != d["g"]]
+        order.insert(d.get("gap", len(order)), d["g"])
+        self.set_groups(["全部分组"] + order)
+        if self.on_reorder:
+            self.on_reorder(order)
 
     def _hover(self, g, on):
         if g == self.value:
@@ -1148,9 +1339,11 @@ class ChipRow(tk.Frame):
                          outline=BORDER_HOVER if on else BORDER)
 
     def pick(self, v):
+        changed = v != self.value
         self.value = v
         self._paint()
-        self.on_pick()
+        if changed:
+            self.on_pick()
 
     def _paint(self):
         for g, b in self.buttons.items():
@@ -1570,7 +1763,9 @@ class App:
 
         self.play_wall = CardWall(
             self.tab_play, self, lambda i: self.show_detail(idx=i),
-            on_reorder=lambda o: self.channel_reorder("play", o))
+            on_reorder=lambda o: self.channel_reorder("play", o),
+            on_drop_group=lambda i, x, y:
+                self.drop_on_group("play", i, x, y))
         self.play_wall.pack(fill="both", expand=True, padx=12, pady=6)
         cols = [("name", "频道名称"), ("group", "分组"),
                 ("status", "状态"), ("format", "格式"),
@@ -1625,7 +1820,9 @@ class App:
 
         self.lib_wall = CardWall(
             self.tab_lib, self, lambda i: self.edit_lib_channel(i),
-            on_reorder=lambda o: self.channel_reorder("lib", o))
+            on_reorder=lambda o: self.channel_reorder("lib", o),
+            on_drop_group=lambda i, x, y:
+                self.drop_on_group("lib", i, x, y))
         self.lib_wall.pack(fill="both", expand=True, padx=12, pady=6)
         cols = [("name", "频道名称"), ("group", "分组"),
                 ("region", "区域"), ("count", "别名数"),
@@ -1743,6 +1940,56 @@ class App:
         else:
             self.refresh_lib()
 
+    def toast(self, text):
+        """底部居中 toast，1.8s 自动消失。"""
+        old = getattr(self, "_toast_win", None)
+        if old:
+            old.destroy()
+        win = tk.Toplevel(self.root)
+        win.overrideredirect(True)
+        win.attributes("-topmost", True)
+        try:
+            win.attributes("-alpha", 0.92)
+        except tk.TclError:
+            pass
+        f = tkfont.Font(family=FONT, size=10)
+        w, h = f.measure(text) + 44, 40
+        cv = tk.Canvas(win, width=w, height=h, bg=BG,
+                       highlightthickness=0, bd=0)
+        cv.pack()
+        draw_round_rect(cv, 1, 1, w - 1, h - 1, 12,
+                        fill=SEL_BG, outline=ACCENT, width=1)
+        cv.create_text(w / 2, h / 2, text=text, fill=TEXT, font=f)
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
+        y = self.root.winfo_rooty() + self.root.winfo_height() - h - 36
+        win.geometry(f"+{x}+{y}")
+        self._toast_win = win
+        self.root.after(1800, lambda: win.winfo_exists() and win.destroy())
+
+    def drop_on_group(self, which, idx, x_root, y_root):
+        """卡片拖到分组 chip 上松手：改分组 + toast。命中返回 True。"""
+        chips = self.play_chips if which == "play" else self.lib_chips
+        for g, b in chips.buttons.items():
+            if g in ("全部分组", "__add__"):
+                continue
+            if (b.winfo_rootx() <= x_root <= b.winfo_rootx() + b.winfo_width()
+                    and b.winfo_rooty() <= y_root
+                    <= b.winfo_rooty() + b.winfo_height()):
+                rows = self.items if which == "play" \
+                    else self.library["channels"]
+                if not (0 <= idx < len(rows)):
+                    return False
+                if (rows[idx].get("group") or "未分组") == g:
+                    return False
+                rows[idx]["group"] = g
+                if which == "lib":
+                    save_library(self.library)
+                self.toast(f"已移至「{g}」")
+                (self.refresh_play if which == "play"
+                 else self.refresh_lib)()
+                return True
+        return False
+
     def channel_reorder(self, which, visible_order):
         """拖拽排序：可见子集新顺序写回底层列表对应位置。"""
         rows = self.items if which == "play" \
@@ -1759,26 +2006,49 @@ class App:
             self.refresh_play()
 
     def _bind_tree_drag(self, tree, which):
+        """列表拖拽：半透明行幽灵跟随 + 其他行实时让位（Treeview
+        无行滑动动画 API，行移动为即时，幽灵/落点效果与卡片一致）。"""
         state = {}
 
         def press(e):
             iid = tree.identify_row(e.y)
-            state.update(iid=iid, y=e.y, active=False)
+            state.update(iid=iid, x=e.x_root, y=e.y_root, active=False,
+                         ghost=None)
 
         def motion(e):
             if not state.get("iid"):
                 return
-            if not state["active"] and abs(e.y - state["y"]) < 6:
-                return
-            state["active"] = True
+            if not state["active"]:
+                if abs(e.y_root - state["y"]) < 6:
+                    return
+                state["active"] = True
+                vals = tree.item(state["iid"], "values")
+                name = vals[0] if vals else state["iid"]
+                w = min(tree.winfo_width(), 420)
+
+                def draw(cv, name=name, w=w):
+                    draw_round_rect(cv, 1, 1, w - 1, 31, 8,
+                                    fill=SEL_BG, outline=ACCENT, width=1)
+                    cv.create_text(14, 16, text=name, fill=TEXT,
+                                   anchor="w",
+                                   font=tkfont.Font(family=FONT, size=10,
+                                                    weight="bold"))
+                state["ghost"] = DragGhost(tree, w, 32, draw)
+            state["ghost"].move(e.x_root, e.y_root, 30, 16)
             target = tree.identify_row(e.y)
             if target and target != state["iid"]:
                 tree.move(state["iid"], "", tree.index(target))
+                tree.selection_set(state["iid"])
 
         def release(e):
+            if state.get("ghost"):
+                state["ghost"].destroy()
             if state.get("active"):
-                order = [int(c) for c in tree.get_children()]
-                self.channel_reorder(which, order)
+                # 跨组：拖到分组 chip 上
+                idx = int(state["iid"])
+                if not self.drop_on_group(which, idx, e.x_root, e.y_root):
+                    order = [int(c) for c in tree.get_children()]
+                    self.channel_reorder(which, order)
             state.clear()
         tree.bind("<ButtonPress-1>", press, add="+")
         tree.bind("<B1-Motion>", motion, add="+")
