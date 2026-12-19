@@ -20,8 +20,8 @@ Windows 桌面软件，由 m3u-checker 改造。深色电视墙风格，双页�
 **图标（本地，结构同 clashrule）**
 ```
 logo/
-  land/   国内台标
-  out/    非国内台标
+  land/   大陆台标
+  out/    非大陆台标
 ```
 频道库 logo 字段存本地相对路径，如 `logo/out/凤凰中文.png`。
 
