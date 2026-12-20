@@ -10,9 +10,9 @@ IPTV管理 - Windows 桌面软件
 并发检测有效性（分片验证），删除失效，导出 m3u，双击详情编辑，
 PotPlayer 播放。
 频道库：本地文件 data/channels.json（首次运行自动生成种子库：
-565 非大陆 + 129 国内），增删改、搜索、分组筛选、导入/导出。
+565 非大陆 + 129 大陆），增删改、搜索、分组筛选、导入/导出。
 图标：频道库 logo 存在线图标地址（主力库 hotren1977/iptv-manager，
-gh-proxy raw URL，UTF-8 中文原名，国内 logo/land/、非国内 logo/out/）；
+gh-proxy raw URL，UTF-8 中文原名，大陆 logo/land/、非大陆 logo/out/）；
 本地 logo/ 只是扁平图标缓存目录（不需要 land/out 子目录，可删，
 程序自动创建并按在线地址下载缓存）。
 
@@ -54,10 +54,32 @@ BASE_DIR = os.path.dirname(os.path.abspath(
     sys.executable if getattr(sys, "frozen", False) else __file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 LIB_PATH = os.path.join(DATA_DIR, "channels.json")
+SETTINGS_PATH = os.path.join(DATA_DIR, "settings.json")
 LOGO_DIR = os.path.join(BASE_DIR, "logo")  # 本地扁平图标缓存目录（可删）
 # 主力图标库在线地址前缀（UTF-8 中文原名，不编码，方便手动编辑）
 LOGO_BASE_URL = ("https://gh-proxy.com/https://raw.githubusercontent.com/"
                  "hotren1977/iptv-manager/main/")
+
+
+def load_settings():
+    """本地设置 data/settings.json（列表列宽等）；缺失/损坏返回 {}。"""
+    try:
+        with open(SETTINGS_PATH, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_settings(settings):
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp = SETTINGS_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(settings, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, SETTINGS_PATH)
+    except Exception:
+        pass
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
@@ -80,8 +102,10 @@ MUTED = "#8b9bb4"
 ACCENT = "#3b82f6"
 ACCENT_DARK = "#2563eb"
 SEL_BG = "#1d3a5f"
+LOGO_BG = "#eef2f7"     # 台标亮底（对齐空间卡片台标区浅色底）
+LOGO_BG_RGB = (238, 242, 247)
 
-# 频道库分组改名（接续国内 01·央视~05·IPTV）；旧库启动/导入自动迁移
+# 频道库分组改名（接续大陆 01·央视~05·IPTV）；旧库启动/导入自动迁移
 GROUP_RENAME = {"港澳台频道": "06·港澳",
                 "亚太频道": "07·亚太",
                 "国际频道": "08·国际"}
@@ -995,13 +1019,16 @@ class CardWall(tk.Frame):
                        highlightthickness=0, bd=0, cursor="hand2")
         rect = draw_round_rect(cv, 1, 1, CARD_W - 1, CARD_H - 1, 14,
                                fill=BG_CARD, outline=BORDER, width=1)
+        # 台标区亮底（对齐空间）：浅色圆角底衬托台标，台标等比居中
+        draw_round_rect(cv, 12, 10, CARD_W - 12, 86, 10,
+                        fill=LOGO_BG, outline="", width=0)
         img = self.app.logo_image(ent.get("logo", ""), ent["name"], 132, 66)
         if img:
             logo_item = cv.create_image(CARD_W / 2, 48, image=img)
             cv._img = img  # 防 GC
         else:
             logo_item = cv.create_text(
-                CARD_W / 2, 48, text=(ent["name"][:1] or "?"), fill=ACCENT,
+                CARD_W / 2, 48, text=(ent["name"][:1] or "?"), fill="#64748b",
                 font=tkfont.Font(family=FONT, size=26, weight="bold"))
         name = ent["name"] if len(ent["name"]) <= 14 else ent["name"][:13] + "…"
         cv.create_text(CARD_W / 2, 102, text=name, fill=TEXT,
@@ -1060,6 +1087,8 @@ class CardWall(tk.Frame):
         def draw(cv):
             draw_round_rect(cv, 1, 1, CARD_W - 1, CARD_H - 1, 14,
                             fill=BG_CARD, outline=ACCENT, width=2)
+            draw_round_rect(cv, 12, 10, CARD_W - 12, 86, 10,
+                            fill=LOGO_BG, outline="", width=0)
             img = self.app.logo_image(ent.get("logo", ""), ent["name"],
                                       132, 66)
             if img:
@@ -1067,7 +1096,7 @@ class CardWall(tk.Frame):
                 cv._img = img
             else:
                 cv.create_text(CARD_W / 2, 48,
-                               text=(ent["name"][:1] or "?"), fill=ACCENT,
+                               text=(ent["name"][:1] or "?"), fill="#64748b",
                                font=tkfont.Font(family=FONT, size=26,
                                                 weight="bold"))
             name = ent["name"] if len(ent["name"]) <= 14 \
@@ -1379,6 +1408,7 @@ class App:
         # 频道库默认打开程序目录 data/channels.json（相对 exe/脚本目录，
         # 不用 cwd）；不存在时 ensure_library 才生成种子并写回同一文件。
         self.library = ensure_library()
+        self.settings = load_settings()  # 列表列宽等本地设置
         self.play_group_value = "全部分组"
         self.lib_group_value = "全部分组"
         self.current_tab = "play"
@@ -1464,16 +1494,27 @@ class App:
             p.pack(fill="x", padx=14, pady=8)
         return p.inner
 
-    def tree(self, parent, cols, widths):
+    def tree(self, parent, cols, widths, settings_key=None):
         wrap = RoundedPanel(parent, padx=8, pady=8, expand_inner=True)
         inner = wrap.inner
         tv = ttk.Treeview(inner, columns=[c[0] for c in cols],
                           show="tree headings", style="Dark.Treeview")
-        tv.column("#0", width=64, anchor="center", stretch=False)
+        # 列宽：优先恢复上次手动调整（data/settings.json），否则默认
+        saved = {}
+        if settings_key:
+            saved = (self.settings.get("tree_widths") or {}).get(
+                settings_key) or {}
+        def col_w(key, default):
+            try:
+                return max(30, int(saved.get(key, default)))
+            except Exception:
+                return default
+        tv.column("#0", width=col_w("#0", 64), anchor="center",
+                  stretch=False)
         tv.heading("#0", text="台标")
         for key, title in cols:
             tv.heading(key, text=title)
-            tv.column(key, width=widths[key],
+            tv.column(key, width=col_w(key, widths[key]), stretch=False,
                       anchor="center" if key in
                       ("status", "format", "resp", "count", "region")
                       else "w")
@@ -1482,10 +1523,41 @@ class App:
                            relief="flat", width=12, highlightthickness=0,
                            highlightbackground=BG_PANEL,
                            activebackground=SEL_BG)
-        tv.configure(yscrollcommand=vsb.set)
-        tv.pack(side="left", fill="both", expand=True)
-        vsb.pack(side="right", fill="y", padx=(4, 0))
+        hsb = tk.Scrollbar(inner, orient="horizontal", command=tv.xview,
+                           bg="#1c2b47", troughcolor=BG_PANEL, bd=0,
+                           relief="flat", width=12, highlightthickness=0,
+                           highlightbackground=BG_PANEL,
+                           activebackground=SEL_BG)
+        tv.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
+        tv.grid(row=0, column=0, sticky="nsew")
+        vsb.grid(row=0, column=1, sticky="ns", padx=(4, 0))
+        hsb.grid(row=1, column=0, sticky="ew", pady=(4, 0))
+        inner.rowconfigure(0, weight=1)
+        inner.columnconfigure(0, weight=1)
+        if settings_key:
+            def _save_widths(e=None, tv=tv, cols=cols, key=settings_key):
+                # 只在拖动列分隔线后保存（松手时列宽已定）
+                try:
+                    if e is not None and tv.identify_region(
+                            e.x, e.y) != "separator":
+                        return
+                except Exception:
+                    pass
+                tv.after_idle(lambda: self._persist_tree_widths(
+                    key, tv, cols))
+            tv.bind("<ButtonRelease-1>", _save_widths, add="+")
         return wrap, tv
+
+    def _persist_tree_widths(self, key, tv, cols):
+        """手动列宽写入 data/settings.json，下次打开恢复。"""
+        try:
+            widths = {"#0": tv.column("#0", "width")}
+            for k, _t in cols:
+                widths[k] = tv.column(k, "width")
+        except Exception:
+            return
+        self.settings.setdefault("tree_widths", {})[key] = widths
+        save_settings(self.settings)
 
     def logo_image(self, logo, name="", w=132, h=66):
         """台标缩略图：在线地址先查本地缓存，未缓存后台下载后刷新卡片；
@@ -1507,7 +1579,7 @@ class App:
             try:
                 im = Image.open(path).convert("RGBA")
                 im.thumbnail((w, h))
-                bg = Image.new("RGBA", (w, h), (18, 28, 48, 255))
+                bg = Image.new("RGBA", (w, h), LOGO_BG_RGB + (255,))  # 亮底衬托台标
                 bg.alpha_composite(im, ((w - im.width) // 2,
                                         (h - im.height) // 2))
                 photo = ImageTk.PhotoImage(bg)
@@ -1773,7 +1845,8 @@ class App:
         self.play_tree_wrap, self.play_tree = self.tree(
             self.tab_play, cols,
             {"name": 190, "group": 130, "status": 80,
-             "format": 100, "resp": 90, "url": 420})
+             "format": 100, "resp": 90, "url": 420},
+            settings_key="play")
         for st, fg in (("ok", OK_FG), ("fail", FAIL_FG),
                        ("testing", TESTING_FG), ("pending", MUTED)):
             self.play_tree.tag_configure(st, foreground=fg)
@@ -1830,7 +1903,8 @@ class App:
         self.lib_tree_wrap, self.lib_tree = self.tree(
             self.tab_lib, cols,
             {"name": 200, "group": 130, "region": 70,
-             "count": 70, "aliases": 340, "logo": 260})
+             "count": 70, "aliases": 340, "logo": 260},
+            settings_key="lib")
         self.lib_tree.bind("<Double-1>", lambda e: self.edit_lib_selected())
         self._bind_tree_drag(self.lib_tree, "lib")
 
@@ -2398,7 +2472,7 @@ class App:
         head = self.rounded_box(dlg)
         lbl = tk.Label(head, image=img or "",
                        text="" if img else (it["name"][:1] or "?"),
-                       bg=BG_PANEL, fg=TEXT, font=(FONT, 20, "bold"))
+                       bg=LOGO_BG, fg="#64748b", font=(FONT, 20, "bold"))
         lbl.image = img
         lbl.pack(side="left", padx=14, pady=10)
         tk.Label(head, text=it["name"], bg=BG_PANEL, fg=TEXT,
@@ -2475,12 +2549,12 @@ class App:
                 continue
             if self.lib_stat_filter == "nologo" and c.get("logo"):
                 continue
-            region = "国内" if c.get("region") == "land" else "非国内"
+            region = "大陆" if c.get("region") == "land" else "非大陆"
             entries.append({"idx": i, "name": c["name"],
                             "group": c.get("group", ""),
                             "sub": c.get("group", "") or "未分组",
                             "badge": f"{region} · 别名{len(c.get('aliases', []))}",
-                            "badge_fg": ACCENT if region == "国内" else MUTED,
+                            "badge_fg": ACCENT if region == "大陆" else MUTED,
                             "logo": c.get("logo", "")})
             img = self.logo_image(c.get("logo", ""), c["name"], 56, 30)
             self.lib_tree.insert(
@@ -2525,7 +2599,7 @@ class App:
         head = self.rounded_box(dlg)
         lbl = tk.Label(head, image=img or "",
                        text="" if img else (c.get("name", "?")[:1] or "?"),
-                       bg=BG_PANEL, fg=TEXT, font=(FONT, 20, "bold"))
+                       bg=LOGO_BG, fg="#64748b", font=(FONT, 20, "bold"))
         lbl.image = img
         lbl.pack(side="left", padx=14, pady=10)
         tk.Label(head, text=c.get("name") or "新增频道", bg=BG_PANEL,
@@ -2555,9 +2629,9 @@ class App:
                  font=(FONT, 10)).grid(row=len(rows), column=0,
                                        sticky="w", pady=6)
         region_var = tk.StringVar(
-            value="国内(land)" if c.get("region") == "land" else "非国内(out)")
+            value="大陆(land)" if c.get("region") == "land" else "非大陆(out)")
         ttk.Combobox(inner, textvariable=region_var, state="readonly",
-                     values=["国内(land)", "非国内(out)"],
+                     values=["大陆(land)", "非大陆(out)"],
                      style="Dark.TCombobox").grid(
                          row=len(rows), column=1, sticky="w", padx=6)
 
@@ -2589,7 +2663,7 @@ class App:
                      aliases=[a.strip() for a in
                               entries["aliases"].get().replace("，", ",").split(",")
                               if a.strip()],
-                     region="land" if region_var.get().startswith("国内")
+                     region="land" if region_var.get().startswith("大陆")
                      else "out")
             if c["group"] not in self._ordered_groups("lib"):
                 self.library["group_order"] = \
