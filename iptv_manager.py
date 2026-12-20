@@ -13,14 +13,14 @@ PotPlayer 播放。
 565 非大陆 + 129 大陆），增删改、搜索、分组筛选、导入/导出。
 图标：频道库 logo 存在线图标地址（主力库 hotren1977/iptv-manager，
 gh-proxy raw URL，UTF-8 中文原名，大陆 logo/land/、非大陆 logo/out/）；
-本地 logo/ 只是扁平图标缓存目录（不需要 land/out 子目录，可删，
+本地 logo/ 只是扁平台标缓存目录（不需要 land/out 子目录，可删，
 程序自动创建并按在线地址下载缓存）。
 
 打包 EXE（Windows）:
     pip install requests Pillow pyinstaller
     pyinstaller --onefile --windowed --name IPTVManager iptv_manager.py
     （中文名也可：--name IPTV管理，个别环境对中文 exe 名兼容差，推荐英文名）
-运行目录只需带 data/ 文件夹（与 exe 同级）；logo/ 为自动生成的图标缓存。
+运行目录只需带 data/ 文件夹（与 exe 同级）；logo/ 为自动生成的台标缓存。
 """
 import hashlib
 import json
@@ -55,7 +55,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(
 DATA_DIR = os.path.join(BASE_DIR, "data")
 LIB_PATH = os.path.join(DATA_DIR, "channels.json")
 SETTINGS_PATH = os.path.join(DATA_DIR, "settings.json")
-LOGO_DIR = os.path.join(BASE_DIR, "logo")  # 本地扁平图标缓存目录（可删）
+LOGO_DIR = os.path.join(BASE_DIR, "logo")  # 本地扁平台标缓存目录（可删）
 # 主力图标库在线地址前缀（UTF-8 中文原名，不编码，方便手动编辑）
 LOGO_BASE_URL = ("https://gh-proxy.com/https://raw.githubusercontent.com/"
                  "hotren1977/iptv-manager/main/")
@@ -106,6 +106,8 @@ BG_CARD_HOVER = "#1a2742"  # 卡片悬停整卡提亮
 LOGO_BG = "#1b2947"     # 台标区底：比卡片稍亮一档深蓝灰（对齐空间截图，非白色）
 LOGO_BG_HOVER = "#22345c"  # 悬停时台标区同步提亮
 LOGO_BG_RGB = (27, 41, 71)
+SCROLL_TRACK = "#16233d"  # 滚动条轨道：比界面背景稍亮，与背景区分
+SCROLL_THUMB = ACCENT     # 滑块蓝 = 开始测试按钮蓝
 
 # 频道库分组改名（接续大陆 01·央视~05·IPTV）；旧库启动/导入自动迁移
 GROUP_RENAME = {"港澳台频道": "06·港澳",
@@ -389,7 +391,7 @@ def migrate_library_groups(lib):
 
 def ensure_library():
     """默认打开程序目录 data/channels.json；缺失时生成空种子库。
-    logo/ 只是图标缓存目录，不存在自动创建（不需要 land/out 子目录）。
+    logo/ 只是台标缓存目录，不存在自动创建（不需要 land/out 子目录）。
     旧库里 logo/land|out/ 本地相对路径自动迁移为在线地址并写回。"""
     os.makedirs(DATA_DIR, exist_ok=True)
     os.makedirs(LOGO_DIR, exist_ok=True)
@@ -432,7 +434,7 @@ def save_library(lib, path=LIB_PATH):
         json.dump(lib, f, ensure_ascii=False, indent=2)
 
 
-# ---------- 图标缓存（本地 logo/ 扁平缓存，在线地址下载） ----------
+# ---------- 台标缓存（本地 logo/ 扁平缓存，在线地址下载） ----------
 _cache_index = None          # 缓存文件名 -> 来源 URL（同名冲突判定）
 _cache_index_lock = threading.Lock()
 
@@ -588,6 +590,137 @@ def draw_round_rect(canvas, x1, y1, x2, y2, r, **kw):
            x2, y2 - r, x2, y2, x2 - r, y2, x1 + r, y2,
            x1, y2, x1, y2 - r, x1, y1 + r, x1, y1]
     return canvas.create_polygon(pts, smooth=True, splinesteps=24, **kw)
+
+
+def apply_dark_titlebar(window):
+    """Windows 标题栏深色融合（DWM）：深色模式 + 标题栏色=顶栏色，
+    保留系统最小化/最大化/关闭；非 Windows / 旧系统降级不报错。"""
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+        window.update_idletasks()
+        hwnd = ctypes.windll.user32.GetParent(window.winfo_id()) \
+            or window.winfo_id()
+        dwm = ctypes.windll.dwmapi
+
+        def set_attr(attr, value):
+            v = ctypes.c_int(value)
+            return dwm.DwmSetWindowAttribute(
+                hwnd, attr, ctypes.byref(v), ctypes.sizeof(v))
+
+        def colorref(hex_color):
+            h = hex_color.lstrip("#")
+            r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+            return r | (g << 8) | (b << 16)  # COLORREF 为 BGR 序
+
+        ok = set_attr(20, 1) == 0          # IMMERSIVE_DARK_MODE (Win10 20H1+/Win11)
+        if not ok:
+            set_attr(19, 1)                # 旧版 Win10 属性号
+        set_attr(35, colorref(BG_HEAD))    # CAPTION_COLOR 标题栏底色
+        set_attr(36, colorref(TEXT))       # TEXT_COLOR 标题文字
+        set_attr(34, colorref(BORDER))     # BORDER_COLOR 窗口边框
+        return True
+    except Exception:
+        return False
+
+
+class RoundedScrollbar(tk.Canvas):
+    """自绘圆角滚动条（图2样式）：轨道比背景稍亮，滑块蓝色圆角。
+    接口兼容 tk.Scrollbar：command 回调 + set(first,last)。
+    支持拖动滑块、点击轨道翻页、滚轮。"""
+
+    def __init__(self, parent, orient="vertical", command=None, bg=BG):
+        self.orient = orient
+        self.command = command
+        self._first, self._last = 0.0, 1.0
+        self._drag = None
+        self._hover = False
+        thick = 14
+        super().__init__(
+            parent, width=thick if orient == "vertical" else 100,
+            height=100 if orient == "vertical" else thick,
+            bg=bg, highlightthickness=0, bd=0)
+        self.bind("<Configure>", lambda e: self._draw())
+        self.bind("<Button-1>", self._press)
+        self.bind("<B1-Motion>", self._motion)
+        self.bind("<ButtonRelease-1>", lambda e: setattr(self, "_drag", None))
+        self.bind("<Enter>", lambda e: self._set_hover(True))
+        self.bind("<Leave>", lambda e: self._set_hover(False))
+        self.bind("<MouseWheel>", self._wheel)
+        self.bind("<Button-4>", self._wheel)
+        self.bind("<Button-5>", self._wheel)
+
+    def set(self, first, last):
+        try:
+            self._first, self._last = float(first), float(last)
+        except Exception:
+            return
+        self._draw()
+
+    def _set_hover(self, on):
+        self._hover = on
+        self._draw()
+
+    def _geom(self):
+        w, h = max(self.winfo_width(), 1), max(self.winfo_height(), 1)
+        length = h if self.orient == "vertical" else w
+        span = max(0.0, min(1.0, self._last - self._first))
+        thumb = max(28, int(length * span)) if span < 1 else length
+        start = int((length - thumb) * (
+            self._first / (1 - span) if span < 1 else 0))
+        return w, h, length, thumb, start
+
+    def _draw(self):
+        self.delete("all")
+        w, h, length, thumb, start = self._geom()
+        # 轨道：圆角、比背景稍亮
+        draw_round_rect(self, 1, 1, w - 1, h - 1, min(w, h) / 2 - 1,
+                        fill=SCROLL_TRACK, outline="", width=0)
+        if self._last - self._first >= 0.999:
+            return
+        fill = ACCENT_DARK if (self._hover or self._drag) else SCROLL_THUMB
+        if self.orient == "vertical":
+            draw_round_rect(self, 2, start + 2, w - 2, start + thumb - 2,
+                            (w - 4) / 2, fill=fill, outline="", width=0)
+        else:
+            draw_round_rect(self, start + 2, 2, start + thumb - 2, h - 2,
+                            (h - 4) / 2, fill=fill, outline="", width=0)
+
+    def _pos(self, e):
+        return e.y if self.orient == "vertical" else e.x
+
+    def _press(self, e):
+        if not self.command:
+            return
+        _w, _h, length, thumb, start = self._geom()
+        pos = self._pos(e)
+        if start <= pos <= start + thumb:
+            self._drag = pos - start
+        else:  # 点击轨道翻页
+            self.command("scroll", 1 if pos > start + thumb else -1,
+                         "pages")
+
+    def _motion(self, e):
+        if self._drag is None or not self.command:
+            return
+        _w, _h, length, thumb, _s = self._geom()
+        if length <= thumb:
+            return
+        frac = (self._pos(e) - self._drag) / (length - thumb)
+        span = self._last - self._first
+        self.command("moveto", max(0.0, min(1 - span, frac * (1 - span))))
+
+    def _wheel(self, e):
+        if not self.command:
+            return
+        if getattr(e, "num", None) == 4:
+            n = -3
+        elif getattr(e, "num", None) == 5:
+            n = 3
+        else:
+            n = int(-e.delta / 40) or (-1 if e.delta > 0 else 1)
+        self.command("scroll", n, "units")
 
 
 class DragGhost(tk.Toplevel):
@@ -894,12 +1027,8 @@ class CardWall(tk.Frame):
         self.cols = 0
         self._token = 0
         self.canvas = tk.Canvas(self, bg=BG, highlightthickness=0, bd=0)
-        self.vsb = tk.Scrollbar(self, orient="vertical",
-                                command=self.canvas.yview, bg="#1c2b47",
-                                troughcolor=BG, bd=0, relief="flat",
-                                width=12, highlightthickness=0,
-                                highlightbackground=BG,
-                                activebackground=SEL_BG)
+        self.vsb = RoundedScrollbar(self, orient="vertical",
+                                    command=self.canvas.yview, bg=BG)
         self.canvas.configure(yscrollcommand=self.vsb.set)
         self.canvas.pack(side="left", fill="both", expand=True)
         self.vsb.pack(side="right", fill="y")
@@ -1399,6 +1528,7 @@ class App:
         root.geometry("1360x860")
         root.minsize(1080, 640)
         root.configure(bg=BG)
+        apply_dark_titlebar(root)
         self.items = []
         self.testing = False
         self.stop_event = threading.Event()
@@ -1412,6 +1542,7 @@ class App:
         self._logo_failed = set()
         self._logo_pool = ThreadPoolExecutor(max_workers=16)
         self._logo_done_q = queue.Queue()  # 下载线程→主线程（tk 非线程安全）
+        self._logo_gen = 0  # 清理缓存后旧下载结果作废
         # 频道库默认打开程序目录 data/channels.json（相对 exe/脚本目录，
         # 不用 cwd）；不存在时 ensure_library 才生成种子并写回同一文件。
         self.library = ensure_library()
@@ -1532,16 +1663,10 @@ class App:
                       anchor="center" if key in
                       ("status", "format", "resp", "count", "region")
                       else "w")
-        vsb = tk.Scrollbar(inner, orient="vertical", command=tv.yview,
-                           bg="#1c2b47", troughcolor=BG_PANEL, bd=0,
-                           relief="flat", width=12, highlightthickness=0,
-                           highlightbackground=BG_PANEL,
-                           activebackground=SEL_BG)
-        hsb = tk.Scrollbar(inner, orient="horizontal", command=tv.xview,
-                           bg="#1c2b47", troughcolor=BG_PANEL, bd=0,
-                           relief="flat", width=12, highlightthickness=0,
-                           highlightbackground=BG_PANEL,
-                           activebackground=SEL_BG)
+        vsb = RoundedScrollbar(inner, orient="vertical",
+                               command=tv.yview, bg=BG_PANEL)
+        hsb = RoundedScrollbar(inner, orient="horizontal",
+                               command=tv.xview, bg=BG_PANEL)
         tv.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
         tv.grid(row=0, column=0, sticky="nsew")
         vsb.grid(row=0, column=1, sticky="ns", padx=(4, 0))
@@ -1622,16 +1747,19 @@ class App:
             return
         self._logo_downloading.add(url)
 
+        gen = self._logo_gen
+
         def work():
             path = download_logo(url)
-            self._logo_done_q.put((url, path))
+            self._logo_done_q.put((url, path, gen))
         self._logo_pool.submit(work)
 
     def _poll_logo_downloads(self):
         try:
             while True:
-                url, path = self._logo_done_q.get_nowait()
-                self._on_logo_downloaded(url, path)
+                url, path, gen = self._logo_done_q.get_nowait()
+                if gen == self._logo_gen:
+                    self._on_logo_downloaded(url, path)
         except queue.Empty:
             pass
         self.root.after(200, self._poll_logo_downloads)
@@ -1678,9 +1806,38 @@ class App:
             return
         cached = self.logo_diag()
         self.diag_lbl.config(
-            text=(f"图标缓存 {LOGO_DIR}｜已缓存 {cached} 张｜"
+            text=(f"台标缓存 {LOGO_DIR}｜已缓存 {cached} 张｜"
                   f"Pillow {'可用' if HAS_PIL else '未装（原生PNG加载）'}"),
-            fg=OK_FG if cached else MUTED)
+            fg=MUTED)
+
+    def clear_logo_cache(self):
+        """清理台标：确认后清空缓存目录，内存缓存同步清，
+        卡片/列表台标重新按需下载。"""
+        files = []
+        if os.path.isdir(LOGO_DIR):
+            files = [os.path.join(LOGO_DIR, fn)
+                     for fn in os.listdir(LOGO_DIR)
+                     if os.path.isfile(os.path.join(LOGO_DIR, fn))]
+        if not messagebox.askyesno(
+                "清理台标",
+                f"将删除台标缓存目录中的 {len(files)} 个文件：\n"
+                f"{LOGO_DIR}\n\n删除后使用时会自动重新下载。确定清理？"):
+            return
+        removed = 0
+        for path in files:
+            try:
+                os.remove(path)
+                removed += 1
+            except OSError:
+                pass
+        self._logo_gen += 1
+        self._logo_cache.clear()
+        self._logo_failed.clear()
+        self._logo_downloading.clear()
+        self.refresh_diag()
+        self.refresh_play()
+        self.refresh_lib()
+        self.status_lbl.config(text=f"已清理台标缓存 {removed} 张")
 
     # ---------- 布局 ----------
     def _build_ui(self):
@@ -1708,12 +1865,6 @@ class App:
         self.stat_row = tk.Frame(cards, bg=BG_HEAD)
         self.stat_row.pack(side="left")
         self.stat_cards = {}
-        # 台标诊断：本地 logo/ 只是图标缓存目录（可删，自动重建下载）
-        self.diag_lbl = tk.Label(cards, text="", bg=BG_HEAD, fg=MUTED,
-                                 font=(FONT, 8), justify="left",
-                                 wraplength=520)
-        self.diag_lbl.pack(side="left", padx=(6, 0))
-        self.refresh_diag()
 
         # 圆角页签（替代 ttk.Notebook 的直角浅边页签）
         tabbar = tk.Frame(self.root, bg=BG)
@@ -1725,6 +1876,21 @@ class App:
                               font_size=11, padx=24, height=38, radius=11)
             b.pack(side="left", padx=(0, 8))
             self.tab_btns[key] = b
+        # 底部状态栏：左提示 + 右台标缓存/Pillow + 清理台标，同一行同色
+        statusbar = tk.Frame(self.root, bg=BG_HEAD)
+        statusbar.pack(side="bottom", fill="x")
+        tk.Frame(self.root, bg=BORDER, height=1).pack(side="bottom",
+                                                      fill="x")
+        self.status_lbl = tk.Label(statusbar, text="导入本地或在线 m3u 开始",
+                                   bg=BG_HEAD, fg=MUTED, font=(FONT, 9))
+        self.status_lbl.pack(side="left", padx=14, pady=6)
+        RoundedButton(statusbar, "清理台标", self.clear_logo_cache,
+                      font_size=9, padx=10, height=26, radius=8).pack(
+                          side="right", padx=(6, 12), pady=4)
+        self.diag_lbl = tk.Label(statusbar, text="", bg=BG_HEAD, fg=MUTED,
+                                 font=(FONT, 9))
+        self.diag_lbl.pack(side="right", pady=6)
+        self.refresh_diag()
         container = tk.Frame(self.root, bg=BG)
         container.pack(fill="both", expand=True)
         self.tab_play = tk.Frame(container, bg=BG)
@@ -1870,9 +2036,7 @@ class App:
         p = self.panel(self.tab_play)
         self.progress = ttk.Progressbar(p, mode="determinate",
                                         style="Dark.Horizontal.TProgressbar")
-        self.progress.pack(fill="x", pady=(0, 6))
-        self.status_lbl = self.label(p, "导入本地或在线 m3u 开始")
-        self.status_lbl.pack(anchor="w")
+        self.progress.pack(fill="x", pady=(2, 2))
 
     def _build_lib_tab(self):
         bar = self.panel(self.tab_lib)
@@ -1947,6 +2111,7 @@ class App:
 
     def _ask_text(self, title, label, initial=""):
         dlg = tk.Toplevel(self.root)
+        apply_dark_titlebar(dlg)
         dlg.title(title)
         dlg.geometry("420x190")
         dlg.configure(bg=BG)
@@ -2477,6 +2642,7 @@ class App:
             idx = int(sel[0])
         it = self.items[idx]
         dlg = tk.Toplevel(self.root)
+        apply_dark_titlebar(dlg)
         dlg.title(f"频道详情 - {it['name']}")
         dlg.geometry("760x640")
         dlg.configure(bg=BG)
@@ -2604,6 +2770,7 @@ class App:
              "region": "out"} if is_new \
             else dict(self.library["channels"][idx])
         dlg = tk.Toplevel(self.root)
+        apply_dark_titlebar(dlg)
         dlg.title("新增频道" if is_new else f"编辑频道 - {c['name']}")
         dlg.geometry("680x560")
         dlg.configure(bg=BG)
