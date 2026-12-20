@@ -102,8 +102,10 @@ MUTED = "#8b9bb4"
 ACCENT = "#3b82f6"
 ACCENT_DARK = "#2563eb"
 SEL_BG = "#1d3a5f"
-LOGO_BG = "#eef2f7"     # 台标亮底（对齐空间卡片台标区浅色底）
-LOGO_BG_RGB = (238, 242, 247)
+BG_CARD_HOVER = "#1a2742"  # 卡片悬停整卡提亮
+LOGO_BG = "#1b2947"     # 台标区底：比卡片稍亮一档深蓝灰（对齐空间截图，非白色）
+LOGO_BG_HOVER = "#22345c"  # 悬停时台标区同步提亮
+LOGO_BG_RGB = (27, 41, 71)
 
 # 频道库分组改名（接续大陆 01·央视~05·IPTV）；旧库启动/导入自动迁移
 GROUP_RENAME = {"港澳台频道": "06·港澳",
@@ -1019,16 +1021,16 @@ class CardWall(tk.Frame):
                        highlightthickness=0, bd=0, cursor="hand2")
         rect = draw_round_rect(cv, 1, 1, CARD_W - 1, CARD_H - 1, 14,
                                fill=BG_CARD, outline=BORDER, width=1)
-        # 台标区亮底（对齐空间）：浅色圆角底衬托台标，台标等比居中
-        draw_round_rect(cv, 12, 10, CARD_W - 12, 86, 10,
-                        fill=LOGO_BG, outline="", width=0)
+        # 台标区深蓝灰底（对齐空间）：比卡片稍亮，台标等比居中
+        logo_rect = draw_round_rect(cv, 12, 10, CARD_W - 12, 86, 10,
+                                    fill=LOGO_BG, outline="", width=0)
         img = self.app.logo_image(ent.get("logo", ""), ent["name"], 132, 66)
         if img:
             logo_item = cv.create_image(CARD_W / 2, 48, image=img)
             cv._img = img  # 防 GC
         else:
             logo_item = cv.create_text(
-                CARD_W / 2, 48, text=(ent["name"][:1] or "?"), fill="#64748b",
+                CARD_W / 2, 48, text=(ent["name"][:1] or "?"), fill=MUTED,
                 font=tkfont.Font(family=FONT, size=26, weight="bold"))
         name = ent["name"] if len(ent["name"]) <= 14 else ent["name"][:13] + "…"
         cv.create_text(CARD_W / 2, 102, text=name, fill=TEXT,
@@ -1050,7 +1052,7 @@ class CardWall(tk.Frame):
         cv.bind("<Enter>", lambda e, i=idx: self._hover(i, True))
         cv.bind("<Leave>", lambda e, i=idx: self._hover(i, False))
         self.cards[idx] = {"cv": cv, "rect": rect, "logo": logo_item,
-                           "badge": badge_item}
+                           "logo_rect": logo_rect, "badge": badge_item}
         self._paint_card(idx)
 
     def _paint_card(self, idx, hover=False):
@@ -1058,14 +1060,19 @@ class CardWall(tk.Frame):
         if card is None:
             return
         sel = idx in self.selected
+        # 悬停整卡高亮：卡片底+台标区整体提亮，边框同步（非局部）
         card["cv"].itemconfig(
             card["rect"],
+            fill=BG_CARD_HOVER if (hover or sel) else BG_CARD,
             outline=ACCENT if sel else (BORDER_HOVER if hover else BORDER),
             width=2 if sel else 1)
+        if card.get("logo_rect") is not None:
+            card["cv"].itemconfig(
+                card["logo_rect"],
+                fill=LOGO_BG_HOVER if (hover or sel) else LOGO_BG)
 
     def _hover(self, idx, on):
-        if idx not in self.selected:
-            self._paint_card(idx, hover=on)
+        self._paint_card(idx, hover=on)
 
     def _click(self, e, idx):
         if e.state & 0x0004:  # Ctrl 多选
@@ -1096,7 +1103,7 @@ class CardWall(tk.Frame):
                 cv._img = img
             else:
                 cv.create_text(CARD_W / 2, 48,
-                               text=(ent["name"][:1] or "?"), fill="#64748b",
+                               text=(ent["name"][:1] or "?"), fill=MUTED,
                                font=tkfont.Font(family=FONT, size=26,
                                                 weight="bold"))
             name = ent["name"] if len(ent["name"]) <= 14 \
@@ -1446,6 +1453,13 @@ class App:
               foreground=[("selected", TEXT)])
         s.configure("Dark.Treeview.Heading", bordercolor=BG_HEAD,
                     lightcolor=BG_HEAD, darkcolor=BG_HEAD)
+        # 表头悬停高亮与分组 chips 一致（SEL_BG 底 + TEXT 字）
+        s.map("Dark.Treeview.Heading",
+              background=[("active", SEL_BG)],
+              foreground=[("active", TEXT)],
+              bordercolor=[("active", BORDER_HOVER)],
+              lightcolor=[("active", SEL_BG)],
+              darkcolor=[("active", SEL_BG)])
         s.configure("Dark.Horizontal.TProgressbar", background=ACCENT,
                     troughcolor=BG_PANEL, borderwidth=0, thickness=6,
                     bordercolor=BG_PANEL, lightcolor=ACCENT,
@@ -1579,7 +1593,7 @@ class App:
             try:
                 im = Image.open(path).convert("RGBA")
                 im.thumbnail((w, h))
-                bg = Image.new("RGBA", (w, h), LOGO_BG_RGB + (255,))  # 亮底衬托台标
+                bg = Image.new("RGBA", (w, h), LOGO_BG_RGB + (0,))  # 透明底，透出台标区深蓝灰（悬停可同步提亮）
                 bg.alpha_composite(im, ((w - im.width) // 2,
                                         (h - im.height) // 2))
                 photo = ImageTk.PhotoImage(bg)
@@ -2472,7 +2486,7 @@ class App:
         head = self.rounded_box(dlg)
         lbl = tk.Label(head, image=img or "",
                        text="" if img else (it["name"][:1] or "?"),
-                       bg=LOGO_BG, fg="#64748b", font=(FONT, 20, "bold"))
+                       bg=LOGO_BG, fg=MUTED, font=(FONT, 20, "bold"))
         lbl.image = img
         lbl.pack(side="left", padx=14, pady=10)
         tk.Label(head, text=it["name"], bg=BG_PANEL, fg=TEXT,
@@ -2599,7 +2613,7 @@ class App:
         head = self.rounded_box(dlg)
         lbl = tk.Label(head, image=img or "",
                        text="" if img else (c.get("name", "?")[:1] or "?"),
-                       bg=LOGO_BG, fg="#64748b", font=(FONT, 20, "bold"))
+                       bg=LOGO_BG, fg=MUTED, font=(FONT, 20, "bold"))
         lbl.image = img
         lbl.pack(side="left", padx=14, pady=10)
         tk.Label(head, text=c.get("name") or "新增频道", bg=BG_PANEL,
